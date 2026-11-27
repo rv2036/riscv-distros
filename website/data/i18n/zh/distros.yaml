@@ -1913,8 +1913,9 @@ items:
   based_on: 独立自建（RPM + dnf，滚动发布）；内核 7.2.6 / LTS 6.18.54，工具链 GCC 16.2 / glibc 自带
   audience: vendor
   versions:
-  - 2026-11-05（最新制品：仅 RVA20 的 rootfs 与 OCI tar 快照，无安装 ISO、无 RVA23 构建）
-  - 2026.09（2026-09-29 构建，最近一套完整 ISO，含 RVA23）
+  - 2026-11-12（RVA23 安装 ISO，1.24 GB，构建于 2026-11-17；放在下载站 dropout 目录，不是 Creek 正式版本线，也没有发布说明）
+  - 2026-11-05（Creek 通道制品：仅 RVA20 的 rootfs 与 OCI tar 快照，无安装 ISO）
+  - 2026.09（2026-09-29 构建，最近一套正式发布的完整 ISO，含 RVA23）
   - 2026.08（2026-08-26）
   - 2026.07（2026-07-23）
   boards:
@@ -1927,6 +1928,8 @@ items:
   downloads:
   - label: 下载站总目录（Creek 版本线）
     url: https://releases.openruyi.cn/creek/
+  - label: 2026-11-12 RVA23 安装 ISO（dropout 目录）
+    url: https://releases.openruyi.cn/dropout/2026-11/rva23/openRuyi.riscv64-2026.11.12.install.iso
   - label: 2026-11-05 RVA20 rootfs 快照目录
     url: https://releases.openruyi.cn/creek/2026-11-05/rva20/
   - label: 2026.09 版本目录（RVA20/RVA23 两套）
@@ -1955,7 +1958,7 @@ items:
   gotchas:
   - 滚动发布、无 LTS，月度版本可能大改，不适合当稳定生产底座
   - 镜像分 RVA20 / RVA23 两套，选错会在不支持对应 profile 的核上起不来
-  - 2026-11-05 起新制品只有 RVA20 的 rootfs / OCI 快照，没有安装 ISO；要在真机装系统仍得用 2026.09 的镜像
+  - 2026-11-05 的 Creek 制品只有 RVA20 的 rootfs / OCI 快照；dropout 目录另有 2026-11-12 的 RVA23 安装 ISO，但无发布说明，官方文档仍以 2026.09 为最近正式版本
   - K3 需要配套 Ruyi Firmware（coreboot+OpenSBI+EDK2），多数普通 U-Boot 开发板没有现成镜像
   - 安装器整盘格式化，且默认面向服务器/工作站，不是开箱即用的中文桌面
   - 文档全英文，中文资料很少；社区规模小
@@ -1963,11 +1966,12 @@ items:
   - en
   derivatives: []
   note: 主要供厂商/生态测试用：官方定位就是『早期验证』——尽早暴露固件、平台语义与内核互操作问题，让厂商少的分叉。普通用户一般不需要装它，日常使用请选 Bianbu / RevyOS / openKylin 这类厂商发行版；想零成本体验可先用它的 QEMU 镜像。
-  checked: '2026-11-27'
+  checked: '2026-11-28'
   order: 25
   feature: false
   sources:
   - https://releases.openruyi.cn/creek/
+  - https://releases.openruyi.cn/dropout/2026-11/rva23/openRuyi.riscv64-2026.11.12.install.iso
   - https://releases.openruyi.cn/creek/2026-11-05/rva20/
   - https://releases.openruyi.cn/creek/2026.09/
   - https://releases.openruyi.cn/creek/2026.09/rva23/
