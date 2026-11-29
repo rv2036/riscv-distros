@@ -625,7 +625,7 @@ items:
     note: The Fedora RISC-V hardware page lists the Milk-V Jupiter2 under the SpacemiT K3 entry
   - distro: ubuntu
     level: partial
-    note: The vendor product page lists Ubuntu 26.04 as a supported OS; Canonical's official RISC-V download page has no Jupiter2-specific build
+    note: Canonical's RISC-V page lists SpacemiT K3 platforms as supported from 26.10 (CoM260 / picoITX / DeepComputing FML13V05; Jupiter2 is not named). The 7.0 kernel in 26.04.x has no K3 support, so it stalls waiting for a root device after install (third-party test, 2026-11-25)
   - distro: openkylin
     level: partial
     note: The vendor product page lists OpenKylin 2.0; this site found no Jupiter2 entry in OpenKylin's official channels
@@ -649,7 +649,9 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 'The 10GbE port is an SFP+ optical port, not RJ45: on an ordinary switch you either fit an optical module or use the single GbE copper port'
+  - 'The 10GbE port is an SFP+ optical port, not RJ45: on an ordinary switch you either fit an optical module or use the single GbE copper port; forcing the RTL8127 down to 1000BASE-T/Full hung the whole board in a third-party test, so fall back to RJ45'
+  - Flashing EDK2 with Canonical's spacemit-k3-flash-firmware script rewrites the UFS partition table and leaves the factory Bianbu unbootable, even though the script claims it leaves UFS alone (third-party test)
+  - The A100 cores have a different vector length (vlenb) from the X100s, so each A100 logs a RISCV_ISA_V error at boot and adds roughly 80 seconds per boot; maxcpus=8 or nr_cpus=8 works around it
   - Dual display runs over USB-C DP Alt Mode and eDP; there is no standard HDMI port
   - Ships with Bianbu (RuyiSDK records 4.0.1 Desktop); before reinstalling, make sure the image is for the Jupiter2 and not a generic K3 image
   - The official page lists no price; the price and retail channels have not been verified
@@ -657,7 +659,7 @@ items:
   - zh
   - en
   note: The first RVA23-ready K3 single-board computer (per the vendor), in pico-ITX form with 10GbE SFP+, suited to desktop use or as a network test platform.
-  checked: '2026-11-03'
+  checked: '2026-11-29'
   order: 6
   feature: false
   sources:
@@ -665,6 +667,7 @@ items:
   - https://milkv.io/zh/docs/jupiter2/getting-started/quick-start
   - https://matrix.ruyisdk.org/reports/Jupiter2/Bianbu/README/
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Jupiter2
+  - https://www.tunbury.org/2026/11/25/jupiter2/
 - id: a210
   name: Zhihe A210 (XuanTie MelonPi dev board)
   soc: ZHIHE A210 (4×C920 + 4×C908)
