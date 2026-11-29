@@ -1566,6 +1566,7 @@ items:
   based_on: 独立（BSD，FreeBSD 内核 + pkg）
   audience: advanced
   versions:
+  - 15.2-RC1（候选版，2026-11-27 开始构建；正式版计划 2026-12-08 发布，生产环境仍用 15.1）
   - 15.1-RELEASE（production，2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1579,6 +1580,8 @@ items:
     level: official
     note: StarFive VisionFive 2（JH7110）官方支持
   downloads:
+  - label: 15.2-RC1 riscv64 预发布镜像（disc1 / memstick / bootonly / GENERICSD）
+    url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 官方镜像（disc1/memstick/bootonly/GENERICSD）
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   guides:
@@ -1607,10 +1610,12 @@ items:
   - en
   derivatives: []
   note: 想要“类 Unix 正经系统 + 官方镜像”的话，FreeBSD 是 RISC-V 上最稳的非 Linux 选择。
-  checked: '2026-11-01'
+  checked: '2026-11-29'
   order: 19
   feature: false
   sources:
+  - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - https://www.freebsd.org/releases/15.2R/schedule/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
   - https://www.freebsd.org/releases/15.1R/hardware/

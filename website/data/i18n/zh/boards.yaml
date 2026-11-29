@@ -617,7 +617,7 @@ items:
     note: Fedora RISC-V 硬件页把 Milk-V Jupiter2 列在 SpacemiT K3 条目下
   - distro: ubuntu
     level: partial
-    note: 厂商产品页把 Ubuntu 26.04 列为支持系统；Canonical 官方 RISC-V 下载页未见 Jupiter2 专版
+    note: Canonical 的 RISC-V 页面把 SpacemiT K3 平台列为自 26.10 起支持（列 CoM260 / picoITX / DeepComputing FML13V05，未点名 Jupiter2）；26.04.x 的 7.0 内核没有 K3 支持，实测装完停在等根分区（第三方实测 2026-11-25）
   - distro: openkylin
     level: partial
     note: 厂商产品页列 OpenKylin 2.0；本站未在 openKylin 官方渠道找到 Jupiter2 条目
@@ -641,7 +641,9 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 10GbE 是 SFP+ 光口，不是 RJ45：普通交换机要么插光模块，要么用那唯一的 GbE 电口
+  - 10GbE 是 SFP+ 光口，不是 RJ45：普通交换机要么插光模块，要么用那唯一的 GbE 电口；把 RTL8127 强制降到 1000BASE-T/Full 实测会让整板挂死，接不通就老实走 RJ45（第三方实测）
+  - 用 Canonical 的 spacemit-k3-flash-firmware 脚本刷 EDK2 会重写 UFS 分区表，出厂 Bianbu 随即不可引导——脚本自称「不动 UFS」，别信（第三方实测）
+  - A100 与 X100 的向量长度（vlenb）不一致，启动时 A100 逐个报 RISCV_ISA_V 错误、每次开机多约 80 秒；加 maxcpus=8 或 nr_cpus=8 可绕过
   - 双显示走 USB-C 的 DP Alt Mode 与 eDP，没有标准 HDMI 口
   - 出厂预装 Bianbu（RuyiSDK 记录为 4.0.1 Desktop）；重装时先确认镜像对应 Jupiter2，而不是通用 K3 镜像
   - 官方页不标价，价格与零售渠道未核实
@@ -649,7 +651,7 @@ items:
   - zh
   - en
   note: 第一块 RVA23-ready 的 K3 单板（厂商说法），pico-ITX 形态加 10GbE SFP+，适合当桌面或网络实验平台。
-  checked: '2026-11-03'
+  checked: '2026-11-29'
   order: 6
   feature: false
   sources:
@@ -657,6 +659,7 @@ items:
   - https://milkv.io/zh/docs/jupiter2/getting-started/quick-start
   - https://matrix.ruyisdk.org/reports/Jupiter2/Bianbu/README/
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Jupiter2
+  - https://www.tunbury.org/2026/11/25/jupiter2/
 - id: a210
   name: 知合计算 A210（玄铁 MelonPi 开发板）
   soc: ZHIHE A210（4×C920 + 4×C908）

@@ -617,7 +617,7 @@ items:
     note: Fedora RISC-V のハードウェアページは Milk-V Jupiter2 を SpacemiT K3 の項目に掲載しています
   - distro: ubuntu
     level: partial
-    note: ベンダーの製品ページは Ubuntu 26.04 を対応 OS として挙げていますが、Canonical 公式の RISC-V ダウンロードページに Jupiter2 専用版は見当たりません
+    note: Canonical の RISC-V ページは SpacemiT K3 プラットフォームを 26.10 以降の対応として挙げています（CoM260 / picoITX / DeepComputing FML13V05。Jupiter2 の名前はありません）。26.04.x の 7.0 カーネルには K3 対応がなく、インストール後にルートデバイス待ちで止まります（第三者の実測、2026-11-25）
   - distro: openkylin
     level: partial
     note: ベンダーの製品ページは OpenKylin 2.0 を挙げていますが、当サイトでは openKylin 公式チャネルに Jupiter2 の項目を見つけられませんでした
@@ -641,7 +641,9 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 10GbE は SFP+ の光ポートで、RJ45 ではありません。一般的なスイッチにつなぐには光モジュールを挿すか、唯一の GbE 有線ポートを使うことになります
+  - 10GbE は SFP+ の光ポートで、RJ45 ではありません。一般的なスイッチにつなぐには光モジュールを挿すか、唯一の GbE 有線ポートを使うことになります。RTL8127 を 1000BASE-T/Full に固定するとボード全体がハングしたとの第三者実測があり、つながらない場合は RJ45 に切り替えてください
+  - Canonical の spacemit-k3-flash-firmware スクリプトで EDK2 を書き込むと UFS のパーティションテーブルが書き換えられ、出荷時の Bianbu が起動しなくなります。スクリプトは「UFS には触れない」としていますが信用できません（第三者の実測）
+  - A100 と X100 でベクトル長（vlenb）が異なるため、起動時に A100 が順に RISCV_ISA_V エラーを出し、起動が約 80 秒長くなります。maxcpus=8 または nr_cpus=8 で回避できます
   - デュアルディスプレイは USB-C の DP Alt Mode と eDP を使うもので、標準の HDMI ポートはありません
   - 出荷時に Bianbu をプリインストール（RuyiSDK の記録は 4.0.1 Desktop）。再インストール時は、汎用の K3 イメージではなく Jupiter2 に対応したイメージかどうかを先に確認してください
   - 公式ページに価格の記載はなく、価格と小売チャネルは未確認です
@@ -649,7 +651,7 @@ items:
   - zh
   - en
   note: RVA23-ready の K3 シングルボードとしては初（ベンダーによる説明）で、pico-ITX 形状に 10GbE SFP+ を加えた構成は、デスクトップやネットワーク実験のプラットフォームに適しています。
-  checked: '2026-11-03'
+  checked: '2026-11-29'
   order: 6
   feature: false
   sources:
@@ -657,6 +659,7 @@ items:
   - https://milkv.io/zh/docs/jupiter2/getting-started/quick-start
   - https://matrix.ruyisdk.org/reports/Jupiter2/Bianbu/README/
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Jupiter2
+  - https://www.tunbury.org/2026/11/25/jupiter2/
 - id: a210
   name: 知合計算 A210（XuanTie MelonPi 開発ボード）
   soc: ZHIHE A210（4×C920 + 4×C908）
