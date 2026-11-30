@@ -590,6 +590,7 @@ items:
   versions:
   - 24.03 LTS SP4（2026-06-30 リリース、RISC-V RVA23 ISO は 2026-09-08）
   - 24.03 LTS SP3（2026-03-09 に長期保守へ移行、RVA20 と RVA23 の2バージョン）
+  - 25.09（RISC-V は ISCAS の SpaceMiT K1 BSP システムイメージで提供、20260110 ビルド、BPI-F3 で実機確認済み）
   boards:
   - board: k3
     level: official
@@ -624,6 +625,9 @@ items:
   - board: visionfive2
     level: community
     note: 23.03 から VisionFive 2 に対応。24.03 のドキュメントでは個別記載なし
+  - board: bpi-f3
+    level: community
+    note: ''
   downloads:
   - label: 公式ダウンロードページ（24.03 LTS SP4 を選択）
     url: https://www.openeuler.org/zh/download/?version=openEuler-24.03_LTS_SP4
@@ -633,6 +637,8 @@ items:
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva20/
   - label: SP3 RISC-V RVA23 ISO ディレクトリ
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva23/
+  - label: SpaceMiT K1 BSP システムイメージディレクトリ（ISCAS、openEuler-RISC-V）
+    url: https://mirror.iscas.ac.cn/openeuler-sig-riscv/openEuler-RISC-V/BSP/spacemit-k1/system-image/
   guides:
   - label: LicheePi 4A への openEuler RISC-V インストール
     url: https://docs.openeuler.org/zh/docs/24.03_LTS/docs/Installation/RISC-V-LicheePi4A.html
@@ -663,6 +669,7 @@ items:
   - ドキュメントはバージョンごとにパスが分かれ、RISC-V のインストールページは 24.03_LTS の下にしかありません。SP3/SP4 のパスは 404 になります
   - サーバー指向です。既定は最小インストールで、デスクトップやマルチメディアの対応はベンダーのデスクトップ版より弱くなります
   - everything ISO は 20GB 級です。通常のユーザーは dvd/netinst で十分です
+  - BPI-F3 のインストール媒体は ISCAS の SpaceMiT K1 BSP システムイメージ（25.09、20260110 ビルド）で、汎用 ISO ではありません。この組み合わせは RuyiSDK の 2026-11-30 レポートでデスクトップ起動まで実測済みです（2025-04 のレポートは「ドキュメント上の対応で起動不可」でした）
   doc_langs:
   - zh
   - en
@@ -670,7 +677,7 @@ items:
   - EulixOS
   - Eulaceura
   note: サーバー／企業向けの RISC-V 基盤で、RVA23 ＋ Server Platform 仕様の整備が最も進んでいます。個人の開発ボード用途なら、サーバー検証をしたい場合を除いて RevyOS/Bianbu の方が楽です。
-  checked: '2026-11-24'
+  checked: '2026-12-01'
   order: 7
   feature: true
   sources:
@@ -710,7 +717,7 @@ items:
     note: ''
   - board: bpi-f3
     level: community
-    note: 2.0 SP2 に SpacemiT K1 イメージあり（BPI-F3 の明記はなく、自分で確認が必要）
+    note: 2.0 SP2 の SpaceMiT K1 Embedded イメージは、RuyiSDK の 2026-11-30 レポートで BPI-F3 上のデスクトップ起動が実測されています
   - board: k3
     level: official
     note: 3.0 は SpacemiT K3 Server / Embedded イメージを提供
@@ -772,7 +779,7 @@ items:
   - zh
   derivatives: []
   note: 中国製デスクトップ OS の RISC-V ブランチですが、ボード対応がバージョンごとに分断されています（3.0 は K3/V100 のみ）。中国製デスクトップスタックを評価したい人向けで、TH1520/K1 の旧ボードの日常用途には向きません。
-  checked: '2026-11-16'
+  checked: '2026-12-01'
   order: 8
   feature: true
   sources:
@@ -921,7 +928,7 @@ items:
   - 26.8.9（MusePi Pro、2026-10-08 ビルド、カーネル 6.18.55 current / 6.6.100 legacy）
   - 26.8.3（BPI-F3 / K3 Pico-ITX、2026-08-21 ビルド）
   - rolling（VisionFive 2 / Orange Pi RV2 / 汎用 UEFI riscv64、2026-11-20 ビルド、OPi RV2 と UEFI イメージは 6.18.64、VF2 はベンダー 6.6.20）
-  - rolling（Banana Pi BPI-F3、2026-11-23 ビルド、current 6.18.64）
+  - rolling（Banana Pi BPI-F3、イメージ 26.11.3、current 6.18.65。RuyiSDK の 2026-11-30 レポートで noble minimal が基本可用と実測）
   - rolling（Milk-V Duo S、26.11.2、2026-11-18 ビルド、edge カーネル 7.3.5）
   boards:
   - board: k3
@@ -929,7 +936,7 @@ items:
     note: MusePi Pro は Platinum（26.11.2：current 6.18.64 / legacy 6.6.100）。K3 Pico-ITX も Platinum です（26.11.2 legacy 6.18.3）
   - board: bpi-f3
     level: official
-    note: Standard 級。安定版 26.8.3（current 6.18.45）、最新 trunk 140 は 6.18.64。Bianbu の変体もあります
+    note: Standard 級。安定版 26.8.3（current 6.18.45）、最新イメージ 26.11.3（current 6.18.65）。Bianbu の変体もあります
   - board: orangepi-rv2
     level: community
     note: Community 級の rolling ビルド（2026-11-20、trunk 137）。Ubuntu 24.04 と Debian 13 の minimal、さらに Ubuntu 24.04 Xfce、カーネル 6.18.64
@@ -972,7 +979,7 @@ items:
   derivatives:
   - DietPi など Armbian/Debian ベースの派生版は VisionFive 2 を非公式にサポートしています
   note: 中国製 RISC-V ボードが「買ってすぐ使える」ようになった最大の功労者です。K3 や BPI-F3 のような新しいボードは、まずこれを確認してください。
-  checked: 2026-11-26
+  checked: '2026-12-01'
   order: 10
   feature: false
   sources:

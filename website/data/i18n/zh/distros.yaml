@@ -590,6 +590,7 @@ items:
   versions:
   - 24.03 LTS SP4（2026-06-30 发布；RISC-V RVA23 ISO 2026-09-08）
   - 24.03 LTS SP3（2026-03-09 转入长期维护；RVA20 + RVA23 双版本）
+  - 25.09（RISC-V 以 ISCAS 的 SpaceMiT K1 BSP 系统镜像提供，20260110 构建；BPI-F3 实测可用）
   boards:
   - board: k3
     level: official
@@ -624,6 +625,9 @@ items:
   - board: visionfive2
     level: community
     note: 23.03 起支持 VisionFive 2，24.03 文档未单列
+  - board: bpi-f3
+    level: community
+    note: ''
   downloads:
   - label: 官方下载页（选 24.03 LTS SP4）
     url: https://www.openeuler.org/zh/download/?version=openEuler-24.03_LTS_SP4
@@ -633,6 +637,8 @@ items:
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva20/
   - label: SP3 RISC-V RVA23 ISO 目录
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva23/
+  - label: SpaceMiT K1 BSP 系统镜像目录（ISCAS，openEuler-RISC-V）
+    url: https://mirror.iscas.ac.cn/openeuler-sig-riscv/openEuler-RISC-V/BSP/spacemit-k1/system-image/
   guides:
   - label: 在 LicheePi 4A 上安装 openEuler RISC-V
     url: https://docs.openeuler.org/zh/docs/24.03_LTS/docs/Installation/RISC-V-LicheePi4A.html
@@ -662,6 +668,7 @@ items:
   - 文档按版本分路径，RISC-V 安装页只挂在 24.03_LTS 路径下，SP3/SP4 路径会 404
   - 服务器导向：默认最小化安装，桌面与多媒体支持弱于厂商桌面发行版
   - everything ISO 20GB 级别，普通用户选 dvd/netinst 即可
+  - BPI-F3 的安装介质是 ISCAS 的 SpaceMiT K1 BSP 系统镜像（25.09，20260110 构建），不是通用 ISO；RuyiSDK 2026-11-30 的报告实测可进桌面，此前 2025-04 的报告是文档称支持但起不来
   doc_langs:
   - zh
   - en
@@ -669,7 +676,7 @@ items:
   - EulixOS
   - Eulaceura
   note: 服务器/企业场景的 RISC-V 底座，RVA23 + Server Platform 规范推进最快；个人开发板用户除非要做服务器验证，否则不如 RevyOS/Bianbu 省事。
-  checked: '2026-11-24'
+  checked: '2026-12-01'
   order: 7
   feature: true
   sources:
@@ -709,7 +716,7 @@ items:
     note: ''
   - board: bpi-f3
     level: community
-    note: 2.0 SP2 有 SpacemiT K1 镜像（未点名 BPI-F3，需自行验证）
+    note: 2.0 SP2 的 SpaceMiT K1 Embedded 镜像经 RuyiSDK 在 BPI-F3 实测可进桌面（2026-11-30 报告）
   - board: k3
     level: official
     note: 3.0 提供 SpacemiT K3 Server / Embedded 镜像
@@ -771,7 +778,7 @@ items:
   - zh
   derivatives: []
   note: 国产桌面 OS 的 RISC-V 分支，板卡覆盖随版本割裂（3.0 只认 K3/V100）。适合想评估国产桌面栈的人，不适合作为 TH1520/K1 老板子的日常系统。
-  checked: '2026-11-16'
+  checked: '2026-12-01'
   order: 8
   feature: true
   sources:
@@ -920,7 +927,7 @@ items:
   - 26.8.9（MusePi Pro；2026-10-08 构建，内核 6.18.55 current / 6.6.100 legacy）
   - 26.8.3（BPI-F3 / K3 Pico-ITX；2026-08-21 构建）
   - rolling（VisionFive 2 / Orange Pi RV2 / 通用 UEFI riscv64；2026-11-20 构建，OPi RV2 与 UEFI 镜像为 6.18.64，VF2 为 vendor 6.6.20）
-  - rolling（Banana Pi BPI-F3；2026-11-23 构建，current 6.18.64）
+  - rolling（Banana Pi BPI-F3；镜像 26.11.3，current 6.18.65；RuyiSDK 2026-11-30 报告实测 noble minimal 基本可用）
   - rolling（Milk-V Duo S；26.11.2，2026-11-18 构建，edge 内核 7.3.5）
   boards:
   - board: k3
@@ -928,7 +935,7 @@ items:
     note: MusePi Pro 为 Platinum（26.11.2：current 6.18.64 / legacy 6.6.100）；K3 Pico-ITX 亦为 Platinum（26.11.2 legacy 6.18.3）
   - board: bpi-f3
     level: official
-    note: Standard 级；稳定版 26.8.3（current 6.18.45），最新 trunk 140 为 6.18.64；另有 Bianbu 变体
+    note: Standard 级；稳定版 26.8.3（current 6.18.45），最新镜像 26.11.3（current 6.18.65）；另有 Bianbu 变体
   - board: orangepi-rv2
     level: community
     note: Community 级 rolling 构建（2026-11-20，trunk 137）：Ubuntu 24.04 与 Debian 13 各有 minimal，另有 Ubuntu 24.04 Xfce，内核 6.18.64
@@ -971,7 +978,7 @@ items:
   derivatives:
   - DietPi 等基于 Armbian/Debian 的衍生版对 VisionFive 2 有非官方支持
   note: 国产 RISC-V 板“能开箱用”的最大功臣；K3/BPI-F3 这类新板优先看它。
-  checked: 2026-11-26
+  checked: '2026-12-01'
   order: 10
   feature: false
   sources:

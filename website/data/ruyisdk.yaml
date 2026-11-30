@@ -1,11 +1,11 @@
 # RuyiSDK 支持矩阵（自动生成，勿手改）
 # 来源：https://github.com/ruyisdk/support-matrix → https://matrix.ruyisdk.org
-# 生成于 2026-11-24
+# 生成于 2026-12-01
 
 source:
   site: "https://matrix.ruyisdk.org"
   repo: "https://github.com/ruyisdk/support-matrix"
-  fetched_at: "2026-11-24"
+  fetched_at: "2026-12-01"
   note: "RuyiSDK 官方测试矩阵：逐板逐系统在真机上的实测报告"
 
 # status 枚举（取自仓库 CONTRIBUTING.md）
@@ -135,12 +135,12 @@ items:
     distro: armbian
     distro_name: "Armbian"
     status: basic
-    last_update: "2025-01-20"
+    last_update: "2026-11-30"
     reports:
-      - ver: "25.2.0"
+      - ver: "26.11.3"
         var: "noble"
         status: "basic"
-        date: "2025-01-20"
+        date: "2026-11-30"
         url: "https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/"
       - ver: "24.5.0"
         var: ""
@@ -197,25 +197,25 @@ items:
     board_name: "Banana Pi BPI-F3"
     distro: openeuler
     distro_name: "openEuler"
-    status: cfh
-    last_update: "2025-04-05"
+    status: good
+    last_update: "2026-11-30"
     reports:
-      - ver: ""
+      - ver: "25.09"
         var: ""
-        status: "cfh"
-        date: "2025-04-05"
+        status: "good"
+        date: "2026-11-30"
         url: "https://matrix.ruyisdk.org/reports/BPI-F3/openEuler/README/"
   - board: bpi-f3
     board_name: "Banana Pi BPI-F3"
     distro: openkylin
     distro_name: "openKylin"
     status: good
-    last_update: "2025-01-20"
+    last_update: "2026-11-30"
     reports:
-      - ver: "2.0-SP1"
+      - ver: "2.0-SP2"
         var: ""
         status: "good"
-        date: "2025-01-20"
+        date: "2026-11-30"
         url: "https://matrix.ruyisdk.org/reports/BPI-F3/openKylin/README/"
   - board: bpi-f3
     board_name: "Banana Pi BPI-F3"

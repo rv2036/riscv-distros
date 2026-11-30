@@ -1083,6 +1083,12 @@ items:
   - distro: gentoo
     level: community
     note: 同上、サードパーティイメージ
+  - distro: openeuler
+    level: community
+    note: ''
+  - distro: openkylin
+    level: community
+    note: ''
   downloads:
   - label: BPI-F3 全イメージページ（Bianbu/Debian/Ubuntu/Fedora/openSUSE/Arch/Gentoo/Armbian）
     url: https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3
@@ -1112,11 +1118,12 @@ items:
   - 公式が推すのは Bianbu だけで、Debian/Ubuntu は主に Armbian のコミュニティイメージに頼ります。しかも Armbian は SD 起動のみ対応です
   - 初期の Bianbu（v1.0.7 未満）は 16GB メモリ版に対応していません
   - HDMI は 1.4/1080p のみで、4K デスクトップには向きません
+  - BPI-F3 では openEuler も openKylin も SpaceMiT K1 専用イメージ（BSP システムイメージ / Embedded 版）でインストールします。各ディストリビューションの汎用 RISC-V ISO ではありません
   doc_langs:
   - zh
   - en
   note: K1 は 2024〜2025 年で最も出荷された高性能 RISC-V SBC チップのひとつで、BPI-F3 はエコシステムが最も雑多です（公式 Bianbu に加え、コミュニティの Armbian/Fedora/openSUSE/Arch/Gentoo にもイメージがあります）。RuyiSDK サポートマトリクスにも BPI-F3 が収録されています。
-  checked: '2026-11-01'
+  checked: '2026-12-01'
   order: 12
   feature: false
   sources:

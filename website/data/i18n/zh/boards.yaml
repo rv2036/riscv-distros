@@ -1081,6 +1081,12 @@ items:
   - distro: gentoo
     level: community
     note: 同上，第三方镜像
+  - distro: openeuler
+    level: community
+    note: ''
+  - distro: openkylin
+    level: community
+    note: ''
   downloads:
   - label: BPI-F3 全量镜像页（Bianbu/Debian/Ubuntu/Fedora/openSUSE/Arch/Gentoo/Armbian）
     url: https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3
@@ -1110,11 +1116,12 @@ items:
   - 官方只主推 Bianbu；Debian/Ubuntu 主要靠 Armbian 社区镜像，且 Armbian 仅支持 SD 启动
   - 早期 Bianbu（<v1.0.7）不支持 16GB 内存版本
   - HDMI 仅 1.4/1080p，不适合 4K 桌面
+  - openEuler 与 openKylin 在 BPI-F3 上都要用 SpacemiT K1 专用镜像（BSP 系统镜像 / Embedded 版）安装，不是各发行版的通用 RISC-V ISO
   doc_langs:
   - zh
   - en
   note: K1 是 2024-2025 出货量最大的高性能 RISC-V SBC 芯片之一，BPI-F3 生态最杂（官方 Bianbu + 社区 Armbian/Fedora/openSUSE/Arch/Gentoo 都有镜像）。RuyiSDK 支持矩阵也收录了 BPI-F3。
-  checked: '2026-11-01'
+  checked: '2026-12-01'
   order: 12
   feature: false
   sources:
