@@ -606,6 +606,7 @@ items:
   versions:
   - 24.03 LTS SP4 (выпущен 2026-06-30; RISC-V RVA23 ISO 2026-09-08)
   - 24.03 LTS SP3 (с 2026-03-09 в долгосрочной поддержке; две версии RVA20 + RVA23)
+  - 25.09 (RISC-V поставляется как системные образы BSP SpacemiT K1 от ISCAS, сборка 20260110; проверено на BPI-F3)
   boards:
   - board: k3
     level: official
@@ -640,6 +641,9 @@ items:
   - board: visionfive2
     level: community
     note: Начиная с 23.03 поддерживается VisionFive 2, в документации 24.03 отдельно не указан
+  - board: bpi-f3
+    level: community
+    note: ''
   downloads:
   - label: Официальная страница загрузки (выбрать 24.03 LTS SP4)
     url: https://www.openeuler.org/zh/download/?version=openEuler-24.03_LTS_SP4
@@ -649,6 +653,8 @@ items:
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva20/
   - label: Каталог ISO SP3 RISC-V RVA23
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva23/
+  - label: Каталог системных образов BSP SpacemiT K1 (ISCAS, openEuler-RISC-V)
+    url: https://mirror.iscas.ac.cn/openeuler-sig-riscv/openEuler-RISC-V/BSP/spacemit-k1/system-image/
   guides:
   - label: Установка openEuler RISC-V на LicheePi 4A
     url: https://docs.openeuler.org/zh/docs/24.03_LTS/docs/Installation/RISC-V-LicheePi4A.html
@@ -679,6 +685,8 @@ items:
   - 'Документация разложена по путям версий: страница установки RISC-V доступна только по пути 24.03_LTS, по путям SP3/SP4 будет 404'
   - 'Ориентация на серверы: по умолчанию минимальная установка, поддержка рабочего стола и мультимедиа слабее, чем у настольных дистрибутивов производителей'
   - ISO everything — порядка 20 ГБ; обычному пользователю достаточно dvd/netinst
+  - На BPI-F3 установочный носитель — системный образ BSP SpacemiT K1 от ISCAS (25.09, сборка 20260110), а не универсальный ISO; в отчёте RuyiSDK от 2026-11-30 эта комбинация доходит до рабочего стола,
+    тогда как отчёт 2025-04 фиксировал поддержку только в документации без загрузки
   doc_langs:
   - zh
   - en
@@ -687,7 +695,7 @@ items:
   - Eulaceura
   note: База RISC-V для серверных/корпоративных сценариев, быстрее всех продвигается RVA23 + спецификация Server Platform; пользователям персональных плат разработчика, если только не нужна серверная проверка,
     проще с RevyOS/Bianbu.
-  checked: '2026-11-24'
+  checked: '2026-12-01'
   order: 7
   feature: true
   sources:
@@ -728,7 +736,7 @@ items:
     note: ''
   - board: bpi-f3
     level: community
-    note: В 2.0 SP2 есть образ SpacemiT K1 (BPI-F3 не указан, требуется самостоятельная проверка)
+    note: В отчёте RuyiSDK от 2026-11-30 проверено, что образ SpacemiT K1 Embedded из 2.0 SP2 на BPI-F3 доходит до рабочего стола
   - board: k3
     level: official
     note: В 3.0 предоставляются образы SpacemiT K3 Server / Embedded
@@ -792,7 +800,7 @@ items:
   derivatives: []
   note: RISC-V-ветка китайской настольной ОС, покрытие плат разорвано по версиям (3.0 поддерживает только K3/V100). Подходит для оценки китайского настольного стека, не подходит как повседневная система
     для старых плат TH1520/K1.
-  checked: '2026-11-16'
+  checked: '2026-12-01'
   order: 8
   feature: true
   sources:
@@ -944,7 +952,7 @@ items:
   - 26.8.9 (MusePi Pro; сборка 2026-10-08, ядро 6.18.55 current / 6.6.100 legacy)
   - 26.8.3 (BPI-F3 / K3 Pico-ITX; сборка 2026-08-21)
   - rolling (VisionFive 2 / Orange Pi RV2 / универсальный UEFI riscv64; сборка 2026-11-20, 6.18.64 на OPi RV2 и образах UEFI, вендорское 6.6.20 на VF2)
-  - rolling (Banana Pi BPI-F3; сборка 2026-11-23, current 6.18.64)
+  - rolling (Banana Pi BPI-F3; образ 26.11.3, current 6.18.65; по отчёту RuyiSDK от 2026-11-30 образ noble minimal в основном работоспособен)
   - rolling (Milk-V Duo S; 26.11.2, сборка 2026-11-18, ядро edge 7.3.5)
   boards:
   - board: k3
@@ -952,7 +960,7 @@ items:
     note: MusePi Pro — уровень Platinum (26.11.2, current 6.18.64 / legacy 6.6.100); K3 Pico-ITX также Platinum (26.11.2 legacy 6.18.3)
   - board: bpi-f3
     level: official
-    note: Уровень Standard; стабильная 26.8.3 (current 6.18.45), последний trunk 140 — 6.18.64; есть также вариант Bianbu
+    note: Уровень Standard; стабильная версия 26.8.3 (current 6.18.45), последний образ 26.11.3 (current 6.18.65); есть вариант Bianbu
   - board: orangepi-rv2
     level: community
     note: Сборка rolling уровня Community (2026-11-20, trunk 137) — Ubuntu 24.04 и Debian 13 minimal, а также Ubuntu 24.04 Xfce, ядро 6.18.64
@@ -995,7 +1003,7 @@ items:
   derivatives:
   - Производные от Armbian/Debian, такие как DietPi, имеют неофициальную поддержку VisionFive 2
   note: Во многом благодаря ему китайские платы RISC-V «работают из коробки»; для новых плат вроде K3/BPI-F3 смотрите в первую очередь на него.
-  checked: 2026-11-26
+  checked: '2026-12-01'
   order: 10
   feature: false
   sources:
@@ -1963,7 +1971,7 @@ items:
   based_on: Собственная сборка (RPM + dnf, rolling release); ядро 7.2.6 / LTS 6.18.54, тулчейн GCC 16.2 / glibc в комплекте
   audience: vendor
   versions:
-  - '2026-11-12 (установочный ISO RVA23, 1,24 ГБ, собран 2026-11-17; лежит в каталоге dropout, а не в официальной линейке Creek, без примечаний к выпуску)'
+  - 2026-11-12 (установочный ISO RVA23, 1,24 ГБ, собран 2026-11-17; лежит в каталоге dropout, а не в официальной линейке Creek, без примечаний к выпуску)
   - '2026-11-05 (артефакты канала Creek: только rootfs и OCI tar-снимки RVA20, без установочного ISO)'
   - 2026.09 (сборка 2026-09-29, последний официально анонсированный полный набор ISO, включая RVA23)
   - 2026.08（2026-08-26）
@@ -2008,7 +2016,8 @@ items:
   gotchas:
   - 'Rolling-релиз без LTS: ежемесячные версии могут сильно меняться и не подходят в качестве стабильной производственной основы'
   - Образы выпускаются в двух вариантах — RVA20 и RVA23; при неверном выборе система не загрузится на ядрах, не поддерживающих соответствующий profile
-  - Артефакты Creek от 2026-11-05 — только rootfs / OCI-снимки RVA20; в каталоге dropout отдельно лежит установочный ISO RVA23 от 2026-11-12, но без примечаний к выпуску, и документация по-прежнему считает 2026.09 последним официальным релизом
+  - Артефакты Creek от 2026-11-05 — только rootfs / OCI-снимки RVA20; в каталоге dropout отдельно лежит установочный ISO RVA23 от 2026-11-12, но без примечаний к выпуску, и документация по-прежнему считает
+    2026.09 последним официальным релизом
   - Для K3 требуется комплект Ruyi Firmware (coreboot+OpenSBI+EDK2); у большинства обычных плат разработчика с U-Boot готовых образов нет
   - Установщик форматирует весь диск и по умолчанию ориентирован на серверы/рабочие станции, а не на готовый к использованию китайский рабочий стол
   - Документация полностью на английском, материалов на китайском очень мало; сообщество небольшое

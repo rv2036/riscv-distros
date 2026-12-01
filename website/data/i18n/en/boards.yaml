@@ -625,7 +625,8 @@ items:
     note: The Fedora RISC-V hardware page lists the Milk-V Jupiter2 under the SpacemiT K3 entry
   - distro: ubuntu
     level: partial
-    note: Canonical's RISC-V page lists SpacemiT K3 platforms as supported from 26.10 (CoM260 / picoITX / DeepComputing FML13V05; Jupiter2 is not named). The 7.0 kernel in 26.04.x has no K3 support, so it stalls waiting for a root device after install (third-party test, 2026-11-25)
+    note: Canonical's RISC-V page lists SpacemiT K3 platforms as supported from 26.10 (CoM260 / picoITX / DeepComputing FML13V05; Jupiter2 is not named). The 7.0 kernel in 26.04.x has no K3 support, so
+      it stalls waiting for a root device after install (third-party test, 2026-11-25)
   - distro: openkylin
     level: partial
     note: The vendor product page lists OpenKylin 2.0; this site found no Jupiter2 entry in OpenKylin's official channels
@@ -649,8 +650,10 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 'The 10GbE port is an SFP+ optical port, not RJ45: on an ordinary switch you either fit an optical module or use the single GbE copper port; forcing the RTL8127 down to 1000BASE-T/Full hung the whole board in a third-party test, so fall back to RJ45'
-  - Flashing EDK2 with Canonical's spacemit-k3-flash-firmware script rewrites the UFS partition table and leaves the factory Bianbu unbootable, even though the script claims it leaves UFS alone (third-party test)
+  - 'The 10GbE port is an SFP+ optical port, not RJ45: on an ordinary switch you either fit an optical module or use the single GbE copper port; forcing the RTL8127 down to 1000BASE-T/Full hung the whole
+    board in a third-party test, so fall back to RJ45'
+  - Flashing EDK2 with Canonical's spacemit-k3-flash-firmware script rewrites the UFS partition table and leaves the factory Bianbu unbootable, even though the script claims it leaves UFS alone (third-party
+    test)
   - The A100 cores have a different vector length (vlenb) from the X100s, so each A100 logs a RISCV_ISA_V error at boot and adds roughly 80 seconds per boot; maxcpus=8 or nr_cpus=8 works around it
   - Dual display runs over USB-C DP Alt Mode and eDP; there is no standard HDMI port
   - Ships with Bianbu (RuyiSDK records 4.0.1 Desktop); before reinstalling, make sure the image is for the Jupiter2 and not a generic K3 image
@@ -1097,6 +1100,12 @@ items:
   - distro: gentoo
     level: community
     note: As above, a third-party image
+  - distro: openeuler
+    level: community
+    note: ''
+  - distro: openkylin
+    level: community
+    note: ''
   downloads:
   - label: BPI-F3 full image page (Bianbu/Debian/Ubuntu/Fedora/openSUSE/Arch/Gentoo/Armbian)
     url: https://docs.banana-pi.org/en/BPI-F3/BananaPi_BPI-F3
@@ -1126,12 +1135,13 @@ items:
   - The vendor pushes Bianbu only; Debian/Ubuntu come mainly from Armbian community images, and Armbian supports SD boot only
   - Early Bianbu (<v1.0.7) does not support the 16GB memory version
   - HDMI is 1.4/1080p only — not suitable for a 4K desktop
+  - On BPI-F3 both openEuler and openKylin need SpacemiT K1 specific images (BSP system image / Embedded edition), not the generic RISC-V ISO of either distro
   doc_langs:
   - zh
   - en
   note: K1 was one of the highest-volume high-performance RISC-V SBC chips in 2024-2025, and the BPI-F3 has the most varied ecosystem (official Bianbu plus community Armbian/Fedora/openSUSE/Arch/Gentoo
     images). The RuyiSDK support matrix covers the BPI-F3 too.
-  checked: '2026-11-01'
+  checked: '2026-12-01'
   order: 12
   feature: false
   sources:

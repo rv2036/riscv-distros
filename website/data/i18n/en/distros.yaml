@@ -602,6 +602,7 @@ items:
   versions:
   - 24.03 LTS SP4 (released 2026-06-30; RISC-V RVA23 ISO 2026-09-08)
   - 24.03 LTS SP3 (moved to long-term maintenance 2026-03-09; both RVA20 and RVA23 builds)
+  - 25.09 (RISC-V is delivered as ISCAS SpaceMiT K1 BSP system images, 20260110 build; verified on BPI-F3)
   boards:
   - board: k3
     level: official
@@ -636,6 +637,9 @@ items:
   - board: visionfive2
     level: community
     note: VisionFive 2 supported since 23.03; not listed separately in the 24.03 docs
+  - board: bpi-f3
+    level: community
+    note: ''
   downloads:
   - label: Official download page (choose 24.03 LTS SP4)
     url: https://www.openeuler.org/zh/download/?version=openEuler-24.03_LTS_SP4
@@ -645,6 +649,8 @@ items:
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva20/
   - label: SP3 RISC-V RVA23 ISO directory
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva23/
+  - label: SpacemiT K1 BSP system image directory (ISCAS, openEuler-RISC-V)
+    url: https://mirror.iscas.ac.cn/openeuler-sig-riscv/openEuler-RISC-V/BSP/spacemit-k1/system-image/
   guides:
   - label: Installing openEuler RISC-V on LicheePi 4A
     url: https://docs.openeuler.org/zh/docs/24.03_LTS/docs/Installation/RISC-V-LicheePi4A.html
@@ -675,6 +681,8 @@ items:
   - Docs are versioned by path and the RISC-V install page only exists under 24.03_LTS, so SP3/SP4 paths 404
   - 'Server-oriented: minimal install by default, with weaker desktop and multimedia support than vendor desktop distros'
   - The everything ISO is around 20GB; most users should take dvd/netinst
+  - On BPI-F3 the install medium is the ISCAS SpaceMiT K1 BSP system image (25.09, 20260110 build), not a generic ISO; RuyiSDK's 2026-11-30 report shows it reaching the desktop, while the 2025-04 report
+    was documented support that would not boot
   doc_langs:
   - zh
   - en
@@ -682,7 +690,7 @@ items:
   - EulixOS
   - Eulaceura
   note: An RISC-V base for server/enterprise use, moving fastest on RVA23 + Server Platform; unless you are validating server scenarios, RevyOS/Bianbu will save you trouble on a dev board.
-  checked: '2026-11-24'
+  checked: '2026-12-01'
   order: 7
   feature: true
   sources:
@@ -723,7 +731,7 @@ items:
     note: ''
   - board: bpi-f3
     level: community
-    note: 2.0 SP2 has a SpacemiT K1 image (BPI-F3 is not named; verify yourself)
+    note: RuyiSDK's 2026-11-30 report verified that the 2.0 SP2 SpacemiT K1 Embedded image reaches the desktop on BPI-F3
   - board: k3
     level: official
     note: 3.0 provides SpacemiT K3 Server / Embedded images
@@ -787,7 +795,7 @@ items:
   derivatives: []
   note: The RISC-V branch of a domestic desktop OS, with board coverage split across versions (3.0 only knows K3/V100). Good for evaluating a domestic desktop stack, not as a daily driver on older TH1520/K1
     boards.
-  checked: '2026-11-16'
+  checked: '2026-12-01'
   order: 8
   feature: true
   sources:
@@ -938,7 +946,7 @@ items:
   - 26.8.9 (MusePi Pro; built 2026-10-08, kernel 6.18.55 current / 6.6.100 legacy)
   - 26.8.3 (BPI-F3 / K3 Pico-ITX; built 2026-08-21)
   - rolling (VisionFive 2 / Orange Pi RV2 / generic UEFI riscv64; built 2026-11-20, 6.18.64 on OPi RV2 and the UEFI images, vendor 6.6.20 on VF2)
-  - rolling (Banana Pi BPI-F3; built 2026-11-23, current 6.18.64)
+  - rolling (Banana Pi BPI-F3; image 26.11.3, current 6.18.65; RuyiSDK's 2026-11-30 report finds the noble minimal image basically usable)
   - rolling (Milk-V Duo S; 26.11.2, built 2026-11-18, edge kernel 7.3.5)
   boards:
   - board: k3
@@ -946,7 +954,7 @@ items:
     note: MusePi Pro is Platinum (26.11.2, current 6.18.64 / legacy 6.6.100); K3 Pico-ITX is also Platinum (26.11.2 legacy 6.18.3)
   - board: bpi-f3
     level: official
-    note: Standard tier; stable 26.8.3 (current 6.18.45), latest trunk 140 runs 6.18.64; a Bianbu variant also exists
+    note: Standard tier; stable 26.8.3 (current 6.18.45), latest image 26.11.3 (current 6.18.65); a Bianbu variant also exists
   - board: orangepi-rv2
     level: community
     note: Community-tier rolling build (2026-11-20, trunk 137) — Ubuntu 24.04 and Debian 13 minimal plus Ubuntu 24.04 Xfce, kernel 6.18.64
@@ -989,7 +997,7 @@ items:
   derivatives:
   - Unofficial VisionFive 2 support exists in derivatives such as DietPi (Armbian/Debian based)
   note: The main reason domestic RISC-V boards are usable out of the box; look here first for newer boards like K3/BPI-F3.
-  checked: 2026-11-26
+  checked: '2026-12-01'
   order: 10
   feature: false
   sources:
@@ -1953,7 +1961,7 @@ items:
   based_on: Independent, self-built (RPM + dnf, rolling release); kernel 7.2.6 / LTS 6.18.54, toolchain GCC 16.2 with its own glibc
   audience: vendor
   versions:
-  - '2026-11-12 (RVA23 installer ISO, 1.24 GB, built 2026-11-17; published under the dropout directory, not the formal Creek release line, with no release notes)'
+  - 2026-11-12 (RVA23 installer ISO, 1.24 GB, built 2026-11-17; published under the dropout directory, not the formal Creek release line, with no release notes)
   - '2026-11-05 (Creek-channel artifacts: RVA20 rootfs and OCI tar snapshots only, no installer ISO)'
   - 2026.09 (built 2026-09-29, the most recent formally announced full ISO set, includes RVA23)
   - 2026.08 (2026-08-26)
@@ -1998,7 +2006,8 @@ items:
   gotchas:
   - Rolling release with no LTS; monthly builds can change a lot, so it is a poor stable production base
   - Images come in RVA20 and RVA23 sets; the wrong one won't boot on cores without that profile
-  - Since 2026-11-05 the Creek artifacts are RVA20 rootfs / OCI snapshots only; the dropout directory separately holds a 2026-11-12 RVA23 installer ISO, but without release notes, and the docs still treat 2026.09 as the latest formal release
+  - Since 2026-11-05 the Creek artifacts are RVA20 rootfs / OCI snapshots only; the dropout directory separately holds a 2026-11-12 RVA23 installer ISO, but without release notes, and the docs still treat
+    2026.09 as the latest formal release
   - K3 needs the matching Ruyi Firmware (coreboot+OpenSBI+EDK2), and most ordinary U-Boot boards have no ready image
   - The installer wipes the whole disk and targets servers/workstations by default — not an out-of-the-box Chinese desktop
   - Docs are all English with very little Chinese material, and the community is small
