@@ -509,8 +509,8 @@ items:
     level: official
     note: 공식 SDK가 buildroot 설정과 이미지를 제공합니다.
   - distro: openkylin
-    level: vendor-claim
-    note: 공식 사양 페이지에 OpenKylin 지원이 적혀 있지만 공개 이미지 다운로드는 보이지 않습니다.
+    level: official
+    note: openKylin 3.0은 K3 Server / Embedded 이미지(zip, 2026-08-27 빌드)를 제공합니다. 2026-11-30 커뮤니티 공지에서 K3 Pico-ITX에서의 동작(후모 LM50 PCIe 가속 카드 포함)을 확인했습니다.
   - distro: deepin
     level: vendor-claim
     note: 공식 사양 페이지에 Deepin 지원이 적혀 있지만 공개 이미지 다운로드는 보이지 않습니다.
@@ -575,11 +575,13 @@ items:
   - zh
   - en
   note: 공식 명칭은 K3-CoM260(260pin SO-DIMM 코어 보드)이고 과제의 SOM260이 이 형태입니다. Pico-ITX와 CoM260은 SoC/SDK와 시스템 이미지를 공유합니다. K3는 2026-04-30 글로벌 판매를 시작해 2026-05부터 양산 공개 판매에 들어갔습니다.
-  checked: '2026-11-03'
+  checked: '2026-12-02'
   order: 5
   feature: true
   sources:
   - https://ubuntu.com/hardware/docs/boards/how-to/ubuntu_supported/spacemit-k3
+  - https://www.openkylin.top/news/4249-cn.html
+  - https://cdimage.openkylin.top/3.0/openKylin-Server-V3.0-Release-spacemit-k3-riscv64.zip
   - https://tinycomputers.io/posts/spacemit-k3-ubuntu-kvm-follow-up.html
   - https://archive.spacemit.com/image/k3/version/bianbu/
   - https://archive.spacemit.com/image/k3/version/debian/

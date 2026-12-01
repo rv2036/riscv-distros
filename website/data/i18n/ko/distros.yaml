@@ -1455,7 +1455,7 @@ items:
   based_on: 독립 (소스 빌드, OpenRC/systemd 선택)
   audience: advanced
   versions:
-  - rolling(stage3 rv64_lp64d-openrc 20261116T160104Z)
+  - rolling(stage3 rv64_lp64d-openrc 20261130T170103Z)
   boards:
   - board: qemu
     level: official
@@ -1501,7 +1501,7 @@ items:
   - en
   derivatives: []
   note: 숙련자에게는 편하고 초보자에게는 진입장벽이 높습니다. 문서는 충실하지만 전 과정 수동 설치라 깊게 커스터마이즈하거나 임베디드 rootfs를 만들 사람에게 맞습니다.
-  checked: '2026-11-18'
+  checked: '2026-12-02'
   order: 17
   feature: false
   sources:
@@ -1931,6 +1931,7 @@ items:
   based_on: 독립 자체 빌드 (RPM + dnf, 롤링 릴리스). 커널 7.2.6 / LTS 6.18.54, 툴체인 GCC 16.2 / glibc 내장
   audience: vendor
   versions:
+  - 2026-12-01(Creek 롤링 스냅샷: RVA20 / RVA23 두 세트의 완전한 산출물, Server DVD, Workstation KDE/labwc, rootfs, OCI 포함. 2026-11-29 빌드, 릴리스 노트 없음)
   - 2026-11-12(RVA23 설치 ISO, 1.24 GB, 2026-11-17 빌드. 다운로드 사이트의 dropout 디렉터리에 있으며 Creek 정식 릴리스 라인이 아니고 릴리스 노트도 없음)
   - '2026-11-05(Creek 채널 산출물: RVA20 rootfs와 OCI tar 스냅샷만 있고 설치 ISO는 없음)'
   - 2026.09(2026-09-29 빌드, 마지막으로 공식 발표된 완전한 ISO 세트, RVA23 포함)
@@ -1944,6 +1945,8 @@ items:
     level: community
     note: Ruyi Firmware(coreboot+OpenSBI+EDK2)로 SpaceMiT K3 Pico ITX에서 펌웨어→데스크톱 전 과정을 검증했습니다.
   downloads:
+  - label: 2026-12-01 스냅샷 디렉터리 (RVA20 / RVA23 두 세트, Server / Workstation ISO 포함)
+    url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: 다운로드 사이트 전체 디렉터리 (Creek 버전 라인)
     url: https://releases.openruyi.cn/creek/
   - label: 2026-11-12 RVA23 설치 ISO(dropout 디렉터리)
@@ -1976,7 +1979,7 @@ items:
   gotchas:
   - 롤링 릴리스에 LTS가 없어 월간 버전이 크게 바뀔 수 있고 안정적인 운영 기반으로는 부적합합니다.
   - 이미지가 RVA20 / RVA23 두 세트라 해당 profile을 지원하지 않는 코어에서는 부팅되지 않습니다.
-  - 2026-11-05 Creek 산출물은 RVA20 rootfs / OCI 스냅샷뿐입니다. dropout 디렉터리에 2026-11-12 RVA23 설치 ISO가 따로 있지만 릴리스 노트가 없고, 공식 문서는 여전히 2026.09를 최신 정식 버전으로 다룹니다
+  - Creek 스냅샷은 날짜별로 공개됩니다. 2026-11-05에는 RVA20 rootfs / OCI만 있었지만 2026-12-01부터 RVA20 / RVA23 두 세트의 완전한 ISO가 다시 제공됩니다. dropout 디렉터리에는 2026-11-12 RVA23 설치 ISO가 따로 있습니다. 모두 릴리스 노트가 없고 공식 문서는 여전히 2026.09를 최신 정식 버전으로 다룹니다
   - K3는 Ruyi Firmware(coreboot+OpenSBI+EDK2)가 필요하고 일반 U-Boot 개발 보드 대부분은 바로 쓸 이미지가 없습니다.
   - 설치 프로그램이 디스크를 통째로 포맷하고 기본이 서버/워크스테이션이라 중국어 데스크톱을 바로 쓰는 형태가 아닙니다.
   - 문서가 전부 영문이고 중국어 자료는 드물며 커뮤니티 규모도 작습니다.
@@ -1984,11 +1987,12 @@ items:
   - en
   derivatives: []
   note: 주로 벤더/생태계 테스트용입니다. 공식 포지셔닝이 ‘조기 검증’이라 펌웨어·플랫폼 의미론·커널 상호운용 문제를 빨리 드러내 벤더 분기를 줄이는 것이 목적입니다. 일반 사용자는 보통 필요 없고 일상용은 Bianbu / RevyOS / openKylin 같은 벤더 배포판을 고르세요. 비용 없이 맛보려면 QEMU 이미지부터 쓰면 됩니다.
-  checked: '2026-11-28'
+  checked: '2026-12-02'
   order: 25
   feature: false
   sources:
   - https://releases.openruyi.cn/creek/
+  - https://releases.openruyi.cn/creek/2026-12-01/
   - https://releases.openruyi.cn/dropout/2026-11/rva23/openRuyi.riscv64-2026.11.12.install.iso
   - https://releases.openruyi.cn/creek/2026-11-05/rva20/
   - https://releases.openruyi.cn/creek/2026.09/
