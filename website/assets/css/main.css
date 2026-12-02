@@ -655,6 +655,7 @@ th { color: var(--fg-mute); font-weight: 600; }
 .badge.lv-community { background: var(--badge-bg); color: var(--fg); border-color: var(--line); }
 .badge.lv-partial { background: var(--badge-bg); color: var(--warn); border-color: var(--line); }
 .badge.lv-none { background: var(--badge-bg); color: var(--fg-mute); border-color: var(--line); }
+.badge.lv-vendor-claim { background: var(--badge-bg); color: var(--fg-mute); border-color: var(--line); border-style: dashed; }
 
 /* 支持矩阵表 */
 .matrix-wrap { overflow-x: auto; margin: 1.2rem 0 0; border: 1px solid var(--line); border-radius: var(--radius); }

@@ -56,6 +56,7 @@ downstream = "Дистрибутив вендора"
 official = "Официально"
 community = "Сообщество"
 partial = "Частично"
+vendor-claim = "Заявлено производителем"
 none = "Нет"
 
 [kind]

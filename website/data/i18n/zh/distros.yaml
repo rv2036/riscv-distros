@@ -1449,7 +1449,7 @@ items:
   based_on: 独立（源码构建，OpenRC/systemd 可选）
   audience: advanced
   versions:
-  - rolling（stage3 rv64_lp64d-openrc 20261116T160104Z）
+  - rolling（stage3 rv64_lp64d-openrc 20261130T170103Z）
   boards:
   - board: qemu
     level: official
@@ -1495,7 +1495,7 @@ items:
   - en
   derivatives: []
   note: 老手友好、新手劝退：文档齐全但全手工安装，适合想深度定制或做嵌入式 rootfs 的人。
-  checked: '2026-11-18'
+  checked: '2026-12-02'
   order: 17
   feature: false
   sources:
@@ -1925,6 +1925,7 @@ items:
   based_on: 独立自建（RPM + dnf，滚动发布）；内核 7.2.6 / LTS 6.18.54，工具链 GCC 16.2 / glibc 自带
   audience: vendor
   versions:
+  - 2026-12-01（Creek 滚动快照：RVA20 / RVA23 两套完整制品，含 Server DVD、Workstation KDE/labwc、rootfs 与 OCI；构建于 2026-11-29，无发布说明）
   - 2026-11-12（RVA23 安装 ISO，1.24 GB，构建于 2026-11-17；放在下载站 dropout 目录，不是 Creek 正式版本线，也没有发布说明）
   - 2026-11-05（Creek 通道制品：仅 RVA20 的 rootfs 与 OCI tar 快照，无安装 ISO）
   - 2026.09（2026-09-29 构建，最近一套正式发布的完整 ISO，含 RVA23）
@@ -1938,6 +1939,8 @@ items:
     level: community
     note: Ruyi Firmware（coreboot+OpenSBI+EDK2）在 SpacemiT K3 Pico ITX 上验证固件→桌面全流程
   downloads:
+  - label: 2026-12-01 快照目录（RVA20 / RVA23 两套，含 Server / Workstation ISO）
+    url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: 下载站总目录（Creek 版本线）
     url: https://releases.openruyi.cn/creek/
   - label: 2026-11-12 RVA23 安装 ISO（dropout 目录）
@@ -1970,7 +1973,7 @@ items:
   gotchas:
   - 滚动发布、无 LTS，月度版本可能大改，不适合当稳定生产底座
   - 镜像分 RVA20 / RVA23 两套，选错会在不支持对应 profile 的核上起不来
-  - 2026-11-05 的 Creek 制品只有 RVA20 的 rootfs / OCI 快照；dropout 目录另有 2026-11-12 的 RVA23 安装 ISO，但无发布说明，官方文档仍以 2026.09 为最近正式版本
+  - Creek 快照按日期发布：2026-11-05 只有 RVA20 的 rootfs / OCI，2026-12-01 起恢复 RVA20 / RVA23 两套完整 ISO；dropout 目录另有 2026-11-12 的 RVA23 安装 ISO。均无发布说明，官方文档仍以 2026.09 为最近正式版本
   - K3 需要配套 Ruyi Firmware（coreboot+OpenSBI+EDK2），多数普通 U-Boot 开发板没有现成镜像
   - 安装器整盘格式化，且默认面向服务器/工作站，不是开箱即用的中文桌面
   - 文档全英文，中文资料很少；社区规模小
@@ -1978,11 +1981,12 @@ items:
   - en
   derivatives: []
   note: 主要供厂商/生态测试用：官方定位就是『早期验证』——尽早暴露固件、平台语义与内核互操作问题，让厂商少的分叉。普通用户一般不需要装它，日常使用请选 Bianbu / RevyOS / openKylin 这类厂商发行版；想零成本体验可先用它的 QEMU 镜像。
-  checked: '2026-11-28'
+  checked: '2026-12-02'
   order: 25
   feature: false
   sources:
   - https://releases.openruyi.cn/creek/
+  - https://releases.openruyi.cn/creek/2026-12-01/
   - https://releases.openruyi.cn/dropout/2026-11/rva23/openRuyi.riscv64-2026.11.12.install.iso
   - https://releases.openruyi.cn/creek/2026-11-05/rva20/
   - https://releases.openruyi.cn/creek/2026.09/
