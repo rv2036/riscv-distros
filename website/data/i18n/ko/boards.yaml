@@ -297,8 +297,8 @@ items:
     level: community
     note: archriscv가 TH1520을 지원합니다.
   - distro: armbian
-    level: community
-    note: Armbian이 LicheePi 4A를 공식 지원합니다.
+    level: partial
+    note: Armbian은 이 보드를 EOS(지원 종료, config/boards/licheepi-4a.eos)로 표시했고 새 보드 페이지 /boards/licheepi-4a/는 404를 반환합니다. 남은 것은 과거 이미지뿐입니다
   - distro: gentoo
     level: community
     note: Gentoo wiki에 TH1520 전용 페이지가 있습니다.
@@ -368,7 +368,7 @@ items:
   - en
   - zh
   note: TH1520 중 자료가 가장 많고 커뮤니티가 가장 큰 보드입니다. RevyOS 데스크톱은 쓸 만하지만 GPU/NPU가 클로즈드소스인 점이 아픕니다. openwrt 등 커뮤니티 파생판도 있습니다(표준 배포판 id에는 미포함).
-  checked: '2026-11-24'
+  checked: '2026-12-03'
   order: 3
   feature: true
   sources:
@@ -389,6 +389,7 @@ items:
   - https://matrix.ruyisdk.org/reports/LicheePi4A/irradium/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/armbian/build/blob/main/config/boards/licheepi-4a.eos
 - id: meles
   name: Milk-V Meles
   soc: 'T-Head TH1520: 4×C910 @1.85GHz + C906 + E902, 4TOPS NPU'
@@ -503,7 +504,7 @@ items:
     level: official
     note: Debian 13 GNOME/XFCE/Minimal 이미지(2026-07-30 빌드).
   - distro: armbian
-    level: community
+    level: official
     note: ''
   - distro: buildroot
     level: official
@@ -532,6 +533,8 @@ items:
     url: https://archive.spacemit.com/image/k3/version/ubuntu/26.04/
   - label: Buildroot K3 이미지
     url: https://archive.spacemit.com/image/k3/version/buildroot/
+  - label: Ruyi Firmware(openRuyi 프로젝트의 K3 UEFI 펌웨어, coreboot -> OpenSBI -> EDK2)
+    url: https://github.com/openRuyi-Project/ruyifirmware/releases
   guides:
   - label: K3 Pico-ITX 공식 제품 페이지 (사양과 OS 목록)
     url: https://www.spacemit.com/community/development-kit/k3-pico-itx
@@ -571,11 +574,12 @@ items:
   - KVM — 벤더 커널에서는 modprobe kvm이 곧바로 oops가 납니다(Bianbu 4.0.4 / 6.18.3, 이후 빌드는 미확인). 메인라인 커널의 Ubuntu 26.10에서는 Linux 게스트가 동작합니다.
   - 리뷰에서 10GbE SFP+가 link되지 않고 기가비트 포트만 동작했습니다. 10GbE 드라이버와 광모듈 호환은 실측이 필요합니다.
   - 채널 가격 차이가 크고 관세도 직접 부담해야 합니다. Milk-V Jupiter2 문서는 아직 stub이라 주로 SpacemiT 공식 문서에 의존합니다.
+  - Ruyi Firmware는 메인라인 커널만 지원(벤더 Bianbu 6.18 커널 미지원). UEFI 드라이버 에뮬레이션은 기본 꺼짐이며 펌웨어 업데이트 시 다시 꺼짐
   doc_langs:
   - zh
   - en
   note: 공식 명칭은 K3-CoM260(260pin SO-DIMM 코어 보드)이고 과제의 SOM260이 이 형태입니다. Pico-ITX와 CoM260은 SoC/SDK와 시스템 이미지를 공유합니다. K3는 2026-04-30 글로벌 판매를 시작해 2026-05부터 양산 공개 판매에 들어갔습니다.
-  checked: '2026-12-02'
+  checked: '2026-12-03'
   order: 5
   feature: true
   sources:
@@ -595,6 +599,7 @@ items:
   - https://forum.banana-pi.org/t/public-sale-banana-pi-spacemit-bpi-sm10-k3-com260-and-k3-pico-itx-sbc/27279
   - https://matrix.ruyisdk.org/reports/K3-Pico-ITX/Bianbu/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/openRuyi-Project/ruyifirmware/releases
 - id: jupiter2
   name: Milk-V Jupiter2
   soc: 'SpacemiT K3: SpacemiT X100 + A100'
@@ -1065,8 +1070,8 @@ items:
     level: official
     note: 공식 주력 Bianbu(SpacemiT K1 이미지, v1.0.7부터 16GB 지원).
   - distro: armbian
-    level: community
-    note: Armbian 표준 지원으로 Debian/Ubuntu 이미지를 제공합니다(SD 부팅만).
+    level: official
+    note: Standard 등급(26.11.3, current 6.18.65), Debian/Ubuntu 이미지 제공(SD 부팅만)
   - distro: debian
     level: community
     note: Armbian을 통해 제공.
@@ -1125,7 +1130,7 @@ items:
   - zh
   - en
   note: K1은 2024-2025년 출하량이 가장 큰 고성능 RISC-V SBC 칩 중 하나이고, BPI-F3는 생태계가 가장 잡다합니다(공식 Bianbu + 커뮤니티 Armbian/Fedora/openSUSE/Arch/Gentoo 이미지 모두 있음). RuyiSDK 지원 매트릭스에도 BPI-F3가 올라 있습니다.
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 12
   feature: false
   sources:
@@ -1567,8 +1572,8 @@ items:
     level: community
     note: openEuler에 Duo 이미지가 있습니다.
   - distro: armbian
-    level: community
-    note: Armbian은 Duo S용 Debian 13 minimal(edge 7.3.5, 2026-11-18 빌드)을 제공하며, Duo / Duo 256M용 이미지는 없습니다
+    level: official
+    note: Duo S는 26.11.3에서 Standard 등급으로 승격(Debian 13 minimal, edge 7.3.6). Duo / Duo 256M은 이미지 없음
   downloads:
   - label: Milk-V 공식 이미지 정리(제3자 이미지 표 포함)
     url: https://milkv.io/docs/duo/getting-started/download
@@ -1618,7 +1623,7 @@ items:
   - en
   - zh
   note: US$5급 입문용으로 임베디드 Linux/RTOS 학습에 맞고 데스크톱에는 맞지 않습니다. 사기 전에 64M인지 256M/S인지 확인하세요. 이미지가 완전히 호환되지 않습니다. openwrt 등 커뮤니티 파생판도 있습니다(표준 배포판 id에는 미포함).
-  checked: '2026-11-01'
+  checked: '2026-12-03'
   order: 18
   feature: false
   sources:

@@ -299,8 +299,8 @@ items:
     level: community
     note: archriscv supports TH1520
   - distro: armbian
-    level: community
-    note: Armbian officially supports LicheePi 4A
+    level: partial
+    note: Armbian has marked this board EOS (end of support, config/boards/licheepi-4a.eos) and the new board page /boards/licheepi-4a/ returns 404; only historical images remain
   - distro: gentoo
     level: community
     note: The Gentoo wiki has a dedicated TH1520 page
@@ -371,7 +371,7 @@ items:
   - zh
   note: The best-documented TH1520 board with the largest community; the RevyOS desktop works, but closed-source GPU/NPU support is the weak spot. Community derivatives such as openwrt exist too (not listed
     as standard distro ids).
-  checked: '2026-11-24'
+  checked: '2026-12-03'
   order: 3
   feature: true
   sources:
@@ -392,6 +392,7 @@ items:
   - https://matrix.ruyisdk.org/reports/LicheePi4A/irradium/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/armbian/build/blob/main/config/boards/licheepi-4a.eos
 - id: meles
   name: Milk-V Meles
   soc: 'T-Head TH1520: 4×C910 @1.85GHz + C906 + E902, 4TOPS NPU'
@@ -509,7 +510,7 @@ items:
     level: official
     note: Debian 13 GNOME/XFCE/Minimal images (built 2026-07-30)
   - distro: armbian
-    level: community
+    level: official
     note: ''
   - distro: buildroot
     level: official
@@ -538,6 +539,8 @@ items:
     url: https://archive.spacemit.com/image/k3/version/ubuntu/26.04/
   - label: Buildroot K3 image
     url: https://archive.spacemit.com/image/k3/version/buildroot/
+  - label: Ruyi Firmware (openRuyi project's K3 UEFI firmware, coreboot -> OpenSBI -> EDK2)
+    url: https://github.com/openRuyi-Project/ruyifirmware/releases
   guides:
   - label: K3 Pico-ITX product page (specs including the OS list)
     url: https://www.spacemit.com/community/development-kit/k3-pico-itx
@@ -578,12 +581,13 @@ items:
   - KVM — on the vendor kernel modprobe kvm oopses outright (Bianbu 4.0.4 / 6.18.3; later builds were not re-checked); with the mainline-kernel Ubuntu 26.10 Linux guests do run
   - In the review the 10GbE SFP+ never linked and only the GbE port worked; 10GbE driver/transceiver compatibility needs testing
   - Reseller prices vary wildly and duty is extra; the Milk-V Jupiter2 docs are still a stub, so rely on SpacemiT's official docs
+  - Ruyi Firmware only supports mainline kernels (SpacemiT's vendor Bianbu 6.18 kernel is unsupported); UEFI driver emulation is off by default and a firmware update resets it to off
   doc_langs:
   - zh
   - en
   note: Officially named K3-CoM260 (a 260-pin SO-DIMM compute module), which is the SOM260 form factor in the brief; the Pico-ITX and CoM260 share the SoC/SDK and system images. K3 went on global sale on
     2026-04-30 and reached volume public sales in 2026-05.
-  checked: '2026-12-02'
+  checked: '2026-12-03'
   order: 5
   feature: true
   sources:
@@ -603,6 +607,7 @@ items:
   - https://forum.banana-pi.org/t/public-sale-banana-pi-spacemit-bpi-sm10-k3-com260-and-k3-pico-itx-sbc/27279
   - https://matrix.ruyisdk.org/reports/K3-Pico-ITX/Bianbu/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/openRuyi-Project/ruyifirmware/releases
 - id: jupiter2
   name: Milk-V Jupiter2
   soc: 'SpacemiT K3: SpacemiT X100 + A100'
@@ -1082,8 +1087,8 @@ items:
     level: official
     note: Bianbu is the vendor's pick (SpacemiT K1 image; 16GB supported since v1.0.7)
   - distro: armbian
-    level: community
-    note: Armbian Standard support with Debian/Ubuntu images (SD boot only)
+    level: official
+    note: Standard tier (26.11.3, current 6.18.65), Debian/Ubuntu images (SD boot only)
   - distro: debian
     level: community
     note: Provided via Armbian
@@ -1143,7 +1148,7 @@ items:
   - en
   note: K1 was one of the highest-volume high-performance RISC-V SBC chips in 2024-2025, and the BPI-F3 has the most varied ecosystem (official Bianbu plus community Armbian/Fedora/openSUSE/Arch/Gentoo
     images). The RuyiSDK support matrix covers the BPI-F3 too.
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 12
   feature: false
   sources:
@@ -1590,8 +1595,8 @@ items:
     level: community
     note: openEuler has a Duo image
   - distro: armbian
-    level: community
-    note: Armbian ships a Debian 13 minimal image for Duo S (edge 7.3.5, built 2026-11-18); no Armbian images for Duo / Duo 256M
+    level: official
+    note: Duo S promoted to Standard tier in 26.11.3 (Debian 13 minimal, edge 7.3.6); Duo / Duo 256M have no Armbian images
   downloads:
   - label: Milk-V image roundup (including a third-party image table)
     url: https://milkv.io/docs/duo/getting-started/download
@@ -1642,7 +1647,7 @@ items:
   - zh
   note: A US$5-class starter board, good for learning embedded Linux/RTOS and useless as a desktop; check whether you have a 64M or a 256M/S before buying, since the images are completely incompatible.
     Community derivatives such as openwrt exist too (not listed as standard distro ids).
-  checked: '2026-11-01'
+  checked: '2026-12-03'
   order: 18
   feature: false
   sources:

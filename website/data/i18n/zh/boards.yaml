@@ -297,8 +297,8 @@ items:
     level: community
     note: archriscv 支持 TH1520
   - distro: armbian
-    level: community
-    note: Armbian 官方支持 LicheePi 4A
+    level: partial
+    note: Armbian 已将该板标记为 EOS（终止支持，config/boards/licheepi-4a.eos），新版板卡页 /boards/licheepi-4a/ 返回 404；仅存历史镜像
   - distro: gentoo
     level: community
     note: Gentoo wiki 有 TH1520 专页
@@ -368,7 +368,7 @@ items:
   - en
   - zh
   note: TH1520 里资料最全、社区最大的板；RevyOS 桌面可用，但 GPU/NPU 闭源是硬伤。 另有 openwrt 等社区衍生版（未列入标准发行版 id）。
-  checked: '2026-11-24'
+  checked: '2026-12-03'
   order: 3
   feature: true
   sources:
@@ -389,6 +389,7 @@ items:
   - https://matrix.ruyisdk.org/reports/LicheePi4A/irradium/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/armbian/build/blob/main/config/boards/licheepi-4a.eos
 - id: meles
   name: Milk-V Meles
   soc: T-Head TH1520：4×C910 @1.85GHz + C906 + E902，4TOPS NPU
@@ -503,7 +504,7 @@ items:
     level: official
     note: Debian 13 GNOME/XFCE/Minimal 镜像（2026-07-30 构建）
   - distro: armbian
-    level: community
+    level: official
     note: ''
   - distro: buildroot
     level: official
@@ -532,6 +533,8 @@ items:
     url: https://archive.spacemit.com/image/k3/version/ubuntu/26.04/
   - label: Buildroot K3 镜像
     url: https://archive.spacemit.com/image/k3/version/buildroot/
+  - label: Ruyi Firmware（openRuyi 项目的 K3 UEFI 固件，coreboot→OpenSBI→EDK2）
+    url: https://github.com/openRuyi-Project/ruyifirmware/releases
   guides:
   - label: K3 Pico-ITX 官方产品页（规格含 OS 列表）
     url: https://www.spacemit.com/community/development-kit/k3-pico-itx
@@ -571,11 +574,12 @@ items:
   - KVM：厂商内核实测 modprobe kvm 直接 oops（Bianbu 4.0.4 / 6.18.3，后续版本未复核）；换主线内核的 Ubuntu 26.10 后可跑 Linux 客体
   - 评测中万兆 SFP+ 未 link，仅千兆口可用；10GbE 驱动/光模块兼容需实测
   - 渠道价差极大且需自付关税；Milk-V Jupiter2 文档目前仍是 stub，主要靠 SpacemiT 官方文档
+  - 换用 Ruyi Firmware 后只支持主线内核（厂商 Bianbu 6.18 内核不受支持）；UEFI 驱动模拟默认关闭，且固件升级会把它重置为关闭
   doc_langs:
   - zh
   - en
   note: 官方命名为 K3-CoM260（260pin SO-DIMM 核心板），任务中的 SOM260 即此形态；Pico-ITX 与 CoM260 共用 SoC/SDK 与系统镜像。K3 于 2026-04-30 全球开卖，2026-05 进入量产公售。
-  checked: '2026-12-02'
+  checked: '2026-12-03'
   order: 5
   feature: true
   sources:
@@ -595,6 +599,7 @@ items:
   - https://forum.banana-pi.org/t/public-sale-banana-pi-spacemit-bpi-sm10-k3-com260-and-k3-pico-itx-sbc/27279
   - https://matrix.ruyisdk.org/reports/K3-Pico-ITX/Bianbu/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/openRuyi-Project/ruyifirmware/releases
 - id: jupiter2
   name: Milk-V Jupiter2
   soc: SpacemiT K3：SpacemiT X100 + A100
@@ -1063,8 +1068,8 @@ items:
     level: official
     note: 官方主推 Bianbu（SpacemiT K1 镜像，v1.0.7 起支持 16GB）
   - distro: armbian
-    level: community
-    note: Armbian 标准支持，提供 Debian/Ubuntu 镜像（仅 SD 启动）
+    level: official
+    note: Standard 级（26.11.3，current 6.18.65），提供 Debian/Ubuntu 镜像（仅 SD 启动）
   - distro: debian
     level: community
     note: 经 Armbian 提供
@@ -1123,7 +1128,7 @@ items:
   - zh
   - en
   note: K1 是 2024-2025 出货量最大的高性能 RISC-V SBC 芯片之一，BPI-F3 生态最杂（官方 Bianbu + 社区 Armbian/Fedora/openSUSE/Arch/Gentoo 都有镜像）。RuyiSDK 支持矩阵也收录了 BPI-F3。
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 12
   feature: false
   sources:
@@ -1564,8 +1569,8 @@ items:
     level: community
     note: openEuler 有 Duo 镜像
   - distro: armbian
-    level: community
-    note: Armbian 提供 Duo S 的 Debian 13 minimal（edge 7.3.5，2026-11-18 构建）；Duo / Duo 256M 没有 Armbian 镜像
+    level: official
+    note: Duo S 于 26.11.3 升为 Standard 级（Debian 13 minimal，edge 7.3.6）；Duo / Duo 256M 无 Armbian 镜像
   downloads:
   - label: Milk-V 官方镜像汇总（含第三方镜像表）
     url: https://milkv.io/docs/duo/getting-started/download
@@ -1615,7 +1620,7 @@ items:
   - en
   - zh
   note: US$5 级别的入门神器，适合学嵌入式 Linux/RTOS，不适合当桌面；买之前先确认是 64M 还是 256M/S，镜像完全不通用。 另有 openwrt 等社区衍生版（未列入标准发行版 id）。
-  checked: '2026-11-01'
+  checked: '2026-12-03'
   order: 18
   feature: false
   sources:

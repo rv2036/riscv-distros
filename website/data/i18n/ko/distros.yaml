@@ -925,19 +925,17 @@ items:
   based_on: Debian/Ubuntu (Armbian build framework)
   audience: recommended
   versions:
-  - 26.11.2(2026-11-19 출시, MusePi Pro current 6.18.64 / legacy 6.6.100, K3 Pico-ITX legacy 6.18.3)
+  - 26.11.3(2026-11-25 출시, MusePi Pro / BPI-F3는 current 6.18.65 + Bianbu 변형 legacy 6.6.100, K3 Pico-ITX는 legacy 6.18.3, Milk-V Duo S는 edge 7.3.6)
+  - 26.11.2(2026-11-19 출시, 이전 버전, 당시 MusePi Pro는 current 6.18.64)
   - 26.8.9(MusePi Pro, 2026-10-08 빌드, 커널 6.18.55 current / 6.6.100 legacy)
-  - 26.8.3(BPI-F3 / K3 Pico-ITX, 2026-08-21 빌드)
   - rolling(VisionFive 2 / Orange Pi RV2 / 범용 UEFI riscv64, 2026-11-20 빌드, OPi RV2와 UEFI 이미지는 6.18.64, VF2는 벤더 6.6.20)
-  - rolling(Banana Pi BPI-F3, 이미지 26.11.3, current 6.18.65. RuyiSDK 2026-11-30 리포트에서 noble minimal이 기본 사용 가능으로 실측됨)
-  - rolling(Milk-V Duo S, 26.11.2, 2026-11-18 빌드, edge 커널 7.3.5)
   boards:
   - board: k3
     level: official
-    note: MusePi Pro는 Platinum(26.11.2, current 6.18.64 / legacy 6.6.100), K3 Pico-ITX도 Platinum입니다(26.11.2 legacy 6.18.3).
+    note: MusePi Pro와 K3 Pico-ITX 모두 Standard 등급(Platinum 아님). 26.11.3에서 MusePi Pro는 current 6.18.65 + Bianbu 변형 legacy 6.6.100, Pico-ITX는 legacy 6.18.3
   - board: bpi-f3
     level: official
-    note: Standard 등급. 안정판 26.8.3(current 6.18.45), 최신 이미지 26.11.3(current 6.18.65). Bianbu 변형도 있습니다.
+    note: Standard 등급. 26.11.3(2026-11-25 빌드, current 6.18.65, Bianbu 변형 legacy 6.6.100도 있음). RuyiSDK 2026-11-30 보고서에서 noble minimal이 기본 사용 가능으로 실측됨
   - board: orangepi-rv2
     level: community
     note: Community 등급 rolling 빌드(2026-11-20, trunk 137) — Ubuntu 24.04와 Debian 13 minimal, Ubuntu 24.04 Xfce, 커널 6.18.64
@@ -945,8 +943,8 @@ items:
     level: community
     note: Community 등급, vendor 커널 6.6.20, Ubuntu/Debian 이미지 3종.
   - board: milkv-duo
-    level: community
-    note: Duo S는 Debian 13 minimal(26.11.2, 2026-11-18 빌드, edge 커널 7.3.5)을 제공하며, Duo / Duo 256M용 이미지는 없습니다
+    level: official
+    note: Duo S는 26.11.3에서 CSC에서 Standard 등급으로 승격(Debian 13 minimal, edge 7.3.6, 2026-11-25 빌드). Duo / Duo 256M은 Armbian 이미지가 없음
   downloads:
   - label: MusePi Pro(SpaceMiT K3) 이미지 다운로드
     url: https://armbian.com/boards/musepipro
@@ -975,12 +973,13 @@ items:
   - 범용 UEFI riscv64 이미지는 UEFI 펌웨어가 있는 기기 대상이라 모든 보드에서 부팅되지는 않습니다(VisionFive 2는 벤더 커널 필요).
   - Meles / Pioneer / Megrez / K230 같은 보드는 없습니다.
   - 같은 버전 번호라도 보드마다 커널 버전이 달라 문서에 고정해 쓰면 안 됩니다.
+  - K1 보드(BPI-F3 / MusePi Pro)의 NVMe 인식 끊김은 26.11.3에서 수정됨(커널이 PCIe ASPM L1을 광고하지 않음). 구버전 이미지에서 디스크가 사라지면 먼저 업그레이드할 것
   doc_langs:
   - en
   derivatives:
   - DietPi 등 Armbian/Debian 기반 파생판이 VisionFive 2를 비공식 지원합니다.
   note: 중국 RISC-V 보드가 “개봉 후 바로 쓸 수 있게” 된 데 가장 크게 기여한 프로젝트입니다. K3/BPI-F3 같은 새 보드는 여기를 먼저 보세요.
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 10
   feature: false
   sources:
@@ -999,6 +998,7 @@ items:
   - https://matrix.ruyisdk.org/reports/STAR64/Armbian/README/
   - https://matrix.ruyisdk.org/
   - https://armbian.com/uefi-riscv64
+  - https://docs.armbian.com/releases/26.11
 - id: alpine
   name: Alpine Linux
   vendor: ''
@@ -1979,7 +1979,8 @@ items:
   gotchas:
   - 롤링 릴리스에 LTS가 없어 월간 버전이 크게 바뀔 수 있고 안정적인 운영 기반으로는 부적합합니다.
   - 이미지가 RVA20 / RVA23 두 세트라 해당 profile을 지원하지 않는 코어에서는 부팅되지 않습니다.
-  - Creek 스냅샷은 날짜별로 공개됩니다. 2026-11-05에는 RVA20 rootfs / OCI만 있었지만 2026-12-01부터 RVA20 / RVA23 두 세트의 완전한 ISO가 다시 제공됩니다. dropout 디렉터리에는 2026-11-12 RVA23 설치 ISO가 따로 있습니다. 모두 릴리스 노트가 없고 공식 문서는 여전히 2026.09를 최신 정식 버전으로 다룹니다
+  - Creek 스냅샷은 날짜별로 공개됩니다. 2026-11-05에는 RVA20 rootfs / OCI만 있었지만 2026-12-01부터 RVA20 / RVA23 두 세트의 완전한 ISO가 다시 제공됩니다. dropout 디렉터리에는 2026-11-12 RVA23 설치 ISO가 따로 있습니다. 모두 릴리스 노트가 없고 공식 문서는 여전히 2026.09를 최신
+    정식 버전으로 다룹니다
   - K3는 Ruyi Firmware(coreboot+OpenSBI+EDK2)가 필요하고 일반 U-Boot 개발 보드 대부분은 바로 쓸 이미지가 없습니다.
   - 설치 프로그램이 디스크를 통째로 포맷하고 기본이 서버/워크스테이션이라 중국어 데스크톱을 바로 쓰는 형태가 아닙니다.
   - 문서가 전부 영문이고 중국어 자료는 드물며 커뮤니티 규모도 작습니다.

@@ -942,19 +942,17 @@ items:
   based_on: Debian/Ubuntu (Armbian build framework)
   audience: recommended
   versions:
-  - 26.11.2 (released 2026-11-19; MusePi Pro current 6.18.64 / legacy 6.6.100, K3 Pico-ITX legacy 6.18.3)
+  - 26.11.3 (released 2026-11-25; MusePi Pro / BPI-F3 current 6.18.65 + Bianbu variant legacy 6.6.100, K3 Pico-ITX legacy 6.18.3, Milk-V Duo S edge 7.3.6)
+  - 26.11.2 (released 2026-11-19, previous point release; MusePi Pro was on current 6.18.64 at the time)
   - 26.8.9 (MusePi Pro; built 2026-10-08, kernel 6.18.55 current / 6.6.100 legacy)
-  - 26.8.3 (BPI-F3 / K3 Pico-ITX; built 2026-08-21)
   - rolling (VisionFive 2 / Orange Pi RV2 / generic UEFI riscv64; built 2026-11-20, 6.18.64 on OPi RV2 and the UEFI images, vendor 6.6.20 on VF2)
-  - rolling (Banana Pi BPI-F3; image 26.11.3, current 6.18.65; RuyiSDK's 2026-11-30 report finds the noble minimal image basically usable)
-  - rolling (Milk-V Duo S; 26.11.2, built 2026-11-18, edge kernel 7.3.5)
   boards:
   - board: k3
     level: official
-    note: MusePi Pro is Platinum (26.11.2, current 6.18.64 / legacy 6.6.100); K3 Pico-ITX is also Platinum (26.11.2 legacy 6.18.3)
+    note: 'MusePi Pro and K3 Pico-ITX are both Standard tier (not Platinum): under 26.11.3 MusePi Pro runs current 6.18.65 + Bianbu variant legacy 6.6.100, Pico-ITX runs legacy 6.18.3'
   - board: bpi-f3
     level: official
-    note: Standard tier; stable 26.8.3 (current 6.18.45), latest image 26.11.3 (current 6.18.65); a Bianbu variant also exists
+    note: Standard tier; 26.11.3 (built 2026-11-25, current 6.18.65, plus a Bianbu variant on legacy 6.6.100); RuyiSDK's 2026-11-30 report finds the noble minimal image basically usable
   - board: orangepi-rv2
     level: community
     note: Community-tier rolling build (2026-11-20, trunk 137) — Ubuntu 24.04 and Debian 13 minimal plus Ubuntu 24.04 Xfce, kernel 6.18.64
@@ -962,8 +960,8 @@ items:
     level: community
     note: Community tier, vendor kernel 6.6.20, three Ubuntu/Debian images
   - board: milkv-duo
-    level: community
-    note: Duo S has a Debian 13 minimal image (26.11.2, built 2026-11-18, edge kernel 7.3.5); no Armbian images for Duo / Duo 256M
+    level: official
+    note: Duo S moved from CSC to Standard tier in 26.11.3 (Debian 13 minimal, edge 7.3.6, built 2026-11-25); Duo / Duo 256M still have no Armbian images
   downloads:
   - label: MusePi Pro (SpacemiT K3) image download
     url: https://armbian.com/boards/musepipro
@@ -992,12 +990,13 @@ items:
   - The generic UEFI riscv64 image targets machines with UEFI firmware and will not boot every board (VisionFive 2 still needs the vendor kernel)
   - No Meles / Pioneer / Megrez / K230 boards
   - The same release number ships different kernel versions on different boards — don't hard-code it in docs
+  - The NVMe dropout on K1 boards (BPI-F3 / MusePi Pro) is fixed in 26.11.3 (the kernel no longer advertises PCIe ASPM L1); upgrade first if an older image loses the disk
   doc_langs:
   - en
   derivatives:
   - Unofficial VisionFive 2 support exists in derivatives such as DietPi (Armbian/Debian based)
   note: The main reason domestic RISC-V boards are usable out of the box; look here first for newer boards like K3/BPI-F3.
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 10
   feature: false
   sources:
@@ -1016,6 +1015,7 @@ items:
   - https://matrix.ruyisdk.org/reports/STAR64/Armbian/README/
   - https://matrix.ruyisdk.org/
   - https://armbian.com/uefi-riscv64
+  - https://docs.armbian.com/releases/26.11
 - id: alpine
   name: Alpine Linux
   vendor: ''
@@ -2009,7 +2009,8 @@ items:
   gotchas:
   - Rolling release with no LTS; monthly builds can change a lot, so it is a poor stable production base
   - Images come in RVA20 and RVA23 sets; the wrong one won't boot on cores without that profile
-  - Creek snapshots are published by date: 2026-11-05 had only RVA20 rootfs / OCI, while 2026-12-01 restores full RVA20 and RVA23 ISO sets; the dropout directory separately holds a 2026-11-12 RVA23 installer ISO. None of them has release notes, and the docs still treat 2026.09 as the latest formal release
+  - Creek snapshots are published by date: 2026-11-05 had only RVA20 rootfs / OCI, while 2026-12-01 restores full RVA20 and RVA23 ISO sets; the dropout directory separately holds a 2026-11-12 RVA23 installer
+      ISO. None of them has release notes, and the docs still treat 2026.09 as the latest formal release
   - K3 needs the matching Ruyi Firmware (coreboot+OpenSBI+EDK2), and most ordinary U-Boot boards have no ready image
   - The installer wipes the whole disk and targets servers/workstations by default — not an out-of-the-box Chinese desktop
   - Docs are all English with very little Chinese material, and the community is small
