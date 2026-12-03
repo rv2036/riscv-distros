@@ -299,8 +299,8 @@ items:
     level: community
     note: archriscv поддерживает TH1520
   - distro: armbian
-    level: community
-    note: Armbian официально поддерживает LicheePi 4A
+    level: partial
+    note: Armbian пометил плату как EOS (поддержка прекращена, config/boards/licheepi-4a.eos), новая страница платы /boards/licheepi-4a/ отдаёт 404; остались только исторические образы
   - distro: gentoo
     level: community
     note: На wiki Gentoo есть отдельная страница TH1520
@@ -371,7 +371,7 @@ items:
   - zh
   note: Самая документированная и с самым большим сообществом плата на TH1520; рабочий стол RevyOS работает, но закрытые GPU/NPU — серьёзный недостаток. Есть также производные от сообщества сборки вроде
     openwrt (не входят в стандартный id дистрибутива).
-  checked: '2026-11-24'
+  checked: '2026-12-03'
   order: 3
   feature: true
   sources:
@@ -392,6 +392,7 @@ items:
   - https://matrix.ruyisdk.org/reports/LicheePi4A/irradium/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/armbian/build/blob/main/config/boards/licheepi-4a.eos
 - id: meles
   name: Milk-V Meles
   soc: T-Head TH1520：4×C910 @1.85GHz + C906 + E902，4TOPS NPU
@@ -510,7 +511,7 @@ items:
     level: official
     note: Образы Debian 13 GNOME/XFCE/Minimal (сборка 2026-07-30)
   - distro: armbian
-    level: community
+    level: official
     note: ''
   - distro: buildroot
     level: official
@@ -539,6 +540,8 @@ items:
     url: https://archive.spacemit.com/image/k3/version/ubuntu/26.04/
   - label: Образ Buildroot для K3
     url: https://archive.spacemit.com/image/k3/version/buildroot/
+  - label: Ruyi Firmware (UEFI-прошивка для K3 от проекта openRuyi, coreboot -> OpenSBI -> EDK2)
+    url: https://github.com/openRuyi-Project/ruyifirmware/releases
   guides:
   - label: Официальная страница продукта K3 Pico-ITX (спецификации включают список OS)
     url: https://www.spacemit.com/community/development-kit/k3-pico-itx
@@ -579,12 +582,13 @@ items:
   - KVM — на вендорном ядре modprobe kvm сразу падает в oops (Bianbu 4.0.4 / 6.18.3; более новые сборки не проверялись); на Ubuntu 26.10 с mainline-ядром Linux-гости работают
   - В обзоре 10-гигабитный SFP+ не установил link, работает только гигабитный порт; совместимость драйвера 10GbE и оптических модулей требует практической проверки
   - Разброс цен по каналам очень большой, и пошлину нужно платить самостоятельно; документация Milk-V Jupiter2 пока остаётся stub, в основном приходится полагаться на официальную документацию SpacemiT
+  - Ruyi Firmware поддерживает только mainline-ядра (вендорское ядро Bianbu 6.18 не поддерживается); эмуляция UEFI-драйверов по умолчанию выключена, обновление прошивки сбрасывает её в выключенное состояние
   doc_langs:
   - zh
   - en
   note: Официальное название — K3-CoM260 (260-pin SO-DIMM, модуль-ядро), SOM260 в задании — именно эта форма; Pico-ITX и CoM260 используют общий SoC/SDK и системные образы. K3 поступил в глобальную продажу
     2026-04-30, с 2026-05 — серийное производство и открытая продажа.
-  checked: '2026-12-02'
+  checked: '2026-12-03'
   order: 5
   feature: true
   sources:
@@ -604,6 +608,7 @@ items:
   - https://forum.banana-pi.org/t/public-sale-banana-pi-spacemit-bpi-sm10-k3-com260-and-k3-pico-itx-sbc/27279
   - https://matrix.ruyisdk.org/reports/K3-Pico-ITX/Bianbu/README/
   - https://matrix.ruyisdk.org/
+  - https://github.com/openRuyi-Project/ruyifirmware/releases
 - id: jupiter2
   name: Milk-V Jupiter2
   soc: 'SpacemiT K3: SpacemiT X100 + A100'
@@ -1085,8 +1090,8 @@ items:
     level: official
     note: Официально продвигается Bianbu (образ SpacemiT K1, с v1.0.7 поддерживает 16GB)
   - distro: armbian
-    level: community
-    note: Стандартная поддержка Armbian, образы Debian/Ubuntu (только загрузка с SD)
+    level: official
+    note: Уровень Standard (26.11.3, current 6.18.65), образы Debian/Ubuntu (загрузка только с SD)
   - distro: debian
     level: community
     note: Предоставляется через Armbian
@@ -1146,7 +1151,7 @@ items:
   - en
   note: K1 — один из чипов для высокопроизводительных RISC-V SBC с наибольшими поставками в 2024–2025 гг.; у BPI-F3 самая пёстрая экосистема (официальный Bianbu + образы сообщества Armbian/Fedora/openSUSE/Arch/Gentoo).
     BPI-F3 также включён в матрицу поддержки RuyiSDK.
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 12
   feature: false
   sources:
@@ -1594,8 +1599,8 @@ items:
     level: community
     note: В openEuler есть образ Duo
   - distro: armbian
-    level: community
-    note: Armbian выпускает Debian 13 minimal для Duo S (ядро edge 7.3.5, сборка 2026-11-18); для Duo / Duo 256M образов нет
+    level: official
+    note: Duo S повышен до уровня Standard в 26.11.3 (Debian 13 minimal, edge 7.3.6); у Duo / Duo 256M образов нет
   downloads:
   - label: Сводка официальных образов Milk-V (включая таблицу сторонних образов)
     url: https://milkv.io/docs/duo/getting-started/download
@@ -1646,7 +1651,7 @@ items:
   - zh
   note: Входной гаджет уровня US$5, подходит для изучения встраиваемого Linux/RTOS, не для использования в качестве десктопа; перед покупкой уточните, 64M или 256M/S — образы полностью несовместимы. Есть
     также производные версии сообщества, например openwrt (не входят в стандартный id дистрибутива).
-  checked: '2026-11-01'
+  checked: '2026-12-03'
   order: 18
   feature: false
   sources:

@@ -948,19 +948,17 @@ items:
   based_on: Debian/Ubuntu (фреймворк сборки Armbian)
   audience: recommended
   versions:
-  - 26.11.2 (выпуск 2026-11-19; MusePi Pro current 6.18.64 / legacy 6.6.100, K3 Pico-ITX legacy 6.18.3)
+  - 26.11.3 (выпуск 2026-11-25; MusePi Pro / BPI-F3 — current 6.18.65 + вариант Bianbu legacy 6.6.100, K3 Pico-ITX — legacy 6.18.3, Milk-V Duo S — edge 7.3.6)
+  - 26.11.2 (выпуск 2026-11-19, предыдущий; тогда у MusePi Pro был current 6.18.64)
   - 26.8.9 (MusePi Pro; сборка 2026-10-08, ядро 6.18.55 current / 6.6.100 legacy)
-  - 26.8.3 (BPI-F3 / K3 Pico-ITX; сборка 2026-08-21)
   - rolling (VisionFive 2 / Orange Pi RV2 / универсальный UEFI riscv64; сборка 2026-11-20, 6.18.64 на OPi RV2 и образах UEFI, вендорское 6.6.20 на VF2)
-  - rolling (Banana Pi BPI-F3; образ 26.11.3, current 6.18.65; по отчёту RuyiSDK от 2026-11-30 образ noble minimal в основном работоспособен)
-  - rolling (Milk-V Duo S; 26.11.2, сборка 2026-11-18, ядро edge 7.3.5)
   boards:
   - board: k3
     level: official
-    note: MusePi Pro — уровень Platinum (26.11.2, current 6.18.64 / legacy 6.6.100); K3 Pico-ITX также Platinum (26.11.2 legacy 6.18.3)
+    note: 'MusePi Pro и K3 Pico-ITX — уровень Standard (не Platinum): в 26.11.3 у MusePi Pro current 6.18.65 + вариант Bianbu legacy 6.6.100, у Pico-ITX — legacy 6.18.3'
   - board: bpi-f3
     level: official
-    note: Уровень Standard; стабильная версия 26.8.3 (current 6.18.45), последний образ 26.11.3 (current 6.18.65); есть вариант Bianbu
+    note: Уровень Standard; 26.11.3 (сборка 2026-11-25, current 6.18.65, плюс вариант Bianbu на legacy 6.6.100); в отчёте RuyiSDK от 2026-11-30 образ noble minimal признан в основном работоспособным
   - board: orangepi-rv2
     level: community
     note: Сборка rolling уровня Community (2026-11-20, trunk 137) — Ubuntu 24.04 и Debian 13 minimal, а также Ubuntu 24.04 Xfce, ядро 6.18.64
@@ -968,8 +966,8 @@ items:
     level: community
     note: Уровень Community, ядро производителя 6.6.20, три образа Ubuntu/Debian
   - board: milkv-duo
-    level: community
-    note: Для Duo S есть Debian 13 minimal (26.11.2, сборка 2026-11-18, ядро edge 7.3.5); для Duo / Duo 256M образов нет
+    level: official
+    note: Duo S в 26.11.3 переведён с CSC на уровень Standard (Debian 13 minimal, edge 7.3.6, сборка 2026-11-25); у Duo / Duo 256M образов Armbian по-прежнему нет
   downloads:
   - label: Скачать образ MusePi Pro (SpaceMiT K3)
     url: https://armbian.com/boards/musepipro
@@ -998,12 +996,13 @@ items:
   - Универсальный образ UEFI riscv64 рассчитан на машины с прошивкой UEFI и загрузится не на каждой плате (VisionFive 2 по-прежнему требует вендорское ядро)
   - Нет плат Meles / Pioneer / Megrez / K230 и др.
   - Один и тот же номер версии на разных платах соответствует разным версиям ядра — не указывайте жёстко в документации
+  - Пропадание NVMe на платах K1 (BPI-F3 / MusePi Pro) исправлено в 26.11.3 (ядро больше не объявляет PCIe ASPM L1); если на старом образе пропадает диск — сначала обновитесь
   doc_langs:
   - en
   derivatives:
   - Производные от Armbian/Debian, такие как DietPi, имеют неофициальную поддержку VisionFive 2
   note: Во многом благодаря ему китайские платы RISC-V «работают из коробки»; для новых плат вроде K3/BPI-F3 смотрите в первую очередь на него.
-  checked: '2026-12-01'
+  checked: '2026-12-03'
   order: 10
   feature: false
   sources:
@@ -1022,6 +1021,7 @@ items:
   - https://matrix.ruyisdk.org/reports/STAR64/Armbian/README/
   - https://matrix.ruyisdk.org/
   - https://armbian.com/uefi-riscv64
+  - https://docs.armbian.com/releases/26.11
 - id: alpine
   name: Alpine Linux
   vendor: ''
@@ -2019,7 +2019,8 @@ items:
   gotchas:
   - 'Rolling-релиз без LTS: ежемесячные версии могут сильно меняться и не подходят в качестве стабильной производственной основы'
   - Образы выпускаются в двух вариантах — RVA20 и RVA23; при неверном выборе система не загрузится на ядрах, не поддерживающих соответствующий profile
-  - Снимки Creek публикуются по датам: в 2026-11-05 были только rootfs / OCI RVA20, а с 2026-12-01 снова доступны полные наборы ISO RVA20 и RVA23; в каталоге dropout отдельно лежит установочный ISO RVA23 от 2026-11-12. Ни у одного из них нет примечаний к выпуску, и документация по-прежнему считает 2026.09 последним официальным релизом
+  - Снимки Creek публикуются по датам: в 2026-11-05 были только rootfs / OCI RVA20, а с 2026-12-01 снова доступны полные наборы ISO RVA20 и RVA23; в каталоге dropout отдельно лежит установочный ISO RVA23
+      от 2026-11-12. Ни у одного из них нет примечаний к выпуску, и документация по-прежнему считает 2026.09 последним официальным релизом
   - Для K3 требуется комплект Ruyi Firmware (coreboot+OpenSBI+EDK2); у большинства обычных плат разработчика с U-Boot готовых образов нет
   - Установщик форматирует весь диск и по умолчанию ориентирован на серверы/рабочие станции, а не на готовый к использованию китайский рабочий стол
   - Документация полностью на английском, материалов на китайском очень мало; сообщество небольшое
