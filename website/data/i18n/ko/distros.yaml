@@ -1008,7 +1008,7 @@ items:
   based_on: 독립
   audience: recommended
   versions:
-  - 3.24.4(현재 안정판, alpine-standard-3.24.4-riscv64.iso)
+  - 3.25.0(현재 안정판, alpine-standard-3.25.0-riscv64.iso, 2026-12-03 출시, 커널 7.3)
   - edge(개발 브랜치)
   boards:
   - board: qemu
@@ -1053,10 +1053,10 @@ items:
   downloads:
   - label: Alpine 공식 다운로드 페이지 (riscv64 전체 이미지 유형)
     url: https://alpinelinux.org/downloads/
-  - label: v3.24 riscv64 릴리스 디렉터리
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/
-  - label: alpine-standard-3.24.4-riscv64.iso
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/alpine-standard-3.24.4-riscv64.iso
+  - label: v3.25 riscv64 릴리스 디렉터리
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
+  - label: alpine-standard-3.25.0-riscv64.iso
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
   guides:
   - label: Alpine 사용자 핸드북 · 설치 장
     url: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
@@ -1076,14 +1076,15 @@ items:
   derivatives:
   - postmarketOS
   note: Alpine의 riscv64는 정식 아키텍처이지만 보드 지원 범위가 좁습니다. u-boot 패키지가 다섯 종뿐이라 그 밖의 보드는 사실상 직접 포팅해야 합니다.
-  checked: '2026-11-06'
+  checked: '2026-12-05'
   order: 11
   feature: false
   sources:
   - https://alpinelinux.org/downloads/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/alpine-standard-3.24.4-riscv64.iso
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
   - https://www.alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/
+  - https://alpinelinux.org/posts/alpine-3.25.0-released/
   - https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
   - https://alpinelinux.org/releases/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Alpine/README/
@@ -1195,8 +1196,8 @@ items:
   based_on: 독립
   audience: recommended
   versions:
-  - Tumbleweed(rolling, 현재 ISO Snapshot20261106)
-  - MicroOS 16.0.0 (riscv64, Snapshot20261106)
+  - Tumbleweed(rolling, 현재 ISO Snapshot20261120)
+  - MicroOS 16.0.0 (riscv64, Snapshot20261120)
   boards:
   - board: qemu
     level: official
@@ -1262,7 +1263,7 @@ items:
   - en
   derivatives: []
   note: MicroOS는 같은 프로젝트의 riscv64 변형(kvm-and-xen qcow2 이미지 제공)이라 다운스트림 파생으로 보지 않습니다.
-  checked: '2026-11-22'
+  checked: '2026-12-05'
   order: 13
   feature: false
   sources:
