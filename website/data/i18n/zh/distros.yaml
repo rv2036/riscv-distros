@@ -1514,7 +1514,8 @@ items:
   based_on: 独立（Nix/nixpkgs，systemd）
   audience: advanced
   versions:
-  - 26.05（官方仅 x86_64/aarch64）
+  - 26.11（2026-12-03 发布；官方下载页仍只有 x86_64/aarch64 镜像）
+  - 26.05（上一版，官方仅 x86_64/aarch64）
   - unstable（riscv64 社区构建）
   boards:
   - board: qemu
@@ -1550,11 +1551,12 @@ items:
   - nixos-riscv64（社区镜像集）
   - nixos-licheepi4a / nixos-vf2（板级 flake）
   note: 声明式配置很香，但 riscv64 属于“能跑、别指望省心”的状态。
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 18
   feature: false
   sources:
   - https://nixos.org/download/
+  - https://nixos.org/blog/announcements/2026/nixos-2611/
   - https://github.com/zhaofengli/nixos-riscv64
   - https://wiki.nixos.org/wiki/RISC-V
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
@@ -1798,8 +1800,9 @@ items:
   based_on: 自行编译（BusyBox/glibc/musl + 可选包）
   audience: advanced
   versions:
-  - 2026.08.1（stable，2026-10-22）
-  - 2025.02.x LTS（最新点版本 2025.02.19，支持到 2028-03）
+  - 2026.11（stable，2026-12-03 发布；支持到 2027-03）
+  - 2026.08.2（上一稳定分支，2026-11-16）
+  - 2025.02.20（LTS 最新点版本，2026-11-17；支持到 2028-03）
   boards:
   - board: qemu
     level: official
@@ -1831,11 +1834,12 @@ items:
   derivatives:
   - 大量厂商 SDK 基于 Buildroot（如部分 D1/K230 SDK）
   note: 给新人标注清楚：不是发行版，是“自己做发行版”的工具箱。
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 23
   feature: false
   sources:
   - https://buildroot.org/download.html
+  - https://buildroot.org/news.html
   - https://buildroot.org/downloads/manual/manual.html
   - https://matrix.ruyisdk.org/reports/CoM260_Kit/BuildRoot/README/
   - https://matrix.ruyisdk.org/reports/Mars/BuildRoot/README/
