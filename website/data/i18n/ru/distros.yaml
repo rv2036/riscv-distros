@@ -1555,7 +1555,8 @@ items:
   based_on: Независимый (Nix/nixpkgs, systemd)
   audience: advanced
   versions:
-  - 26.05 (официально только x86_64/aarch64)
+  - 26.11 (выпущен 2026-12-03; на официальной странице загрузки по-прежнему только образы x86_64/aarch64)
+  - 26.05 (предыдущий выпуск, официально только x86_64/aarch64)
   - unstable (сборка сообщества для riscv64)
   boards:
   - board: qemu
@@ -1591,11 +1592,12 @@ items:
   - nixos-riscv64 (набор образов сообщества)
   - nixos-licheepi4a / nixos-vf2 (flake для конкретных плат)
   note: Декларативная конфигурация удобна, но riscv64 находится в состоянии «запускается, но на безоблачную работу не рассчитывайте».
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 18
   feature: false
   sources:
   - https://nixos.org/download/
+  - https://nixos.org/blog/announcements/2026/nixos-2611/
   - https://github.com/zhaofengli/nixos-riscv64
   - https://wiki.nixos.org/wiki/RISC-V
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
@@ -1842,8 +1844,9 @@ items:
   based_on: Собственная сборка (BusyBox/glibc/musl + опциональные пакеты)
   audience: advanced
   versions:
-  - 2026.08.1（stable，2026-10-22）
-  - 2025.02.x LTS (последний точечный выпуск 2025.02.19, поддержка до 2028-03)
+  - 2026.11 (stable, выпущен 2026-12-03; поддержка до 2027-03)
+  - 2026.08.2 (предыдущая стабильная ветка, 2026-11-16)
+  - 2025.02.20 (последний точечный выпуск LTS, 2026-11-17; поддержка до 2028-03)
   boards:
   - board: qemu
     level: official
@@ -1875,11 +1878,12 @@ items:
   derivatives:
   - Многие SDK производителей основаны на Buildroot (например, часть SDK для D1/K230)
   note: 'Чётко обозначить новичкам: это не дистрибутив, а инструментарий, чтобы «сделать свой дистрибутив».'
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 23
   feature: false
   sources:
   - https://buildroot.org/download.html
+  - https://buildroot.org/news.html
   - https://buildroot.org/downloads/manual/manual.html
   - https://matrix.ruyisdk.org/reports/CoM260_Kit/BuildRoot/README/
   - https://matrix.ruyisdk.org/reports/Mars/BuildRoot/README/

@@ -1547,7 +1547,8 @@ items:
   based_on: Independent (Nix/nixpkgs, systemd)
   audience: advanced
   versions:
-  - 26.05 (official builds for x86_64/aarch64 only)
+  - 26.11 (released 2026-12-03; the official download page still offers x86_64/aarch64 images only)
+  - 26.05 (previous release, official builds for x86_64/aarch64 only)
   - unstable (community riscv64 builds)
   boards:
   - board: qemu
@@ -1583,11 +1584,12 @@ items:
   - nixos-riscv64 (community image set)
   - nixos-licheepi4a / nixos-vf2 (board-level flakes)
   note: Declarative config is nice, but riscv64 is in a "it runs, don't expect an easy ride" state.
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 18
   feature: false
   sources:
   - https://nixos.org/download/
+  - https://nixos.org/blog/announcements/2026/nixos-2611/
   - https://github.com/zhaofengli/nixos-riscv64
   - https://wiki.nixos.org/wiki/RISC-V
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
@@ -1832,8 +1834,9 @@ items:
   based_on: Built from source (BusyBox/glibc/musl + optional packages)
   audience: advanced
   versions:
-  - 2026.08.1 (stable, 2026-10-22)
-  - 2025.02.x LTS (latest point release 2025.02.19, supported until 2028-03)
+  - 2026.11 (stable, released 2026-12-03; supported until 2027-03)
+  - 2026.08.2 (previous stable branch, 2026-11-16)
+  - 2025.02.20 (latest LTS point release, 2026-11-17; supported until 2028-03)
   boards:
   - board: qemu
     level: official
@@ -1865,11 +1868,12 @@ items:
   derivatives:
   - Many vendor SDKs are Buildroot-based (e.g. some D1/K230 SDKs)
   note: 'Make it clear to newcomers: this is not a distro but a toolbox for building your own.'
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 23
   feature: false
   sources:
   - https://buildroot.org/download.html
+  - https://buildroot.org/news.html
   - https://buildroot.org/downloads/manual/manual.html
   - https://matrix.ruyisdk.org/reports/CoM260_Kit/BuildRoot/README/
   - https://matrix.ruyisdk.org/reports/Mars/BuildRoot/README/

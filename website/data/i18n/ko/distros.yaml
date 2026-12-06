@@ -1520,7 +1520,8 @@ items:
   based_on: 독립 (Nix/nixpkgs, systemd)
   audience: advanced
   versions:
-  - 26.05(공식은 x86_64/aarch64만)
+  - 26.11(2026-12-03 릴리스, 공식 다운로드 페이지에는 여전히 x86_64/aarch64 이미지만 제공)
+  - 26.05(이전 릴리스, 공식은 x86_64/aarch64만)
   - unstable(riscv64 커뮤니티 빌드)
   boards:
   - board: qemu
@@ -1556,11 +1557,12 @@ items:
   - nixos-riscv64 (커뮤니티 이미지 모음)
   - nixos-licheepi4a / nixos-vf2 (보드별 flake)
   note: 선언형 설정은 매력적이지만 riscv64는 “돌긴 돌아가지만 편하리라 기대하면 안 되는” 상태입니다.
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 18
   feature: false
   sources:
   - https://nixos.org/download/
+  - https://nixos.org/blog/announcements/2026/nixos-2611/
   - https://github.com/zhaofengli/nixos-riscv64
   - https://wiki.nixos.org/wiki/RISC-V
   - https://matrix.ruyisdk.org/reports/LicheePi4A/NixOS/README/
@@ -1804,8 +1806,9 @@ items:
   based_on: 직접 컴파일 (BusyBox/glibc/musl + 선택 패키지)
   audience: advanced
   versions:
-  - 2026.08.1(stable, 2026-10-22)
-  - 2025.02.x LTS(최신 포인트 릴리스 2025.02.19, 2028-03까지 지원)
+  - 2026.11(stable, 2026-12-03 릴리스, 2027-03까지 지원)
+  - 2026.08.2(이전 안정 브랜치, 2026-11-16)
+  - 2025.02.20(LTS 최신 포인트 릴리스, 2026-11-17, 2028-03까지 지원)
   boards:
   - board: qemu
     level: official
@@ -1837,11 +1840,12 @@ items:
   derivatives:
   - '다수 벤더 SDK가 Buildroot 기반입니다(예: 일부 D1/K230 SDK).'
   note: 초보자에게 분명히 표시해야 합니다. 배포판이 아니라 “배포판을 직접 만드는” 도구 상자입니다.
-  checked: '2026-11-01'
+  checked: '2026-12-06'
   order: 23
   feature: false
   sources:
   - https://buildroot.org/download.html
+  - https://buildroot.org/news.html
   - https://buildroot.org/downloads/manual/manual.html
   - https://matrix.ruyisdk.org/reports/CoM260_Kit/BuildRoot/README/
   - https://matrix.ruyisdk.org/reports/Mars/BuildRoot/README/
