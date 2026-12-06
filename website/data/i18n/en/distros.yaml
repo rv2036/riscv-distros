@@ -1026,7 +1026,7 @@ items:
   based_on: Independent
   audience: recommended
   versions:
-  - 3.24.4 (current stable, alpine-standard-3.24.4-riscv64.iso)
+  - 3.25.0 (current stable, alpine-standard-3.25.0-riscv64.iso, released 2026-12-03; kernel 7.3)
   - edge (development branch)
   boards:
   - board: qemu
@@ -1071,10 +1071,10 @@ items:
   downloads:
   - label: Alpine download page (all riscv64 image types)
     url: https://alpinelinux.org/downloads/
-  - label: v3.24 riscv64 release directory
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/
-  - label: alpine-standard-3.24.4-riscv64.iso
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/alpine-standard-3.24.4-riscv64.iso
+  - label: v3.25 riscv64 release directory
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
+  - label: alpine-standard-3.25.0-riscv64.iso
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
   guides:
   - label: Alpine handbook · installation chapter
     url: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
@@ -1095,14 +1095,15 @@ items:
   derivatives:
   - postmarketOS
   note: Alpine's riscv64 is a real architecture, but board coverage is narrow — there are only those five u-boot packages, so anything outside them means porting it yourself.
-  checked: '2026-11-06'
+  checked: '2026-12-05'
   order: 11
   feature: false
   sources:
   - https://alpinelinux.org/downloads/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/riscv64/alpine-standard-3.24.4-riscv64.iso
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
   - https://www.alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/
+  - https://alpinelinux.org/posts/alpine-3.25.0-released/
   - https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
   - https://alpinelinux.org/releases/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Alpine/README/
@@ -1215,8 +1216,8 @@ items:
   based_on: Independent
   audience: recommended
   versions:
-  - Tumbleweed (rolling, current ISO Snapshot20261106)
-  - MicroOS 16.0.0 (riscv64, Snapshot20261106)
+  - Tumbleweed (rolling, current ISO Snapshot20261120)
+  - MicroOS 16.0.0 (riscv64, Snapshot20261120)
   boards:
   - board: qemu
     level: official
@@ -1282,7 +1283,7 @@ items:
   - en
   derivatives: []
   note: MicroOS is a riscv64 variant of the same project (there is a kvm-and-xen qcow2 image), not a downstream derivative.
-  checked: '2026-11-22'
+  checked: '2026-12-05'
   order: 13
   feature: false
   sources:
