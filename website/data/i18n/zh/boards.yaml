@@ -496,7 +496,7 @@ items:
   distros:
   - distro: bianbu
     level: official
-    note: 出厂预装 Bianbu Desktop 3.0；archive 已到 4.0.8（2026-10-16 构建，LXQt/Minimal，含 UEFI 变体）
+    note: 出厂预装 Bianbu Desktop 3.0；archive 已到 4.0.9（2026-12-03 构建，LXQt/Minimal；UEFI 变体仍停在 4.0.8）
   - distro: ubuntu
     level: official
     note: 官方支持自 Ubuntu 26.10 起：Canonical 覆盖 CoM260 / Pico-ITX / DeepComputing FML13V05，需先刷 EDK2 固件再从 U 盘安装；SpacemiT archive 的 26.04 预装镜像是厂商内核，不经 Canonical 支持
@@ -525,7 +525,7 @@ items:
     level: partial
     note: RISE Android 17 v1.0 与 nightly 提供 Pico-ITX 镜像，开发者版本、非量产认证，NPU 不支持
   downloads:
-  - label: Bianbu K3 镜像（含 4.0.8）
+  - label: Bianbu K3 镜像（含 4.0.9）
     url: https://archive.spacemit.com/image/k3/version/bianbu/
   - label: Debian 13 K3 镜像
     url: https://archive.spacemit.com/image/k3/version/debian/

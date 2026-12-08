@@ -518,7 +518,8 @@ items:
   versions:
   - Bianbu 2.3.5 (K1, база Ubuntu 24.04, сборка 2026-06 / загрузка 2026-08-27)
   - Bianbu 3.0.1 (K1, база Ubuntu 25.04, 2025-08-15)
-  - Bianbu 4.0.8 (K3, база Ubuntu 26.04, 2026-10-22)
+  - Bianbu 4.0.9 (K3, база Ubuntu 26.04, сборка 2026-12-03; пока только LXQt / Minimal)
+  - Bianbu 4.0.8 (K3, предыдущий выпуск, сборка 2026-10-22; включает варианты UEFI)
   boards:
   - board: bpi-f3
     level: official
@@ -538,7 +539,9 @@ items:
     url: https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - label: K1 v3.0.1 (линия Ubuntu 25.04)
     url: https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
-  - label: K3 v4.0.8 (LXQt / Minimal / UEFI)
+  - label: K3 v4.0.9 (LXQt / Minimal; варианты UEFI ещё не опубликованы)
+    url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
+  - label: K3 v4.0.8 (LXQt / Minimal / UEFI, предыдущий выпуск)
     url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   guides:
   - label: Введение в Bianbu (со списком поддерживаемых устройств)
@@ -567,13 +570,14 @@ items:
   - Образы в .zip (внутри .img), нужно распаковать и записать через dd / Etcher; для некоторых плат есть вариант UEFI — не прошейте не тот
   - Ядро BSP производителя (6.6 LTS / 6.18), а не mainline; при смене ядра собирайте по официальному репозиторию kernel
   - Образы для серии MUSE, BPI-F3, Milk-V Jupiter различаются по платам; при ошибке прошивки не загрузится; образ около 2~2.6GB
+  - В K3 v4.0.9 опубликованы только sdcard-образы и tar-архивы LXQt и Minimal; вариантов UEFI, которые есть в v4.0.8, пока нет — если нужна загрузка через UEFI, оставайтесь на 4.0.8
   doc_langs:
   - zh
   - en
   derivatives: []
   note: K1/K3 платы (BPI-F3, Milk-V Jupiter, MUSE, Pico ITX) — единственная система с официальным десктоп-опытом, GNOME/LXQt из коробки, полная документация на китайском; наиболее подходящий для новичков
     дистрибутив от производителя.
-  checked: '2026-11-01'
+  checked: '2026-12-09'
   order: 6
   feature: true
   sources:
@@ -581,6 +585,7 @@ items:
   - https://archive.spacemit.com/image/k3/version/bianbu/
   - https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
+  - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
   - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/root_overview.md
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/image.md
@@ -1033,6 +1038,7 @@ items:
   audience: recommended
   versions:
   - 3.25.0 (текущая стабильная, alpine-standard-3.25.0-riscv64.iso, выпуск 2026-12-03; ядро 7.3)
+  - 3.24.4 (предыдущая стабильная, релиз с исправлениями безопасности 2026-11-05; поддержка до 2028-06)
   - edge (ветка разработки)
   boards:
   - board: qemu
@@ -1093,15 +1099,18 @@ items:
   gotchas:
   - 'Официальный u-boot покрывает только пять категорий: qemu / starfive / spacemit / unleashed / unmatched; для остальных плат загрузчик нужно готовить самостоятельно'
   - 'musl libc + busybox: предварительно собранные бинарники, зависящие от glibc, не запустятся'
-  - Официальная wiki (wiki.alpinelinux.org) возвращает 403 при автоматизированном доступе; детали RISC-V можно вывести только из страниц packages/downloads
+  - Официальная wiki теперь нормально отвечает на скриптовые запросы (раньше отдавала 403); детали по платам RISC-V по-прежнему приходится выводить из каталогов packages и releases
   - '3.24.4 (2026-11-05) — релиз с исправлениями безопасности: устранён обход парольной аутентификации в openssh-server (обновите и перезапустите sshd; если обновление невозможно, задайте PasswordAuthentication
     no), также исправлено падение apk-tools'
+  - Начиная с 3.25 в ядрах linux-lts / linux-stable для riscv64 отключён legacy iptables, остаётся только nftables — скрипты фаервола, завязанные на iptables-legacy, после обновления перестанут работать
+  - В ветке 3.25 для riscv64 есть только standard ISO, minirootfs и архив uboot; вариантов virt / extended нет (они существуют только для x86 и aarch64)
+  - Обновление с 3.24 на 3.25: переключите репозитории на v3.25 и выполните apk upgrade --available; на машинах с GRUB после обновления нужно заново выполнить grub-install, иначе возможен отказ загрузки
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: riscv64 в Alpine — официальная архитектура, но поддержка на уровне плат узкая — пакетов u-boot всего пять, платы вне этого списка требуют самостоятельного портирования.
-  checked: '2026-12-05'
+  checked: '2026-12-09'
   order: 11
   feature: false
   sources:

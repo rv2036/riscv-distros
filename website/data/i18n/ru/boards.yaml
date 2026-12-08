@@ -502,7 +502,7 @@ items:
   distros:
   - distro: bianbu
     level: official
-    note: С завода предустановлен Bianbu Desktop 3.0; в archive уже доступна 4.0.8 (сборка 2026-10-16, LXQt/Minimal, включая вариант с UEFI)
+    note: С завода предустановлен Bianbu Desktop 3.0; в archive уже доступна 4.0.9 (сборка 2026-12-03, LXQt/Minimal; вариант с UEFI пока остаётся 4.0.8)
   - distro: ubuntu
     level: official
     note: Официальная поддержка начинается с Ubuntu 26.10 — Canonical покрывает CoM260, Pico-ITX и DeepComputing FML13V05; сначала нужно прошить прошивку EDK2, затем ставить с USB-накопителя. Предустановленный
@@ -532,7 +532,7 @@ items:
     level: partial
     note: RISE Android 17 v1.0 и nightly дают образы для Pico-ITX; версия для разработчиков, не серийная сертификация, NPU не поддерживается
   downloads:
-  - label: Образ Bianbu K3 (включая 4.0.8)
+  - label: Образ Bianbu K3 (включая 4.0.9)
     url: https://archive.spacemit.com/image/k3/version/bianbu/
   - label: Образ Debian 13 для K3
     url: https://archive.spacemit.com/image/k3/version/debian/
