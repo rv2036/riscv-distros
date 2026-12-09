@@ -502,7 +502,7 @@ items:
     note: 官方支持自 Ubuntu 26.10 起：Canonical 覆盖 CoM260 / Pico-ITX / DeepComputing FML13V05，需先刷 EDK2 固件再从 U 盘安装；SpacemiT archive 的 26.04 预装镜像是厂商内核，不经 Canonical 支持
   - distro: debian
     level: official
-    note: Debian 13 GNOME/XFCE/Minimal 镜像（2026-07-30 构建）
+    note: SpacemiT 构建的 Debian 13 镜像：v1.0（2026-11-28 构建，GNOME + 固件包，厂商自建 trixie-rva22 软件源）；2026-07 另有 XFCE/Minimal 构建，Debian 主线仍无 K3 板级支持
   - distro: armbian
     level: official
     note: ''
@@ -579,7 +579,7 @@ items:
   - zh
   - en
   note: 官方命名为 K3-CoM260（260pin SO-DIMM 核心板），任务中的 SOM260 即此形态；Pico-ITX 与 CoM260 共用 SoC/SDK 与系统镜像。K3 于 2026-04-30 全球开卖，2026-05 进入量产公售。
-  checked: '2026-12-03'
+  checked: '2026-12-10'
   order: 5
   feature: true
   sources:

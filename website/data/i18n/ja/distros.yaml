@@ -30,7 +30,7 @@ items:
     note: 同じ TH1520 プラットフォームで、状況は LicheePi 4A と同様です
   - board: k3
     level: partial
-    note: SpacemiT K3 はベンダー BSP が必要です。Debian メインラインでの対応状況は未確認です
+    note: SpacemiT K3 はベンダー BSP が必要です。Debian 本家はボードサポート未提供で、ベンダー製イメージは Debian 13 v1.0（2026-11-28、GNOME + ファームウェアパッケージ）です
   - board: a210
     level: partial
     note: 知合 A210 はベンダーのファームウェア／カーネルが必要で、Debian の公式サポートはありません
@@ -97,7 +97,7 @@ items:
   derivatives:
   - Ubuntu
   note: Debian は今回のリストで唯一、riscv64 を正式なリリースアーキテクチャに含めている独立系ディストリビューションです。派生には Deepin や RevyOS など、Debian をベースにした riscv64 システムもあります（個別の検証はしていません）。
-  checked: '2026-11-22'
+  checked: '2026-12-10'
   order: 1
   feature: true
   sources:

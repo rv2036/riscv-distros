@@ -11,7 +11,7 @@
 <button class="btn btn-primary sub-btn" type=submit disabled>購読する</button></div><p class=sub-note>メール配信のバックエンドが未接続のため、入力欄は現在ご利用いただけません。接続後はここから直接登録できます。</p></form><div class=sub-rss><span class=sub-label>RSS 購読</span><div class=sub-rss-links><a href=/ja/index.xml>すべての更新</a>
 <a href=/ja/distros/index.xml>ディストロ</a>
 <a href=/ja/boards/index.xml>ボード</a>
-<a href=/ja/ai/index.xml>AI ソフト</a></div></div></div></aside><div class=wrap><section class=block><div class=block-head><h2>結論から</h2></div><p>Debian は今回のリストで唯一、riscv64 を正式なリリースアーキテクチャに含めている独立系ディストリビューションです。派生には Deepin や RevyOS など、Debian をベースにした riscv64 システムもあります（個別の検証はしていません）。</p></section><section class=block><dl class=specs><dt>ベース</dt><dd>独立</dd><dt>アップストリーム</dt><dd>Debian 13（trixie）以降、riscv64 は公式リリースアーキテクチャになりました。公式発表の原文は「This release for the first time officially supports the riscv64 architecture」。メインアーカイブ deb.debian.org に入っており、ports の追加ツリーではありません（debian.org/ports の一覧でも riscv64 は 13/released と表示されます）。</dd><dt>バージョン</dt><dd>13.8（trixie、現行安定版、ISO は debian-13.8.0-riscv64-netinst.iso） · 14（forky、開発／テスト中）</dd><dt>ドキュメント言語</dt><dd>en / zh / ja / ko / ru / fr / de</dd><dt>派生ディストロ</dt><dd>Ubuntu</dd><dt>確認日</dt><dd>2026-11-22</dd></dl></section><section class=block><div class=block-head><h2>対応ボード</h2></div><ul class=support-list><li><a href=/ja/boards/qemu/>QEMU virt 仮想マシン</a>
+<a href=/ja/ai/index.xml>AI ソフト</a></div></div></div></aside><div class=wrap><section class=block><div class=block-head><h2>結論から</h2></div><p>Debian は今回のリストで唯一、riscv64 を正式なリリースアーキテクチャに含めている独立系ディストリビューションです。派生には Deepin や RevyOS など、Debian をベースにした riscv64 システムもあります（個別の検証はしていません）。</p></section><section class=block><dl class=specs><dt>ベース</dt><dd>独立</dd><dt>アップストリーム</dt><dd>Debian 13（trixie）以降、riscv64 は公式リリースアーキテクチャになりました。公式発表の原文は「This release for the first time officially supports the riscv64 architecture」。メインアーカイブ deb.debian.org に入っており、ports の追加ツリーではありません（debian.org/ports の一覧でも riscv64 は 13/released と表示されます）。</dd><dt>バージョン</dt><dd>13.8（trixie、現行安定版、ISO は debian-13.8.0-riscv64-netinst.iso） · 14（forky、開発／テスト中）</dd><dt>ドキュメント言語</dt><dd>en / zh / ja / ko / ru / fr / de</dd><dt>派生ディストロ</dt><dd>Ubuntu</dd><dt>確認日</dt><dd>2026-12-10</dd></dl></section><section class=block><div class=block-head><h2>対応ボード</h2></div><ul class=support-list><li><a href=/ja/boards/qemu/>QEMU virt 仮想マシン</a>
 <span class="badge lv-official">公式対応</span>
 <span class=muted>公式の riscv64 netinst を QEMU virt 上にインストールできます。d-i の主要ターゲットプラットフォームです</span></li><li><a href=/ja/boards/unmatched/>SiFive HiFive Unmatched</a>
 <span class="badge lv-community">コミュニティ対応</span>
@@ -23,7 +23,7 @@
 <span class="badge lv-partial">一部のみ</span>
 <span class=muted>同じ TH1520 プラットフォームで、状況は LicheePi 4A と同様です</span></li><li><a href=/ja/boards/k3/>SpacemiT K3（Pico-ITX / CoM260）</a>
 <span class="badge lv-partial">一部のみ</span>
-<span class=muted>SpacemiT K3 はベンダー BSP が必要です。Debian メインラインでの対応状況は未確認です</span></li><li><a href=/ja/boards/a210/>知合計算 A210（XuanTie MelonPi 開発ボード）</a>
+<span class=muted>SpacemiT K3 はベンダー BSP が必要です。Debian 本家はボードサポート未提供で、ベンダー製イメージは Debian 13 v1.0（2026-11-28、GNOME + ファームウェアパッケージ）です</span></li><li><a href=/ja/boards/a210/>知合計算 A210（XuanTie MelonPi 開発ボード）</a>
 <span class="badge lv-partial">一部のみ</span>
 <span class=muted>知合 A210 はベンダーのファームウェア／カーネルが必要で、Debian の公式サポートはありません</span></li><li><a href=/ja/boards/k230/>Canaan K230（Kendryte K230 / CanMV-K230）</a>
 <span class="badge lv-partial">一部のみ</span>

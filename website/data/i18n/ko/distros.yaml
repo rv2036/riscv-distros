@@ -30,7 +30,7 @@ items:
     note: 같은 TH1520 플랫폼이라 상황은 LicheePi 4A와 비슷합니다.
   - board: k3
     level: partial
-    note: SpacemiT K3는 벤더 BSP가 필요하며, Debian 메인라인 지원 여부는 확인되지 않았습니다.
+    note: 'SpacemiT K3는 벤더 BSP가 필요하며, Debian 본가는 보드 지원이 없습니다. 벤더 제작 이미지는 Debian 13 v1.0(2026-11-28, GNOME + 펌웨어 패키지)입니다.'
   - board: a210
     level: partial
     note: 즈허(Zhihe) A210은 벤더 펌웨어/커널이 필요하고 Debian 공식 지원은 없습니다.
@@ -97,7 +97,7 @@ items:
   derivatives:
   - Ubuntu
   note: Debian은 이 중 유일하게 riscv64를 정식 릴리스 아키텍처에 넣은 독립 배포판입니다. 파생으로는 Deepin, RevyOS 등 Debian 기반 riscv64 시스템이 있습니다(항목별 검증은 하지 않음).
-  checked: '2026-11-22'
+  checked: '2026-12-10'
   order: 1
   feature: true
   sources:

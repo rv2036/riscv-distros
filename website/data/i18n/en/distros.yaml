@@ -30,7 +30,7 @@ items:
     note: Same TH1520 platform, so the situation matches LicheePi 4A
   - board: k3
     level: partial
-    note: SpacemiT K3 needs the vendor BSP; mainline Debian support is unconfirmed
+    note: 'SpacemiT K3 needs the vendor BSP; mainline Debian still has no board support; the vendor-built image is Debian 13 v1.0 (2026-11-28, GNOME + firmware package)'
   - board: a210
     level: partial
     note: Zhihe A210 needs vendor firmware/kernel; no official Debian support
@@ -97,7 +97,7 @@ items:
   derivatives:
   - Ubuntu
   note: Debian is the only independent distro here that made riscv64 an official release architecture; separately there are Debian-based riscv64 systems such as deepin and RevyOS (not verified one by one).
-  checked: '2026-11-22'
+  checked: '2026-12-10'
   order: 1
   feature: true
   sources:

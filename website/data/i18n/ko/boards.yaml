@@ -502,7 +502,7 @@ items:
     note: Ubuntu 26.10부터 공식 지원합니다. Canonical이 CoM260 / Pico-ITX / DeepComputing FML13V05를 대상으로 하며, EDK2 펌웨어를 먼저 플래시한 뒤 USB 메모리로 설치해야 합니다. SpacemiT archive의 26.04 프리인스톨 이미지는 벤더 커널이라 Canonical 지원 대상이 아닙니다
   - distro: debian
     level: official
-    note: Debian 13 GNOME/XFCE/Minimal 이미지(2026-07-30 빌드).
+    note: 'SpacemiT가 빌드한 Debian 13 이미지: v1.0(2026-11-28 빌드, GNOME + 펌웨어 패키지, 벤더 자체 trixie-rva22 저장소), 2026-07 XFCE/Minimal 빌드도 있음. Debian 본가의 K3 보드 지원은 아직 없음'
   - distro: armbian
     level: official
     note: ''
@@ -579,7 +579,7 @@ items:
   - zh
   - en
   note: 공식 명칭은 K3-CoM260(260pin SO-DIMM 코어 보드)이고 과제의 SOM260이 이 형태입니다. Pico-ITX와 CoM260은 SoC/SDK와 시스템 이미지를 공유합니다. K3는 2026-04-30 글로벌 판매를 시작해 2026-05부터 양산 공개 판매에 들어갔습니다.
-  checked: '2026-12-03'
+  checked: '2026-12-10'
   order: 5
   feature: true
   sources:

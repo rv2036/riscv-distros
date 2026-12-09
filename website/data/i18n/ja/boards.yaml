@@ -502,7 +502,7 @@ items:
     note: Ubuntu 26.10 から公式サポート。Canonical が CoM260 / Pico-ITX / DeepComputing FML13V05 を対象にしており、先に EDK2 ファームウェアを書き込んでから USB メモリでインストールします。SpacemiT archive の 26.04 プリインストールイメージはベンダーカーネルで、Canonical のサポート対象外です
   - distro: debian
     level: official
-    note: Debian 13 の GNOME/XFCE/Minimal イメージ（2026-07-30 ビルド）
+    note: 'SpacemiT がビルドした Debian 13 イメージ: v1.0（2026-11-28 ビルド、GNOME + ファームウェアパッケージ、ベンダー独自の trixie-rva22 リポジトリ）。2026-07 には XFCE/Minimal ビルドもあり、Debian 本家は K3 のボードサポート未提供'
   - distro: armbian
     level: official
     note: ''
@@ -579,7 +579,7 @@ items:
   - zh
   - en
   note: 公式名称は K3-CoM260（260pin SO-DIMM コアボード）で、タスク中の SOM260 はこの形態を指します。Pico-ITX と CoM260 は SoC/SDK とシステムイメージを共有します。K3 は 2026-04-30 に世界発売、2026-05 から量産販売に入りました。
-  checked: '2026-12-03'
+  checked: '2026-12-10'
   order: 5
   feature: true
   sources:

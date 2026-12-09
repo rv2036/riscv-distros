@@ -11,7 +11,7 @@
 <button class="btn btn-primary sub-btn" type=submit disabled>订阅</button></div><p class=sub-note>邮件订阅后端尚未接入，输入框暂时不可用。接好服务后这里会直接变成可提交。</p></form><div class=sub-rss><span class=sub-label>RSS 订阅</span><div class=sub-rss-links><a href=/index.xml>全部更新</a>
 <a href=/distros/index.xml>发行版</a>
 <a href=/boards/index.xml>开发板</a>
-<a href=/ai/index.xml>AI 软件</a></div></div></div></aside><div class=wrap><section class=block><div class=block-head><h2>先说结论</h2></div><p>Debian 是这批里唯一把 riscv64 放进正式发布架构的独立发行版；衍生作品另有 Deepin、RevyOS 等基于 Debian 的 riscv64 系统（未逐项核实）。</p></section><section class=block><dl class=specs><dt>基于</dt><dd>独立</dd><dt>上游状态</dt><dd>Debian 13 (trixie) 起 riscv64 为官方发布架构——官方新闻稿原文："This release for the first time officially supports the riscv64 architecture"；进入主归档 deb.debian.org，不是 ports 附加树（debian.org/ports 列表中 riscv64 标注 13/released）。</dd><dt>版本</dt><dd>13.8 (trixie, 当前稳定, ISO 为 debian-13.8.0-riscv64-netinst.iso) · 14 (forky, 开发/测试中)</dd><dt>文档语言</dt><dd>en / zh / ja / ko / ru / fr / de</dd><dt>下游衍生</dt><dd>Ubuntu</dd><dt>核查日期</dt><dd>2026-11-22</dd></dl></section><section class=block><div class=block-head><h2>支持的开发板</h2></div><ul class=support-list><li><a href=/boards/qemu/>QEMU virt 虚拟机型</a>
+<a href=/ai/index.xml>AI 软件</a></div></div></div></aside><div class=wrap><section class=block><div class=block-head><h2>先说结论</h2></div><p>Debian 是这批里唯一把 riscv64 放进正式发布架构的独立发行版；衍生作品另有 Deepin、RevyOS 等基于 Debian 的 riscv64 系统（未逐项核实）。</p></section><section class=block><dl class=specs><dt>基于</dt><dd>独立</dd><dt>上游状态</dt><dd>Debian 13 (trixie) 起 riscv64 为官方发布架构——官方新闻稿原文："This release for the first time officially supports the riscv64 architecture"；进入主归档 deb.debian.org，不是 ports 附加树（debian.org/ports 列表中 riscv64 标注 13/released）。</dd><dt>版本</dt><dd>13.8 (trixie, 当前稳定, ISO 为 debian-13.8.0-riscv64-netinst.iso) · 14 (forky, 开发/测试中)</dd><dt>文档语言</dt><dd>en / zh / ja / ko / ru / fr / de</dd><dt>下游衍生</dt><dd>Ubuntu</dd><dt>核查日期</dt><dd>2026-12-10</dd></dl></section><section class=block><div class=block-head><h2>支持的开发板</h2></div><ul class=support-list><li><a href=/boards/qemu/>QEMU virt 虚拟机型</a>
 <span class="badge lv-official">官方支持</span>
 <span class=muted>官方 riscv64 netinst 在 QEMU virt 上安装，是 d-i 的主要目标平台</span></li><li><a href=/boards/unmatched/>SiFive HiFive Unmatched</a>
 <span class="badge lv-community">社区可用</span>
@@ -23,7 +23,7 @@
 <span class="badge lv-partial">部分可用</span>
 <span class=muted>同为 TH1520 平台，情况与 LicheePi 4A 类似</span></li><li><a href=/boards/k3/>进迭时空 SpacemiT K3（Pico-ITX / CoM260）</a>
 <span class="badge lv-partial">部分可用</span>
-<span class=muted>SpacemiT K3 需厂商 BSP；Debian 主线支持情况未确认</span></li><li><a href=/boards/a210/>知合计算 A210（玄铁 MelonPi 开发板）</a>
+<span class=muted>SpacemiT K3 需厂商 BSP，Debian 主线仍无板级支持；厂商自建镜像为 Debian 13 v1.0（2026-11-28，GNOME + 固件包）</span></li><li><a href=/boards/a210/>知合计算 A210（玄铁 MelonPi 开发板）</a>
 <span class="badge lv-partial">部分可用</span>
 <span class=muted>知合 A210 需厂商固件/内核，无 Debian 官方支持</span></li><li><a href=/boards/k230/>嘉楠 Canaan K230（Kendryte K230 / CanMV-K230）</a>
 <span class="badge lv-partial">部分可用</span>
