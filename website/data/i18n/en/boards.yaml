@@ -501,7 +501,7 @@ items:
   distros:
   - distro: bianbu
     level: official
-    note: Ships with Bianbu Desktop 3.0; the archive is at 4.0.8 (built 2026-10-16, LXQt/Minimal, with a UEFI variant)
+    note: Ships with Bianbu Desktop 3.0; the archive is at 4.0.9 (built 2026-12-03, LXQt/Minimal; the UEFI variant is still on 4.0.8)
   - distro: ubuntu
     level: official
     note: Official support starts with Ubuntu 26.10 — Canonical covers the CoM260, Pico-ITX and DeepComputing FML13V05; you must flash EDK2 firmware first and then install from a USB stick. The 26.04 preinstalled
@@ -531,7 +531,7 @@ items:
     level: partial
     note: RISE Android 17 v1.0 and nightly provide Pico-ITX images; developer release, not production-certified, NPU not supported
   downloads:
-  - label: Bianbu K3 images (including 4.0.8)
+  - label: Bianbu K3 images (including 4.0.9)
     url: https://archive.spacemit.com/image/k3/version/bianbu/
   - label: Debian 13 K3 image
     url: https://archive.spacemit.com/image/k3/version/debian/

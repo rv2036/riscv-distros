@@ -504,7 +504,8 @@ items:
   versions:
   - Bianbu 2.3.5（K1、Ubuntu 24.04 ベース、2026-06 ビルド／2026-08-27 公開）
   - Bianbu 3.0.1（K1、Ubuntu 25.04 ベース、2025-08-15）
-  - Bianbu 4.0.8（K3、Ubuntu 26.04 ベース、2026-10-22）
+  - Bianbu 4.0.9（K3、Ubuntu 26.04 ベース、2026-12-03 ビルド。現時点では LXQt / Minimal のみ）
+  - Bianbu 4.0.8（K3、前のリリース、2026-10-22 ビルド。UEFI 版あり）
   boards:
   - board: bpi-f3
     level: official
@@ -524,7 +525,9 @@ items:
     url: https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - label: K1 v3.0.1（Ubuntu 25.04 ライン）
     url: https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
-  - label: K3 v4.0.8（LXQt / Minimal / UEFI）
+  - label: K3 v4.0.9（LXQt / Minimal。UEFI 版は未公開）
+    url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
+  - label: K3 v4.0.8（LXQt / Minimal / UEFI、前のリリース）
     url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   guides:
   - label: Bianbu の概要（対応デバイス一覧あり）
@@ -553,12 +556,13 @@ items:
   - イメージは .zip（中に .img）なので、展開してから dd か Etcher で書き込みます。ボードによっては UEFI 版もあるので間違えないでください
   - カーネルはメインラインではなくベンダー BSP（6.6 LTS / 6.18）です。差し替えるなら公式の kernel リポジトリからビルドします
   - MUSE シリーズ、BPI-F3、Milk-V Jupiter はボードごとにイメージが分かれており、間違えると起動しません。イメージサイズは約 2〜2.6GB です
+  - K3 v4.0.9 は LXQt と Minimal の sdcard イメージおよび tar パッケージのみで、v4.0.8 にあった UEFI 版はまだ出ていません。UEFI 起動が必要なら当面 4.0.8 に留めてください
   doc_langs:
   - zh
   - en
   derivatives: []
   note: K1/K3 ボード（BPI-F3、Milk-V Jupiter、MUSE、Pico ITX）で唯一、公式のデスクトップ環境が用意されているシステムです。GNOME/LXQt が最初から入っており、中国語ドキュメントも揃っていて、初心者に最も向いたベンダー製ディストリビューションです。
-  checked: '2026-11-01'
+  checked: '2026-12-09'
   order: 6
   feature: true
   sources:
@@ -566,6 +570,7 @@ items:
   - https://archive.spacemit.com/image/k3/version/bianbu/
   - https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
+  - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
   - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/root_overview.md
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/image.md
@@ -1008,6 +1013,7 @@ items:
   audience: recommended
   versions:
   - 3.25.0（現行安定版、alpine-standard-3.25.0-riscv64.iso、2026-12-03 リリース、カーネル 7.3）
+  - 3.24.4（前の安定版、2026-11-05 のセキュリティ修正版。2028-06 までサポート）
   - edge（開発ブランチ）
   boards:
   - board: qemu
@@ -1068,14 +1074,17 @@ items:
   gotchas:
   - 公式の u-boot がカバーするのは qemu / starfive / spacemit / unleashed / unmatched の 5 種類だけで、他のボードはブートローダーを自前で用意します
   - musl libc ＋ busybox なので、glibc 前提のプリコンパイル済みバイナリは動きません
-  - 公式 wiki（wiki.alpinelinux.org）は自動アクセスに 403 を返すため、RISC-V の細かい情報は packages/downloads ページから逆にたどるしかありません
+  - 公式 wiki は現在スクリプトからの取得にも通常応答します（以前は 403 でした）。RISC-V の板レベル情報は今も packages と releases ディレクトリから逆にたどる必要があります
   - 3.24.4（2026-11-05）はセキュリティ修正版です。openssh-server のパスワード認証バイパスを修正（sshd を運用しているボードは更新して再起動、更新できない場合は PasswordAuthentication no を設定）し、apk-tools のクラッシュも修正しています
+  - 3.25 以降、riscv64 の linux-lts / linux-stable カーネルでは legacy iptables が無効化され nftables のみになります。iptables-legacy を前提にしたファイアウォールスクリプトは更新後に動きません
+  - 3.25 の riscv64 は standard ISO、minirootfs、uboot の 3 種類のみで、virt / extended 版はありません（それらは x86 と aarch64 のみ）
+  - 3.24 から 3.25 への更新: リポジトリを v3.25 に切り替えて apk upgrade --available を実行。GRUB 起動のマシンは更新後に grub-install を再実行しないと起動しない場合があります
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: Alpine の riscv64 は正式アーキテクチャですが、ボード対応の幅は狭いです。u-boot パッケージは 5 種類しかなく、それ以外のボードは自分で移植することになります。
-  checked: '2026-12-05'
+  checked: '2026-12-09'
   order: 11
   feature: false
   sources:

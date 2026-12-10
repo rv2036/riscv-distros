@@ -514,7 +514,8 @@ items:
   versions:
   - Bianbu 2.3.5 (K1, Ubuntu 24.04 base, built 2026-06 / uploaded 2026-08-27)
   - Bianbu 3.0.1 (K1, Ubuntu 25.04 base, 2025-08-15)
-  - Bianbu 4.0.8 (K3, Ubuntu 26.04 base, 2026-10-22)
+  - Bianbu 4.0.9 (K3, Ubuntu 26.04 base, built 2026-12-03; currently LXQt / Minimal only)
+  - Bianbu 4.0.8 (K3, previous release, built 2026-10-22; includes UEFI variants)
   boards:
   - board: bpi-f3
     level: official
@@ -534,7 +535,9 @@ items:
     url: https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - label: K1 v3.0.1 (Ubuntu 25.04 line)
     url: https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
-  - label: K3 v4.0.8 (LXQt / Minimal / UEFI)
+  - label: K3 v4.0.9 (LXQt / Minimal; UEFI variants not published yet)
+    url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
+  - label: K3 v4.0.8 (LXQt / Minimal / UEFI, previous release)
     url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   guides:
   - label: Bianbu introduction (with supported device list)
@@ -563,13 +566,14 @@ items:
   - Images are .zip files containing an .img that you unzip and write with dd/Etcher; some boards have a UEFI variant, so don't flash the wrong one
   - The kernel is the vendor BSP (6.6 LTS / 6.18), not mainline; build from the official kernel repo if you want to change it
   - MUSE series, BPI-F3 and Milk-V Jupiter images are board-specific and won't boot if mixed up; images are about 2–2.6GB
+  - K3 v4.0.9 ships only the LXQt and Minimal sdcard images and tar archives; the UEFI variants available in v4.0.8 are not there yet, so stay on 4.0.8 if you boot via UEFI
   doc_langs:
   - zh
   - en
   derivatives: []
   note: 'The only system with an official desktop experience on K1/K3 boards (BPI-F3, Milk-V Jupiter, MUSE, Pico-ITX): GNOME/LXQt out of the box and complete documentation, making it the friendliest vendor
     distro for newcomers.'
-  checked: '2026-11-01'
+  checked: '2026-12-09'
   order: 6
   feature: true
   sources:
@@ -577,6 +581,7 @@ items:
   - https://archive.spacemit.com/image/k3/version/bianbu/
   - https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
+  - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
   - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/root_overview.md
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/image.md
@@ -1027,6 +1032,7 @@ items:
   audience: recommended
   versions:
   - 3.25.0 (current stable, alpine-standard-3.25.0-riscv64.iso, released 2026-12-03; kernel 7.3)
+  - 3.24.4 (previous stable, 2026-11-05 security release; supported until 2028-06)
   - edge (development branch)
   boards:
   - board: qemu
@@ -1087,15 +1093,18 @@ items:
   gotchas:
   - Official u-boot only covers qemu / starfive / spacemit / unleashed / unmatched; other boards need your own bootloader
   - 'musl libc + busybox: prebuilt binaries that need glibc won''t run'
-  - The official wiki (wiki.alpinelinux.org) returns 403 to automated requests, so RISC-V details can only be inferred from the packages/downloads pages
+  - The official wiki now serves scripted requests fine (it used to return 403); RISC-V board details still have to be inferred from the packages and releases directories
   - '3.24.4 (2026-11-05) is a security release: fixes a password authentication bypass in openssh-server (upgrade and restart sshd; if you cannot upgrade, set PasswordAuthentication no), plus an apk-tools
     crash fix'
+  - Since 3.25 the riscv64 linux-lts / linux-stable kernels have legacy iptables disabled and only nftables is left — firewall scripts hard-coding iptables-legacy break after the upgrade
+  - The 3.25 riscv64 tree only ships the standard ISO, minirootfs and uboot tarball; there are no virt / extended variants (those exist only for x86 and aarch64)
+  - Upgrading from 3.24 to 3.25: point the repos at v3.25 then run apk upgrade --available; GRUB-booted machines must re-run grub-install after the upgrade or may fail to boot
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: Alpine's riscv64 is a real architecture, but board coverage is narrow — there are only those five u-boot packages, so anything outside them means porting it yourself.
-  checked: '2026-12-05'
+  checked: '2026-12-09'
   order: 11
   feature: false
   sources:
