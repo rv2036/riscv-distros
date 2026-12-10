@@ -1591,7 +1591,7 @@ items:
   based_on: 독립 (BSD, FreeBSD 커널 + pkg)
   audience: advanced
   versions:
-  - 15.2-RC2(출시 후보, 2026-12-04 빌드, 정식 릴리스는 예정대로 2026-12-08 공개 예정이며 운영 환경은 계속 15.1 사용)
+  - '15.2-RC2(출시 후보, 2026-12-04 빌드, 공식 일정상 RELEASE 빌드는 2026-12-11 시작, 정식 발표는 12-15이며 확인일 기준 ISO 트리에는 RC1/RC2만 있어 운영 환경은 계속 15.1 사용)'
   - 15.1-RELEASE(production, 2026-06-16)
   - 14.5-RELEASE(legacy)
   boards:
@@ -1635,7 +1635,7 @@ items:
   - en
   derivatives: []
   note: “제대로 된 유닉스 계열 시스템 + 공식 이미지”를 원한다면 FreeBSD가 RISC-V에서 가장 안정적인 비Linux 선택입니다.
-  checked: '2026-12-07'
+  checked: '2026-12-11'
   order: 19
   feature: false
   sources:
