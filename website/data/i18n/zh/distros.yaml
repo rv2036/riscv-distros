@@ -30,7 +30,7 @@ items:
     note: 同为 TH1520 平台，情况与 LicheePi 4A 类似
   - board: k3
     level: partial
-    note: SpacemiT K3 需厂商 BSP；Debian 主线支持情况未确认
+    note: SpacemiT K3 需厂商 BSP，Debian 主线仍无板级支持；厂商自建镜像为 Debian 13 v1.0（2026-11-28，GNOME + 固件包）
   - board: a210
     level: partial
     note: 知合 A210 需厂商固件/内核，无 Debian 官方支持
@@ -97,7 +97,7 @@ items:
   derivatives:
   - Ubuntu
   note: Debian 是这批里唯一把 riscv64 放进正式发布架构的独立发行版；衍生作品另有 Deepin、RevyOS 等基于 Debian 的 riscv64 系统（未逐项核实）。
-  checked: '2026-11-22'
+  checked: '2026-12-10'
   order: 1
   feature: true
   sources:
@@ -1585,7 +1585,7 @@ items:
   based_on: 独立（BSD，FreeBSD 内核 + pkg）
   audience: advanced
   versions:
-  - 15.2-RC2（候选版，2026-12-04 构建；正式版仍计划 2026-12-08 发布，生产环境用 15.1）
+  - '15.2-RC2（候选版，2026-12-04 构建；官方排期为 RELEASE 构建 2026-12-11 开始、正式公告 12-15，截至核查日镜像目录仍只有 RC1/RC2，生产环境用 15.1）'
   - 15.1-RELEASE（production，2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1629,7 +1629,7 @@ items:
   - en
   derivatives: []
   note: 想要“类 Unix 正经系统 + 官方镜像”的话，FreeBSD 是 RISC-V 上最稳的非 Linux 选择。
-  checked: '2026-12-07'
+  checked: '2026-12-11'
   order: 19
   feature: false
   sources:

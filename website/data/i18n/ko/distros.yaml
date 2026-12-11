@@ -30,7 +30,7 @@ items:
     note: 같은 TH1520 플랫폼이라 상황은 LicheePi 4A와 비슷합니다.
   - board: k3
     level: partial
-    note: SpacemiT K3는 벤더 BSP가 필요하며, Debian 메인라인 지원 여부는 확인되지 않았습니다.
+    note: 'SpacemiT K3는 벤더 BSP가 필요하며, Debian 본가는 보드 지원이 없습니다. 벤더 제작 이미지는 Debian 13 v1.0(2026-11-28, GNOME + 펌웨어 패키지)입니다.'
   - board: a210
     level: partial
     note: 즈허(Zhihe) A210은 벤더 펌웨어/커널이 필요하고 Debian 공식 지원은 없습니다.
@@ -97,7 +97,7 @@ items:
   derivatives:
   - Ubuntu
   note: Debian은 이 중 유일하게 riscv64를 정식 릴리스 아키텍처에 넣은 독립 배포판입니다. 파생으로는 Deepin, RevyOS 등 Debian 기반 riscv64 시스템이 있습니다(항목별 검증은 하지 않음).
-  checked: '2026-11-22'
+  checked: '2026-12-10'
   order: 1
   feature: true
   sources:
@@ -1591,7 +1591,7 @@ items:
   based_on: 독립 (BSD, FreeBSD 커널 + pkg)
   audience: advanced
   versions:
-  - 15.2-RC2(출시 후보, 2026-12-04 빌드, 정식 릴리스는 예정대로 2026-12-08 공개 예정이며 운영 환경은 계속 15.1 사용)
+  - '15.2-RC2(출시 후보, 2026-12-04 빌드, 공식 일정상 RELEASE 빌드는 2026-12-11 시작, 정식 발표는 12-15이며 확인일 기준 ISO 트리에는 RC1/RC2만 있어 운영 환경은 계속 15.1 사용)'
   - 15.1-RELEASE(production, 2026-06-16)
   - 14.5-RELEASE(legacy)
   boards:
@@ -1635,7 +1635,7 @@ items:
   - en
   derivatives: []
   note: “제대로 된 유닉스 계열 시스템 + 공식 이미지”를 원한다면 FreeBSD가 RISC-V에서 가장 안정적인 비Linux 선택입니다.
-  checked: '2026-12-07'
+  checked: '2026-12-11'
   order: 19
   feature: false
   sources:

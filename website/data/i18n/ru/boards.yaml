@@ -509,7 +509,7 @@ items:
       образ 26.04 из архива SpacemiT использует вендорное ядро и не поддерживается Canonical
   - distro: debian
     level: official
-    note: Образы Debian 13 GNOME/XFCE/Minimal (сборка 2026-07-30)
+    note: 'Образы Debian 13 от SpacemiT: v1.0 (сборка 2026-11-28, GNOME + пакет прошивки, собственный репозиторий trixie-rva22); также сборки XFCE/Minimal от 2026-07; в mainline Debian поддержки платы K3 по-прежнему нет'
   - distro: armbian
     level: official
     note: ''
@@ -588,7 +588,7 @@ items:
   - en
   note: Официальное название — K3-CoM260 (260-pin SO-DIMM, модуль-ядро), SOM260 в задании — именно эта форма; Pico-ITX и CoM260 используют общий SoC/SDK и системные образы. K3 поступил в глобальную продажу
     2026-04-30, с 2026-05 — серийное производство и открытая продажа.
-  checked: '2026-12-03'
+  checked: '2026-12-10'
   order: 5
   feature: true
   sources:
