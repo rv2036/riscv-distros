@@ -1593,7 +1593,7 @@ items:
   based_on: 独立（BSD，FreeBSD 内核 + pkg）
   audience: advanced
   versions:
-  - '15.2-RC2（候选版，2026-12-04 构建；官方排期为 RELEASE 构建 2026-12-11 开始、正式公告 12-15，截至核查日镜像目录仍只有 RC1/RC2，生产环境用 15.1）'
+  - '15.2-RELEASE（2026-12-11 构建；riscv64 的 disc1 / bootonly / memstick / GENERICSD 已上传主镜像树，官方公告排期 12-15，发布页仍把 15.1 标为 production）'
   - 15.1-RELEASE（production，2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1607,8 +1607,8 @@ items:
     level: official
     note: StarFive VisionFive 2（JH7110）官方支持
   downloads:
-  - label: 15.2 预发布镜像（RC2：disc1 / memstick / bootonly / GENERICSD）
-    url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - label: 15.2-RELEASE riscv64 官方镜像（disc1 / bootonly / memstick / GENERICSD）
+    url: https://download.freebsd.org/releases/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 官方镜像（disc1/memstick/bootonly/GENERICSD）
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   guides:
@@ -1629,6 +1629,7 @@ items:
     type: video
     lang: en
   gotchas:
+  - 按架构分的 releases/riscv/riscv64/ISO-IMAGES/15.2/ 目录截至核查日只同步到 RC2，RELEASE 制品在主镜像树 releases/ISO-IMAGES/15.2/ 才有
   - Tier 2：安全团队不保证及时修，新硬件支持滞后
   - 官方支持平台只有 Unmatched/Unleashed/VisionFive 2/QEMU/Spike，国产新板基本没有
   - riscv64sf（软浮点）已在 13.5 后停止支持，别拿旧文档套
@@ -1637,11 +1638,11 @@ items:
   - en
   derivatives: []
   note: 想要“类 Unix 正经系统 + 官方镜像”的话，FreeBSD 是 RISC-V 上最稳的非 Linux 选择。
-  checked: '2026-12-11'
+  checked: '2026-12-13'
   order: 19
   feature: false
   sources:
-  - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - https://download.freebsd.org/releases/ISO-IMAGES/15.2/
   - https://www.freebsd.org/releases/15.2R/schedule/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/

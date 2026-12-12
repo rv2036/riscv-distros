@@ -1597,7 +1597,7 @@ items:
   based_on: 独立（BSD、FreeBSD カーネル ＋ pkg）
   audience: advanced
   versions:
-  - '15.2-RC2（リリース候補、2026-12-04 ビルド。公式スケジュールでは RELEASE ビルドが 2026-12-11 開始、正式アナウンスは 12-15。確認日時点で ISO ツリーには RC1/RC2 のみ、本番環境は引き続き 15.1 を使用）'
+  - '15.2-RELEASE（2026-12-11 ビルド。riscv64 の disc1 / bootonly / memstick / GENERICSD はメインミラーツリーに公開済み。正式アナウンスは 12-15 予定で、リリースページでは引き続き 15.1 が production）'
   - 15.1-RELEASE（production、2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1611,8 +1611,8 @@ items:
     level: official
     note: StarFive VisionFive 2（JH7110）を公式サポート
   downloads:
-  - label: '15.2 プレリリースイメージ（RC2: disc1 / memstick / bootonly / GENERICSD）'
-    url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - label: '15.2-RELEASE riscv64 公式イメージ（disc1 / bootonly / memstick / GENERICSD）'
+    url: https://download.freebsd.org/releases/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 公式イメージ（disc1/memstick/bootonly/GENERICSD）
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   guides:
@@ -1633,6 +1633,7 @@ items:
     type: video
     lang: en
   gotchas:
+  - アーキテクチャ別ツリー releases/riscv/riscv64/ISO-IMAGES/15.2/ は確認日時点で RC2 までしか同期されておらず、RELEASE 成果物はメインツリー releases/ISO-IMAGES/15.2/ にのみあります
   - Tier 2 なので、セキュリティチームは迅速な修正を保証しておらず、新しいハードウェアへの対応も遅れます
   - 公式の対応プラットフォームは Unmatched/Unleashed/VisionFive 2/QEMU/Spike だけで、中国製の新しいボードはほぼ対象外です
   - riscv64sf（ソフト浮動小数点）は 13.5 以降サポート終了です。古いドキュメントをそのまま当てにしないでください
@@ -1641,11 +1642,11 @@ items:
   - en
   derivatives: []
   note: 「まともな Unix 系 OS ＋ 公式イメージ」が欲しいなら、FreeBSD は RISC-V で最も安定した非 Linux の選択肢です。
-  checked: '2026-12-11'
+  checked: '2026-12-13'
   order: 19
   feature: false
   sources:
-  - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - https://download.freebsd.org/releases/ISO-IMAGES/15.2/
   - https://www.freebsd.org/releases/15.2R/schedule/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
