@@ -929,13 +929,13 @@ items:
   gotchas:
   - UR-DP1000 没有 V（向量）扩展，严格说达不到 RVA23，AI/向量负载性能吃亏
   - 主板无 HDMI/显示输出，必须独显或纯串口/SSH 使用
-  - 当前为厂商内核，官方称 2026 Q4 才计划上游 Linux mainline
+  - 当前为厂商内核；Linux 7.5 的 RISC-V 设备树更新（2026-12-11 报道、待合并）已包含 UltraRISC DP1000 与 Milk-V Titan 的主线支持，正式内核尚未发布
   - DDR4 UDIMM 需按官方支持列表选型；预购交付周期长（曾有 45 天+），且需自付关税
   doc_langs:
   - zh
   - en
-  note: 定位是“能插显卡的 RISC-V 工作站/轻服务器”，首选 OS 为 Ubuntu；Fedora 44 起改用 Omni 内核。
-  checked: '2026-11-01'
+  note: 定位是“能插显卡的 RISC-V 工作站/轻服务器”，首选 OS 为 Ubuntu；Fedora 44 起改用 Omni 内核；主线设备树补丁已提交、瞄准 Linux 7.5（2026-12-11 报道）。
+  checked: '2026-12-12'
   order: 10
   feature: false
   sources:
@@ -945,6 +945,7 @@ items:
   - https://milkv.io/zh/docs/titan/overview
   - https://milkv.io/docs/titan/getting-started/boot/ubuntu-24.04
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Titan
+  - https://www.phoronix.com/news/Linux-7.5-RISC-V-Device-Trees
 - id: unmatched
   name: SiFive HiFive Unmatched
   soc: SiFive Freedom U740 (FU740)：4×U74 @1.2GHz + 1×S71 监控核

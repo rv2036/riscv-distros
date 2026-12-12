@@ -947,13 +947,13 @@ items:
   gotchas:
   - UR-DP1000 has no V (vector) extension, so strictly it misses RVA23, which hurts AI/vector workloads
   - The board has no HDMI/display output; use a discrete GPU or work purely over serial/SSH
-  - It currently runs a vendor kernel; upstream Linux mainline is only planned for 2026 Q4
+  - It currently runs a vendor kernel; the Linux 7.5 RISC-V device tree update (reported 2026-12-11, not yet merged) adds mainline support for the UltraRISC DP1000 and Milk-V Titan, but no final kernel has shipped yet
   - Pick DDR4 UDIMMs from the official support list; pre-order lead times are long (45 days+ at times) and duty is extra
   doc_langs:
   - zh
   - en
-  note: Positioned as a RISC-V workstation/light server that takes a GPU, with Ubuntu as the first-choice OS; from Fedora 44 it uses the Omni kernel.
-  checked: '2026-11-01'
+  note: Positioned as a RISC-V workstation/light server that takes a GPU, with Ubuntu as the first-choice OS; from Fedora 44 it uses the Omni kernel; mainline device tree patches have been submitted targeting Linux 7.5 (reported 2026-12-11).
+  checked: '2026-12-12'
   order: 10
   feature: false
   sources:
@@ -963,6 +963,7 @@ items:
   - https://milkv.io/zh/docs/titan/overview
   - https://milkv.io/docs/titan/getting-started/boot/ubuntu-24.04
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Titan
+  - https://www.phoronix.com/news/Linux-7.5-RISC-V-Device-Trees
 - id: unmatched
   name: SiFive HiFive Unmatched
   soc: 'SiFive Freedom U740 (FU740): 4×U74 @1.2GHz + 1×S71 monitor core'

@@ -931,13 +931,13 @@ items:
   gotchas:
   - UR-DP1000에는 V(벡터) 확장이 없어 엄밀히는 RVA23에 못 미치고 AI/벡터 워크로드 성능이 불리합니다.
   - 메인보드에 HDMI/디스플레이 출력이 없어 외장 그래픽 카드나 순수 시리얼/SSH로 써야 합니다.
-  - 현재는 벤더 커널이고 공식적으로 2026 Q4에 Linux mainline 업스트림을 계획한다고 합니다.
+  - 현재는 벤더 커널입니다. Linux 7.5의 RISC-V 디바이스 트리 업데이트(2026-12-11 보도, 미병합)에 UltraRISC DP1000과 Milk-V Titan 메인라인 지원이 포함되지만, 정식 커널은 아직 나오지 않았습니다.
   - DDR4 UDIMM은 공식 지원 목록에서 골라야 합니다. 예약 배송 주기가 길고(45일+ 사례) 관세도 직접 부담합니다.
   doc_langs:
   - zh
   - en
-  note: “그래픽 카드를 꽂을 수 있는 RISC-V 워크스테이션/경량 서버”를 겨냥하며 기본 OS는 Ubuntu입니다. Fedora 44부터 Omni 커널로 바뀌었습니다.
-  checked: '2026-11-01'
+  note: “그래픽 카드를 꽂을 수 있는 RISC-V 워크스테이션/경량 서버”를 겨냥하며 기본 OS는 Ubuntu입니다. Fedora 44부터 Omni 커널로 바뀌었고, 메인라인 디바이스 트리 패치는 Linux 7.5를 목표로 제출되었습니다(2026-12-11 보도).
+  checked: '2026-12-12'
   order: 10
   feature: false
   sources:
@@ -947,6 +947,7 @@ items:
   - https://milkv.io/zh/docs/titan/overview
   - https://milkv.io/docs/titan/getting-started/boot/ubuntu-24.04
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Titan
+  - https://www.phoronix.com/news/Linux-7.5-RISC-V-Device-Trees
 - id: unmatched
   name: SiFive HiFive Unmatched
   soc: 'SiFive Freedom U740(FU740): 4×U74 @1.2GHz + 1×S71 모니터 코어'

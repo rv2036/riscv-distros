@@ -127,6 +127,7 @@ items:
   based_on: Debian
   audience: recommended
   versions:
+  - 27.04 (development snapshot snapshot-1, riscv64 live-server ISO built 2026-11-25 / preinstalled image 2026-11-24, RVA23; final release not published yet)
   - 26.10 (current, RVA23)
   - 26.04.1 LTS (RVA23)
   - 24.04.5 LTS (RVA20, older hardware still supported)
@@ -180,6 +181,8 @@ items:
     url: https://cdimage.ubuntu.com/releases/26.10/release/
   - label: cdimage 26.04.1 LTS riscv64 directory
     url: https://cdimage.ubuntu.com/releases/26.04/release/
+  - label: cdimage 27.04 development snapshot riscv64 directory (live-server / netboot / preinstalled)
+    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
   guides:
   - label: The RISC-V download page includes per-board installation instructions
     url: https://ubuntu.com/download/risc-v/canonical-built
@@ -200,13 +203,14 @@ items:
   - Ubuntu Base (riscv64 rootfs)
   - DeepComputing FML13V01 partner-built Ubuntu
   note: 'Ubuntu has the most detailed board support: it publishes preinstalled images per board, but 26.04 raised the bar to RVA23, leaving older boards stuck on 24.04 LTS.'
-  checked: '2026-11-01'
+  checked: '2026-12-12'
   order: 2
   feature: true
   sources:
   - https://ubuntu.com/download/risc-v/canonical-built
   - https://cdimage.ubuntu.com/releases/26.10/release/
   - https://cdimage.ubuntu.com/releases/26.04/release/
+  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
   - https://discourse.ubuntu.com/t/announcing-ubuntu-desktop-images-for-risc-v/89110
   - https://matrix.ruyisdk.org/reports/K230/Ubuntu/README/
   - https://matrix.ruyisdk.org/reports/Mars/Ubuntu/README/
@@ -605,9 +609,10 @@ items:
   based_on: openEuler 24.03 LTS (RPM/dnf, own repos) + RVCK 6.6 kernel; RISC-V ships as two separate builds, RVA20 and RVA23
   audience: advanced
   versions:
+  - 26.09 (innovation release dated 2026-09-30, dual kernel 6.6 + 6.18; RISC-V RVA23 ISO built 2026-11-30, with dvd/netinst/everything)
   - 24.03 LTS SP4 (released 2026-06-30; RISC-V RVA23 ISO 2026-09-08)
   - 24.03 LTS SP3 (moved to long-term maintenance 2026-03-09; both RVA20 and RVA23 builds)
-  - 25.09 (RISC-V is delivered as ISCAS SpaceMiT K1 BSP system images, 20260110 build; verified on BPI-F3)
+  - 25.09 (official RISC-V ISO built 2025-09-29; separately, ISCAS SpaceMiT K1 BSP system images from 20260110, verified on BPI-F3)
   boards:
   - board: k3
     level: official
@@ -646,8 +651,10 @@ items:
     level: community
     note: ''
   downloads:
-  - label: Official download page (choose 24.03 LTS SP4)
-    url: https://www.openeuler.org/zh/download/?version=openEuler-24.03_LTS_SP4
+  - label: Official download page (choose a version)
+    url: https://www.openeuler.org/zh/download/
+  - label: 26.09 RISC-V RVA23 ISO directory (dvd/netinst/everything)
+    url: https://dl-cdn.openeuler.openatom.cn/openEuler-26.09/ISO/riscv64/rva23/
   - label: SP4 RISC-V RVA23 ISO directory (dvd/netinst/everything)
     url: https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP4/ISO/riscv64/rva23/
   - label: SP3 RISC-V RVA20 ISO directory
@@ -678,9 +685,9 @@ items:
     type: doc
     lang: en
   gotchas:
-  - openEuler 24.03 LTS SP5 was released at openEuler Summit 2026 on 2026-11-13 (several outlets report it consistently; one report says the actual release is planned for December 2026); as of 2026-11-24
+  - openEuler 24.03 LTS SP5 was released at openEuler Summit 2026 on 2026-11-13 (several outlets report it consistently; one report says the actual release is planned for December 2026); as of 2026-12-12
     neither repo.openeuler.org nor dl-cdn has an SP5 tree, so SP4 remains the newest downloadable version
-  - 'The 26.09 innovation release (2026-09-30) has no riscv64 ISO: its ISO/OS/everything trees carry only aarch64 and x86_64, so RISC-V users should stay on 24.03 LTS SP4'
+  - The 26.09 innovation release ships RISC-V images in a separate RVA23 directory (ISO/riscv64/rva23, built 2026-11-30), not alongside the same release's x86_64/aarch64 ISOs
   - RVA20 and RVA23 images ship separately; 24.03 LTS SP4 offers RISC-V as RVA23 ISO only (there is no rva20 directory)
   - Needs UEFI/EDK2 firmware and a matching board DTB; older U-Boot boards may not boot
   - Docs are versioned by path and the RISC-V install page only exists under 24.03_LTS, so SP3/SP4 paths 404
@@ -695,12 +702,13 @@ items:
   - EulixOS
   - Eulaceura
   note: An RISC-V base for server/enterprise use, moving fastest on RVA23 + Server Platform; unless you are validating server scenarios, RevyOS/Bianbu will save you trouble on a dev board.
-  checked: '2026-12-01'
+  checked: '2026-12-12'
   order: 7
   feature: true
   sources:
-  - https://www.openeuler.org/zh/download/?version=openEuler-24.03_LTS_SP4
+  - https://www.openeuler.org/zh/download/
   - https://dl-cdn.openeuler.openatom.cn/openEuler-26.09/ISO/
+  - https://dl-cdn.openeuler.openatom.cn/openEuler-26.09/ISO/riscv64/rva23/
   - https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP4/ISO/riscv64/rva23/
   - https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva20/
   - https://dl-cdn.openeuler.openatom.cn/openEuler-24.03-LTS-SP3/ISO/riscv64/rva23/

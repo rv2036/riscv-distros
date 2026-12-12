@@ -931,13 +931,13 @@ items:
   gotchas:
   - UR-DP1000 には V（ベクトル）拡張がなく、厳密には RVA23 に届きません。AI／ベクトル処理の性能では不利です
   - マザーボードに HDMI／表示出力がないため、外付け GPU かシリアル／SSH のみで使うことになります
-  - 現状はベンダーカーネルで、Linux メインラインへの upstream は 2026 Q4 を予定すると公式が述べています
+  - 現状はベンダーカーネルです。Linux 7.5 の RISC-V デバイスツリー更新（2026-12-11 報道、未マージ）に UltraRISC DP1000 と Milk-V Titan のメインライン対応が含まれますが、正式カーネルはまだ出ていません。
   - DDR4 UDIMM は公式の対応リストに沿って選ぶ必要があります。予約販売の納期が長く（45 日以上かかった例あり）、関税も自己負担です
   doc_langs:
   - zh
   - en
-  note: 「グラフィックスカードを挿せる RISC-V ワークステーション／軽サーバー」という位置づけで、第一候補の OS は Ubuntu です。Fedora 44 からは Omni カーネルに変わっています。
-  checked: '2026-11-01'
+  note: 「グラフィックスカードを挿せる RISC-V ワークステーション／軽サーバー」という位置づけで、第一候補の OS は Ubuntu です。Fedora 44 からは Omni カーネルに変わり、メインラインのデバイスツリーのパッチは Linux 7.5 を目標に投稿済み（2026-12-11 報道）。
+  checked: '2026-12-12'
   order: 10
   feature: false
   sources:
@@ -947,6 +947,7 @@ items:
   - https://milkv.io/zh/docs/titan/overview
   - https://milkv.io/docs/titan/getting-started/boot/ubuntu-24.04
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Titan
+  - https://www.phoronix.com/news/Linux-7.5-RISC-V-Device-Trees
 - id: unmatched
   name: SiFive HiFive Unmatched
   soc: SiFive Freedom U740（FU740）：4×U74 @1.2GHz + 1×S71 モニタコア
