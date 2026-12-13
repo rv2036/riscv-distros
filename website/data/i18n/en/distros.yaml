@@ -1626,7 +1626,7 @@ items:
   based_on: Independent (BSD, FreeBSD kernel + pkg)
   audience: advanced
   versions:
-  - '15.2-RC2 (release candidate, built 2026-12-04; the official schedule puts RELEASE builds on 2026-12-11 and the announcement on 12-15 — as of the check date the ISO tree still only holds RC1/RC2, production users stay on 15.1)'
+  - '15.2-RELEASE (built 2026-12-11; riscv64 disc1 / bootonly / memstick / GENERICSD are already on the main mirror tree; the official announcement is scheduled for 12-15 and the release page still lists 15.1 as production)'
   - 15.1-RELEASE (production, 2026-06-16)
   - 14.5-RELEASE (legacy)
   boards:
@@ -1640,8 +1640,8 @@ items:
     level: official
     note: StarFive VisionFive 2 (JH7110) officially supported
   downloads:
-  - label: '15.2 pre-release images (RC2: disc1 / memstick / bootonly / GENERICSD)'
-    url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - label: '15.2-RELEASE riscv64 official images (disc1 / bootonly / memstick / GENERICSD)'
+    url: https://download.freebsd.org/releases/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 official images (disc1/memstick/bootonly/GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   guides:
@@ -1662,6 +1662,7 @@ items:
     type: video
     lang: en
   gotchas:
+  - The per-architecture tree releases/riscv/riscv64/ISO-IMAGES/15.2/ still only carries RC2 as of the check date — the RELEASE artifacts live in the main tree releases/ISO-IMAGES/15.2/
   - 'Tier 2: the security team doesn''t promise timely fixes, and new hardware support lags'
   - Supported platforms are only Unmatched/Unleashed/VisionFive 2/QEMU/Spike — newer domestic boards are essentially absent
   - riscv64sf (soft float) was dropped after 13.5; don't follow old docs
@@ -1670,11 +1671,11 @@ items:
   - en
   derivatives: []
   note: If you want a proper Unix-like system with official images, FreeBSD is the most solid non-Linux option on RISC-V.
-  checked: '2026-12-11'
+  checked: '2026-12-13'
   order: 19
   feature: false
   sources:
-  - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
+  - https://download.freebsd.org/releases/ISO-IMAGES/15.2/
   - https://www.freebsd.org/releases/15.2R/schedule/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
