@@ -1021,7 +1021,7 @@ items:
   based_on: 독립
   audience: recommended
   versions:
-  - 3.25.0(현재 안정판, alpine-standard-3.25.0-riscv64.iso, 2026-12-03 출시, 커널 7.3)
+  - 3.25.1(현재 안정판, alpine-standard-3.25.1-riscv64.iso, 2026-12-15 출시, linux-lts 7.3.9)
   - 3.24.4(이전 안정판, 2026-11-05 보안 수정 릴리스, 2028-06까지 지원)
   - edge(개발 브랜치)
   boards:
@@ -1069,8 +1069,8 @@ items:
     url: https://alpinelinux.org/downloads/
   - label: v3.25 riscv64 릴리스 디렉터리
     url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - label: alpine-standard-3.25.0-riscv64.iso
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - label: alpine-standard-3.25.1-riscv64.iso
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   guides:
   - label: Alpine 사용자 핸드북 · 설치 장
     url: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
@@ -1087,21 +1087,22 @@ items:
   - 3.24.4(2026-11-05)는 보안 수정 릴리스입니다. openssh-server의 비밀번호 인증 우회를 수정했으며(sshd를 운영하는 보드는 업그레이드 후 재시작, 업그레이드가 어려우면 PasswordAuthentication no 설정), apk-tools 충돌도 함께 수정했습니다.
   - 3.25부터 riscv64의 linux-lts / linux-stable 커널에서 legacy iptables가 비활성화되어 nftables만 남습니다. iptables-legacy를 전제로 한 방화벽 스크립트는 업그레이드 후 동작하지 않습니다
   - 3.25의 riscv64에는 standard ISO, minirootfs, uboot 세 가지 산출물만 있고 virt / extended 변형은 없습니다(그 둘은 x86과 aarch64에만 있음)
-  - 3.24에서 3.25로 업그레이드: 저장소를 v3.25로 바꾼 뒤 apk upgrade --available 실행. GRUB으로 부팅하는 머신은 업그레이드 후 grub-install을 다시 실행해야 하며, 그렇지 않으면 부팅에 실패할 수 있습니다
+  - '3.24에서 3.25로 업그레이드: 저장소를 v3.25로 바꾼 뒤 apk upgrade --available 실행. GRUB으로 부팅하는 머신은 업그레이드 후 grub-install을 다시 실행해야 하며, 그렇지 않으면 부팅에 실패할 수 있습니다'
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: Alpine의 riscv64는 정식 아키텍처이지만 보드 지원 범위가 좁습니다. u-boot 패키지가 다섯 종뿐이라 그 밖의 보드는 사실상 직접 포팅해야 합니다.
-  checked: '2026-12-09'
+  checked: '2026-12-16'
   order: 11
   feature: false
   sources:
   - https://alpinelinux.org/downloads/
   - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   - https://www.alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/
   - https://alpinelinux.org/posts/alpine-3.25.0-released/
+  - https://alpinelinux.org/posts/alpine-3.25.1-released/
   - https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
   - https://alpinelinux.org/releases/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Alpine/README/
@@ -1599,8 +1600,8 @@ items:
   based_on: 독립 (BSD, FreeBSD 커널 + pkg)
   audience: advanced
   versions:
-  - '15.2-RELEASE(2026-12-11 빌드, riscv64 disc1 / bootonly / memstick / GENERICSD가 공식 미러 트리에 올라왔으며 아키텍처별 트리와 메인 트리 모두 동기화됨, 정식 발표는 12-15 예정이고 릴리스 페이지는 여전히 15.1을 production으로 표기)'
-  - 15.1-RELEASE(production, 2026-06-16)
+  - '15.2-RELEASE(production, 2026-12-15 출시, EOL 2027-09-30)'
+  - 15.1-RELEASE(legacy, 2026-06-16)
   - 14.5-RELEASE(legacy)
   boards:
   - board: qemu
@@ -1622,8 +1623,8 @@ items:
     url: https://docs.freebsd.org/en/books/handbook/bsdinstall/
     type: doc
     lang: en
-  - label: FreeBSD 15.1 하드웨어 노트 (RISC-V 지원 플랫폼 목록)
-    url: https://www.freebsd.org/releases/15.1R/hardware/
+  - label: FreeBSD 15.2 하드웨어 노트 (RISC-V 지원 플랫폼 목록)
+    url: https://www.freebsd.org/releases/15.2R/hardware/
     type: doc
     lang: en
   - label: 'FreeBSD Foundation: Getting Started With FreeBSD/RISC-V (2020, PDF)'
@@ -1643,15 +1644,15 @@ items:
   - en
   derivatives: []
   note: “제대로 된 유닉스 계열 시스템 + 공식 이미지”를 원한다면 FreeBSD가 RISC-V에서 가장 안정적인 비Linux 선택입니다.
-  checked: '2026-12-14'
+  checked: '2026-12-16'
   order: 19
   feature: false
   sources:
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
-  - https://www.freebsd.org/releases/15.2R/schedule/
+  - https://www.freebsd.org/releases/15.2R/announce/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
-  - https://www.freebsd.org/releases/15.1R/hardware/
+  - https://www.freebsd.org/releases/15.2R/hardware/
   - https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf
   - https://www.youtube.com/watch?v=QGW3l_Bz04I
   - https://matrix.ruyisdk.org/reports/Unmatched/FreeBSD/README/
@@ -1953,7 +1954,7 @@ items:
   based_on: 독립 자체 빌드 (RPM + dnf, 롤링 릴리스). 커널 7.2.6 / LTS 6.18.54, 툴체인 GCC 16.2 / glibc 내장
   audience: vendor
   versions:
-  - 2026-12-01(Creek 롤링 스냅샷: RVA20 / RVA23 두 세트의 완전한 산출물, Server DVD, Workstation KDE/labwc, rootfs, OCI 포함. 2026-11-29 빌드, 릴리스 노트 없음)
+  - '2026-12-01(Creek 롤링 스냅샷: RVA20 / RVA23 두 세트의 완전한 산출물, Server DVD, Workstation KDE/labwc, rootfs, OCI 포함. 2026-11-29 빌드, 릴리스 노트 없음)'
   - 2026-11-12(RVA23 설치 ISO, 1.24 GB, 2026-11-17 빌드. 다운로드 사이트의 dropout 디렉터리에 있으며 Creek 정식 릴리스 라인이 아니고 릴리스 노트도 없음)
   - '2026-11-05(Creek 채널 산출물: RVA20 rootfs와 OCI tar 스냅샷만 있고 설치 ISO는 없음)'
   - 2026.09(2026-09-29 빌드, 마지막으로 공식 발표된 완전한 ISO 세트, RVA23 포함)

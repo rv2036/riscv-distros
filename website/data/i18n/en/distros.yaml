@@ -303,7 +303,7 @@ items:
   - Some packages need RISC-V-specific patches and still differ from upstream sources
   - When upgrading from Fedora 44 to 45, JH7110 boards such as the VisionFive 2 with the generic kernel and NVMe storage risk data corruption; the official announcement asks you to read the upgrade notes
     first
-  - The Fedora 45 announcement lists two more known issues: GCC on SpacemiT K3 and glibc on Milk-V Titan, both being worked on with upstream
+  - 'The Fedora 45 announcement lists two more known issues: GCC on SpacemiT K3 and glibc on Milk-V Titan, both being worked on with upstream'
   doc_langs:
   - en
   derivatives:
@@ -1039,7 +1039,7 @@ items:
   based_on: Independent
   audience: recommended
   versions:
-  - 3.25.0 (current stable, alpine-standard-3.25.0-riscv64.iso, released 2026-12-03; kernel 7.3)
+  - 3.25.1 (current stable, alpine-standard-3.25.1-riscv64.iso, released 2026-12-15; linux-lts 7.3.9)
   - 3.24.4 (previous stable, 2026-11-05 security release; supported until 2028-06)
   - edge (development branch)
   boards:
@@ -1087,8 +1087,8 @@ items:
     url: https://alpinelinux.org/downloads/
   - label: v3.25 riscv64 release directory
     url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - label: alpine-standard-3.25.0-riscv64.iso
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - label: alpine-standard-3.25.1-riscv64.iso
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   guides:
   - label: Alpine handbook · installation chapter
     url: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
@@ -1106,21 +1106,22 @@ items:
     crash fix'
   - Since 3.25 the riscv64 linux-lts / linux-stable kernels have legacy iptables disabled and only nftables is left — firewall scripts hard-coding iptables-legacy break after the upgrade
   - The 3.25 riscv64 tree only ships the standard ISO, minirootfs and uboot tarball; there are no virt / extended variants (those exist only for x86 and aarch64)
-  - Upgrading from 3.24 to 3.25: point the repos at v3.25 then run apk upgrade --available; GRUB-booted machines must re-run grub-install after the upgrade or may fail to boot
+  - 'Upgrading from 3.24 to 3.25: point the repos at v3.25 then run apk upgrade --available; GRUB-booted machines must re-run grub-install after the upgrade or may fail to boot'
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: Alpine's riscv64 is a real architecture, but board coverage is narrow — there are only those five u-boot packages, so anything outside them means porting it yourself.
-  checked: '2026-12-09'
+  checked: '2026-12-16'
   order: 11
   feature: false
   sources:
   - https://alpinelinux.org/downloads/
   - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   - https://www.alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/
   - https://alpinelinux.org/posts/alpine-3.25.0-released/
+  - https://alpinelinux.org/posts/alpine-3.25.1-released/
   - https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
   - https://alpinelinux.org/releases/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Alpine/README/
@@ -1626,8 +1627,8 @@ items:
   based_on: Independent (BSD, FreeBSD kernel + pkg)
   audience: advanced
   versions:
-  - '15.2-RELEASE (built 2026-12-11; riscv64 disc1 / bootonly / memstick / GENERICSD are already on the official mirror trees, with both the per-architecture and main trees in sync; the official announcement is scheduled for 12-15 and the release page still lists 15.1 as production)'
-  - 15.1-RELEASE (production, 2026-06-16)
+  - '15.2-RELEASE (production, released 2026-12-15; EOL 2027-09-30)'
+  - 15.1-RELEASE (legacy, 2026-06-16)
   - 14.5-RELEASE (legacy)
   boards:
   - board: qemu
@@ -1649,8 +1650,8 @@ items:
     url: https://docs.freebsd.org/en/books/handbook/bsdinstall/
     type: doc
     lang: en
-  - label: FreeBSD 15.1 hardware notes (list of RISC-V supported platforms)
-    url: https://www.freebsd.org/releases/15.1R/hardware/
+  - label: FreeBSD 15.2 hardware notes (list of RISC-V supported platforms)
+    url: https://www.freebsd.org/releases/15.2R/hardware/
     type: doc
     lang: en
   - label: 'FreeBSD Foundation: Getting Started With FreeBSD/RISC-V (2020, PDF)'
@@ -1670,15 +1671,15 @@ items:
   - en
   derivatives: []
   note: If you want a proper Unix-like system with official images, FreeBSD is the most solid non-Linux option on RISC-V.
-  checked: '2026-12-14'
+  checked: '2026-12-16'
   order: 19
   feature: false
   sources:
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
-  - https://www.freebsd.org/releases/15.2R/schedule/
+  - https://www.freebsd.org/releases/15.2R/announce/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
-  - https://www.freebsd.org/releases/15.1R/hardware/
+  - https://www.freebsd.org/releases/15.2R/hardware/
   - https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf
   - https://www.youtube.com/watch?v=QGW3l_Bz04I
   - https://matrix.ruyisdk.org/reports/Unmatched/FreeBSD/README/
@@ -1983,7 +1984,7 @@ items:
   based_on: Independent, self-built (RPM + dnf, rolling release); kernel 7.2.6 / LTS 6.18.54, toolchain GCC 16.2 with its own glibc
   audience: vendor
   versions:
-  - 2026-12-01 (Creek rolling snapshot: full RVA20 and RVA23 artifact sets with Server DVD, Workstation KDE/labwc, rootfs and OCI; built 2026-11-29, no release notes)
+  - '2026-12-01 (Creek rolling snapshot: full RVA20 and RVA23 artifact sets with Server DVD, Workstation KDE/labwc, rootfs and OCI; built 2026-11-29, no release notes)'
   - 2026-11-12 (RVA23 installer ISO, 1.24 GB, built 2026-11-17; published under the dropout directory, not the formal Creek release line, with no release notes)
   - '2026-11-05 (Creek-channel artifacts: RVA20 rootfs and OCI tar snapshots only, no installer ISO)'
   - 2026.09 (built 2026-09-29, the most recent formally announced full ISO set, includes RVA23)
@@ -2031,8 +2032,7 @@ items:
   gotchas:
   - Rolling release with no LTS; monthly builds can change a lot, so it is a poor stable production base
   - Images come in RVA20 and RVA23 sets; the wrong one won't boot on cores without that profile
-  - Creek snapshots are published by date: 2026-11-05 had only RVA20 rootfs / OCI, while 2026-12-01 restores full RVA20 and RVA23 ISO sets; the dropout directory separately holds a 2026-11-12 RVA23 installer
-      ISO. None of them has release notes, and the docs still treat 2026.09 as the latest formal release
+  - 'Creek snapshots are published by date: 2026-11-05 had only RVA20 rootfs / OCI, while 2026-12-01 restores full RVA20 and RVA23 ISO sets; the dropout directory separately holds a 2026-11-12 RVA23 installer ISO. None of them has release notes, and the docs still treat 2026.09 as the latest formal release'
   - K3 needs the matching Ruyi Firmware (coreboot+OpenSBI+EDK2), and most ordinary U-Boot boards have no ready image
   - The installer wipes the whole disk and targets servers/workstations by default — not an out-of-the-box Chinese desktop
   - Docs are all English with very little Chinese material, and the community is small

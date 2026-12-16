@@ -1020,7 +1020,7 @@ items:
   based_on: 独立
   audience: recommended
   versions:
-  - 3.25.0（現行安定版、alpine-standard-3.25.0-riscv64.iso、2026-12-03 リリース、カーネル 7.3）
+  - 3.25.1（現行安定版、alpine-standard-3.25.1-riscv64.iso、2026-12-15 リリース、linux-lts 7.3.9）
   - 3.24.4（前の安定版、2026-11-05 のセキュリティ修正版。2028-06 までサポート）
   - edge（開発ブランチ）
   boards:
@@ -1068,8 +1068,8 @@ items:
     url: https://alpinelinux.org/downloads/
   - label: v3.25 riscv64 リリースディレクトリ
     url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - label: alpine-standard-3.25.0-riscv64.iso
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - label: alpine-standard-3.25.1-riscv64.iso
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   guides:
   - label: Alpine ユーザーマニュアル・インストールの章
     url: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
@@ -1086,21 +1086,22 @@ items:
   - 3.24.4（2026-11-05）はセキュリティ修正版です。openssh-server のパスワード認証バイパスを修正（sshd を運用しているボードは更新して再起動、更新できない場合は PasswordAuthentication no を設定）し、apk-tools のクラッシュも修正しています
   - 3.25 以降、riscv64 の linux-lts / linux-stable カーネルでは legacy iptables が無効化され nftables のみになります。iptables-legacy を前提にしたファイアウォールスクリプトは更新後に動きません
   - 3.25 の riscv64 は standard ISO、minirootfs、uboot の 3 種類のみで、virt / extended 版はありません（それらは x86 と aarch64 のみ）
-  - 3.24 から 3.25 への更新: リポジトリを v3.25 に切り替えて apk upgrade --available を実行。GRUB 起動のマシンは更新後に grub-install を再実行しないと起動しない場合があります
+  - '3.24 から 3.25 への更新: リポジトリを v3.25 に切り替えて apk upgrade --available を実行。GRUB 起動のマシンは更新後に grub-install を再実行しないと起動しない場合があります'
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: Alpine の riscv64 は正式アーキテクチャですが、ボード対応の幅は狭いです。u-boot パッケージは 5 種類しかなく、それ以外のボードは自分で移植することになります。
-  checked: '2026-12-09'
+  checked: '2026-12-16'
   order: 11
   feature: false
   sources:
   - https://alpinelinux.org/downloads/
   - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   - https://www.alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/
   - https://alpinelinux.org/posts/alpine-3.25.0-released/
+  - https://alpinelinux.org/posts/alpine-3.25.1-released/
   - https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
   - https://alpinelinux.org/releases/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Alpine/README/
@@ -1597,8 +1598,8 @@ items:
   based_on: 独立（BSD、FreeBSD カーネル ＋ pkg）
   audience: advanced
   versions:
-  - '15.2-RELEASE（2026-12-11 ビルド。riscv64 の disc1 / bootonly / memstick / GENERICSD は公式ミラーツリーに公開済みで、アーキテクチャ別ツリーとメインツリーの両方が同期済み。正式アナウンスは 12-15 予定で、リリースページでは引き続き 15.1 が production）'
-  - 15.1-RELEASE（production、2026-06-16）
+  - '15.2-RELEASE（production、2026-12-15 リリース、EOL 2027-09-30）'
+  - 15.1-RELEASE（legacy、2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
   - board: qemu
@@ -1620,8 +1621,8 @@ items:
     url: https://docs.freebsd.org/en/books/handbook/bsdinstall/
     type: doc
     lang: en
-  - label: FreeBSD 15.1 ハードウェアノート（RISC-V 対応プラットフォーム一覧）
-    url: https://www.freebsd.org/releases/15.1R/hardware/
+  - label: FreeBSD 15.2 ハードウェアノート（RISC-V 対応プラットフォーム一覧）
+    url: https://www.freebsd.org/releases/15.2R/hardware/
     type: doc
     lang: en
   - label: 'FreeBSD Foundation: Getting Started With FreeBSD/RISC-V（2020、PDF）'
@@ -1641,15 +1642,15 @@ items:
   - en
   derivatives: []
   note: 「まともな Unix 系 OS ＋ 公式イメージ」が欲しいなら、FreeBSD は RISC-V で最も安定した非 Linux の選択肢です。
-  checked: '2026-12-14'
+  checked: '2026-12-16'
   order: 19
   feature: false
   sources:
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
-  - https://www.freebsd.org/releases/15.2R/schedule/
+  - https://www.freebsd.org/releases/15.2R/announce/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
-  - https://www.freebsd.org/releases/15.1R/hardware/
+  - https://www.freebsd.org/releases/15.2R/hardware/
   - https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf
   - https://www.youtube.com/watch?v=QGW3l_Bz04I
   - https://matrix.ruyisdk.org/reports/Unmatched/FreeBSD/README/

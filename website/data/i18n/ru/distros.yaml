@@ -306,7 +306,7 @@ items:
   - Некоторые пакеты требуют патчей специально для RISC-V, всё ещё есть расхождения с исходным кодом upstream
   - При обновлении с Fedora 44 на 45 на платах JH7110 (например, VisionFive 2) с ядром generic и хранилищем NVMe есть риск повреждения данных; в официальном анонсе просят сначала прочитать примечания к
     обновлению
-  - В официальном анонсе Fedora 45 указаны ещё две известные проблемы: GCC на SpacemiT K3 и glibc на Milk-V Titan; исправления готовятся совместно с upstream
+  - 'В официальном анонсе Fedora 45 указаны ещё две известные проблемы: GCC на SpacemiT K3 и glibc на Milk-V Titan; исправления готовятся совместно с upstream'
   doc_langs:
   - en
   derivatives:
@@ -1045,7 +1045,7 @@ items:
   based_on: Независимый
   audience: recommended
   versions:
-  - 3.25.0 (текущая стабильная, alpine-standard-3.25.0-riscv64.iso, выпуск 2026-12-03; ядро 7.3)
+  - 3.25.1 (текущая стабильная, alpine-standard-3.25.1-riscv64.iso, выпуск 2026-12-15; linux-lts 7.3.9)
   - 3.24.4 (предыдущая стабильная, релиз с исправлениями безопасности 2026-11-05; поддержка до 2028-06)
   - edge (ветка разработки)
   boards:
@@ -1093,8 +1093,8 @@ items:
     url: https://alpinelinux.org/downloads/
   - label: Каталог релиза v3.25 riscv64
     url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - label: alpine-standard-3.25.0-riscv64.iso
-    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - label: alpine-standard-3.25.1-riscv64.iso
+    url: https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   guides:
   - label: Руководство пользователя Alpine · раздел установки
     url: https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
@@ -1112,21 +1112,22 @@ items:
     no), также исправлено падение apk-tools'
   - Начиная с 3.25 в ядрах linux-lts / linux-stable для riscv64 отключён legacy iptables, остаётся только nftables — скрипты фаервола, завязанные на iptables-legacy, после обновления перестанут работать
   - В ветке 3.25 для riscv64 есть только standard ISO, minirootfs и архив uboot; вариантов virt / extended нет (они существуют только для x86 и aarch64)
-  - Обновление с 3.24 на 3.25: переключите репозитории на v3.25 и выполните apk upgrade --available; на машинах с GRUB после обновления нужно заново выполнить grub-install, иначе возможен отказ загрузки
+  - 'Обновление с 3.24 на 3.25: переключите репозитории на v3.25 и выполните apk upgrade --available; на машинах с GRUB после обновления нужно заново выполнить grub-install, иначе возможен отказ загрузки'
   doc_langs:
   - en
   derivatives:
   - postmarketOS
   note: riscv64 в Alpine — официальная архитектура, но поддержка на уровне плат узкая — пакетов u-boot всего пять, платы вне этого списка требуют самостоятельного портирования.
-  checked: '2026-12-09'
+  checked: '2026-12-16'
   order: 11
   feature: false
   sources:
   - https://alpinelinux.org/downloads/
   - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/
-  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.0-riscv64.iso
+  - https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-standard-3.25.1-riscv64.iso
   - https://www.alpinelinux.org/posts/alpine-3.21.10-3.22.8-3.23.8-3.24.4-released/
   - https://alpinelinux.org/posts/alpine-3.25.0-released/
+  - https://alpinelinux.org/posts/alpine-3.25.1-released/
   - https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html
   - https://alpinelinux.org/releases/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Alpine/README/
@@ -1635,8 +1636,8 @@ items:
   based_on: Независимая (BSD, ядро FreeBSD + pkg)
   audience: advanced
   versions:
-  - '15.2-RELEASE (сборка 2026-12-11; образы riscv64 disc1 / bootonly / memstick / GENERICSD уже в официальных деревьях зеркала — синхронизированы и дерево по архитектурам, и основное; официальный анонс запланирован на 12-15, а на странице релизов production по-прежнему 15.1)'
-  - 15.1-RELEASE（production，2026-06-16）
+  - '15.2-RELEASE (production, выпуск 2026-12-15; EOL 2027-09-30)'
+  - 15.1-RELEASE（legacy，2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
   - board: qemu
@@ -1658,8 +1659,8 @@ items:
     url: https://docs.freebsd.org/en/books/handbook/bsdinstall/
     type: doc
     lang: en
-  - label: Описание оборудования FreeBSD 15.1 (список поддерживаемых платформ RISC-V)
-    url: https://www.freebsd.org/releases/15.1R/hardware/
+  - label: Описание оборудования FreeBSD 15.2 (список поддерживаемых платформ RISC-V)
+    url: https://www.freebsd.org/releases/15.2R/hardware/
     type: doc
     lang: en
   - label: 'FreeBSD Foundation: Getting Started With FreeBSD/RISC-V (2020, PDF)'
@@ -1679,15 +1680,15 @@ items:
   - en
   derivatives: []
   note: Если нужно «полноценная Unix-подобная система + официальные образы», FreeBSD — самый стабильный не-Linux выбор на RISC-V.
-  checked: '2026-12-14'
+  checked: '2026-12-16'
   order: 19
   feature: false
   sources:
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
-  - https://www.freebsd.org/releases/15.2R/schedule/
+  - https://www.freebsd.org/releases/15.2R/announce/
   - https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
   - https://docs.freebsd.org/en/books/handbook/bsdinstall/
-  - https://www.freebsd.org/releases/15.1R/hardware/
+  - https://www.freebsd.org/releases/15.2R/hardware/
   - https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf
   - https://www.youtube.com/watch?v=QGW3l_Bz04I
   - https://matrix.ruyisdk.org/reports/Unmatched/FreeBSD/README/
@@ -1993,7 +1994,7 @@ items:
   based_on: Собственная сборка (RPM + dnf, rolling release); ядро 7.2.6 / LTS 6.18.54, тулчейн GCC 16.2 / glibc в комплекте
   audience: vendor
   versions:
-  - 2026-12-01 (rolling-снимок Creek: полные наборы артефактов RVA20 и RVA23 — Server DVD, Workstation KDE/labwc, rootfs и OCI; собран 2026-11-29, без примечаний к выпуску)
+  - '2026-12-01 (rolling-снимок Creek: полные наборы артефактов RVA20 и RVA23 — Server DVD, Workstation KDE/labwc, rootfs и OCI; собран 2026-11-29, без примечаний к выпуску)'
   - 2026-11-12 (установочный ISO RVA23, 1,24 ГБ, собран 2026-11-17; лежит в каталоге dropout, а не в официальной линейке Creek, без примечаний к выпуску)
   - '2026-11-05 (артефакты канала Creek: только rootfs и OCI tar-снимки RVA20, без установочного ISO)'
   - 2026.09 (сборка 2026-09-29, последний официально анонсированный полный набор ISO, включая RVA23)
@@ -2041,8 +2042,7 @@ items:
   gotchas:
   - 'Rolling-релиз без LTS: ежемесячные версии могут сильно меняться и не подходят в качестве стабильной производственной основы'
   - Образы выпускаются в двух вариантах — RVA20 и RVA23; при неверном выборе система не загрузится на ядрах, не поддерживающих соответствующий profile
-  - Снимки Creek публикуются по датам: в 2026-11-05 были только rootfs / OCI RVA20, а с 2026-12-01 снова доступны полные наборы ISO RVA20 и RVA23; в каталоге dropout отдельно лежит установочный ISO RVA23
-      от 2026-11-12. Ни у одного из них нет примечаний к выпуску, и документация по-прежнему считает 2026.09 последним официальным релизом
+  - 'Снимки Creek публикуются по датам: в 2026-11-05 были только rootfs / OCI RVA20, а с 2026-12-01 снова доступны полные наборы ISO RVA20 и RVA23; в каталоге dropout отдельно лежит установочный ISO RVA23 от 2026-11-12. Ни у одного из них нет примечаний к выпуску, и документация по-прежнему считает 2026.09 последним официальным релизом'
   - Для K3 требуется комплект Ruyi Firmware (coreboot+OpenSBI+EDK2); у большинства обычных плат разработчика с U-Boot готовых образов нет
   - Установщик форматирует весь диск и по умолчанию ориентирован на серверы/рабочие станции, а не на готовый к использованию китайский рабочий стол
   - Документация полностью на английском, материалов на китайском очень мало; сообщество небольшое
@@ -2240,7 +2240,7 @@ items:
   gotchas:
   - Образов от производителей телефонов нет, у Google по-прежнему только эмулятор Cuttlefish; образы для реального железа — версия для разработчиков от RISE (финансируют SpacemiT и Alibaba DAMO, реализует
     BayLibre)
-  - Сборка RISE — версия для разработчиков, а не серийная или сертифицированная: SELinux остаётся в permissive, нет secure boot и TEE, GPU ограничен OpenGL ES 2.0 (поэтому в WebView нет WebGL)
+  - 'Сборка RISE — версия для разработчиков, а не серийная или сертифицированная: SELinux остаётся в permissive, нет secure boot и TEE, GPU ограничен OpenGL ES 2.0 (поэтому в WebView нет WebGL)'
   - На K3 после adb reboot команда fastboot usb 0 может не поднять USB3 PHY — нужно передёрнуть питание; NPU на обеих платах не поддерживается
   - ABI riscv64 в NDK ещё не утверждён (provisional), скомпилированные сейчас .so могут быть несовместимы в будущем
   - Загрузка до рабочего стола даже на быстрой машине занимает около 10 минут (путь Cuttlefish)
