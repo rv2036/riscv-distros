@@ -1089,7 +1089,7 @@ items:
     note: Bianbu is the vendor's pick (SpacemiT K1 image; 16GB supported since v1.0.7)
   - distro: armbian
     level: official
-    note: Standard tier (26.11.3, current 6.18.65), Debian/Ubuntu images (SD boot only)
+    note: Standard tier (26.11.3, current 6.18.65), Debian/Ubuntu images (SD boot only); RuyiSDK's 2026-12-16 test boots the 26.11.3 Ubuntu 24.04 Xfce desktop image to the desktop
   - distro: debian
     level: community
     note: Provided via Armbian
@@ -1098,7 +1098,7 @@ items:
     note: Provided via Armbian (not Canonical official)
   - distro: fedora
     level: community
-    note: A third-party image linked from the Banana Pi docs
+    note: A third-party image linked from the Banana Pi docs; the Fedora 42 Minimal image tested by RuyiSDK on 2026-12-16 comes from Fedora-V Force and is basically usable
   - distro: opensuse
     level: community
     note: As above, a third-party image
@@ -1149,7 +1149,7 @@ items:
   - en
   note: K1 was one of the highest-volume high-performance RISC-V SBC chips in 2024-2025, and the BPI-F3 has the most varied ecosystem (official Bianbu plus community Armbian/Fedora/openSUSE/Arch/Gentoo
     images). The RuyiSDK support matrix covers the BPI-F3 too.
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 12
   feature: false
   sources:
@@ -1160,6 +1160,7 @@ items:
   - https://docs.banana-pi.org/en/BPI-F3/GettingStarted_BPI-F3
   - https://forum.banana-pi.org/c/risc-v/bpi-f3/122
   - https://matrix.ruyisdk.org/reports/BPI-F3/Alpine/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/

@@ -1072,7 +1072,7 @@ items:
     note: 公式の主力は Bianbu（SpacemiT K1 イメージ、v1.0.7 から 16GB 対応）
   - distro: armbian
     level: official
-    note: Standard 級（26.11.3、current 6.18.65）、Debian/Ubuntu イメージを提供（SD 起動のみ）
+    note: Standard 級（26.11.3、current 6.18.65）、Debian/Ubuntu イメージを提供（SD 起動のみ）。RuyiSDK の 2026-12-16 実測では 26.11.3 の Ubuntu 24.04 Xfce デスクトップ版がデスクトップまで起動
   - distro: debian
     level: community
     note: Armbian 経由で提供
@@ -1081,7 +1081,7 @@ items:
     note: Armbian 経由で提供（Canonical 公式ではありません）
   - distro: fedora
     level: community
-    note: Banana Pi のドキュメントページに掲載されたサードパーティイメージ
+    note: Banana Pi のドキュメントページに掲載されたサードパーティイメージ。RuyiSDK が 2026-12-16 に実測した Fedora 42 Minimal イメージは Fedora-V Force 製で、基本利用可
   - distro: opensuse
     level: community
     note: 同上、サードパーティイメージ
@@ -1131,7 +1131,7 @@ items:
   - zh
   - en
   note: K1 は 2024〜2025 年で最も出荷された高性能 RISC-V SBC チップのひとつで、BPI-F3 はエコシステムが最も雑多です（公式 Bianbu に加え、コミュニティの Armbian/Fedora/openSUSE/Arch/Gentoo にもイメージがあります）。RuyiSDK サポートマトリクスにも BPI-F3 が収録されています。
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 12
   feature: false
   sources:
@@ -1142,6 +1142,7 @@ items:
   - https://docs.banana-pi.org/en/BPI-F3/GettingStarted_BPI-F3
   - https://forum.banana-pi.org/c/risc-v/bpi-f3/122
   - https://matrix.ruyisdk.org/reports/BPI-F3/Alpine/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/

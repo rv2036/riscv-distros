@@ -1092,7 +1092,7 @@ items:
     note: Официально продвигается Bianbu (образ SpacemiT K1, с v1.0.7 поддерживает 16GB)
   - distro: armbian
     level: official
-    note: Уровень Standard (26.11.3, current 6.18.65), образы Debian/Ubuntu (загрузка только с SD)
+    note: Уровень Standard (26.11.3, current 6.18.65), образы Debian/Ubuntu (загрузка только с SD); в тесте RuyiSDK от 2026-12-16 образ 26.11.3 Ubuntu 24.04 Xfce загружается до рабочего стола
   - distro: debian
     level: community
     note: Предоставляется через Armbian
@@ -1101,7 +1101,7 @@ items:
     note: Предоставляется через Armbian (не официально от Canonical)
   - distro: fedora
     level: community
-    note: Сторонние образы, указанные на странице документации Banana Pi
+    note: Сторонние образы, указанные на странице документации Banana Pi; образ Fedora 42 Minimal, проверенный RuyiSDK 2026-12-16, взят у Fedora-V Force и в основном работоспособен
   - distro: opensuse
     level: community
     note: То же, сторонние образы
@@ -1152,7 +1152,7 @@ items:
   - en
   note: K1 — один из чипов для высокопроизводительных RISC-V SBC с наибольшими поставками в 2024–2025 гг.; у BPI-F3 самая пёстрая экосистема (официальный Bianbu + образы сообщества Armbian/Fedora/openSUSE/Arch/Gentoo).
     BPI-F3 также включён в матрицу поддержки RuyiSDK.
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 12
   feature: false
   sources:
@@ -1163,6 +1163,7 @@ items:
   - https://docs.banana-pi.org/en/BPI-F3/GettingStarted_BPI-F3
   - https://forum.banana-pi.org/c/risc-v/bpi-f3/122
   - https://matrix.ruyisdk.org/reports/BPI-F3/Alpine/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/

@@ -268,7 +268,7 @@ items:
     note: SpacemiT M1/K1 条目官方支持（含 Orange Pi RV 2、BPI-F3、Milk-V Jupiter）
   - board: bpi-f3
     level: official
-    note: SpacemiT M1/K1 条目官方支持（Banana Pi BPI-F3）
+    note: SpacemiT M1/K1 条目官方支持（Banana Pi BPI-F3）；RuyiSDK 2026-12-16 实测的是 Fedora-V Force 的 Fedora 42 Minimal 镜像，基本可用（非 Fedora 官方 SIG 镜像）
   - board: jupiter2
     level: official
     note: ''
@@ -306,7 +306,7 @@ items:
   - Fedora-V Force (FVF)
   - Fedora Remix for RISC-V
   note: Fedora 有官方 RISC-V SIG 与持续构建，但官方至今把 riscv64 写作「not officially supported」，镜像走 alt 通道。日常使用没问题，只是它的「官方支持」等级与 Debian、Ubuntu 不同级。
-  checked: '2026-11-20'
+  checked: '2026-12-17'
   order: 3
   feature: true
   sources:
@@ -373,7 +373,7 @@ items:
     note: 同上，未逐板核实
   - board: bpi-f3
     level: community
-    note: 同上，未逐板核实
+    note: RuyiSDK 2026-12-16 报告实测 Fedora 42 Minimal 基本可用（内核 6.6.63，firewalld 启动失败致系统 degraded）；其余板未逐板核实
   downloads:
   - label: FVF 镜像站 (images.fedoravforce.org)
     url: https://images.fedoravforce.org
@@ -400,7 +400,7 @@ items:
   - zh
   derivatives: []
   note: FVF 是独立团队基于 Fedora 源码重编的 RISC-V 镜像，不是 Fedora 官方发布；覆盖的板子比官方 SIG 镜像多，想用 Fedora 用户空间又要开箱即用就选它。
-  checked: '2026-11-01'
+  checked: '2026-12-17'
   order: 4
   feature: true
   sources:
@@ -408,6 +408,8 @@ items:
   - https://www.fedoravforce.org
   - https://www.fedoravforce.org/zh
   - https://blog.fedoravforce.com
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/
 - id: revyos
   name: RevyOS
   vendor: ''
@@ -946,7 +948,7 @@ items:
     note: MusePi Pro 与 K3 Pico-ITX 均为 Standard 级（并非 Platinum）：26.11.3 下 MusePi Pro 为 current 6.18.65 + Bianbu 变体 legacy 6.6.100，Pico-ITX 为 legacy 6.18.3
   - board: bpi-f3
     level: official
-    note: Standard 级；26.11.3（2026-11-25 构建，current 6.18.65，另有 Bianbu 变体 legacy 6.6.100）；RuyiSDK 2026-11-30 报告实测 noble minimal 基本可用
+    note: Standard 级；26.11.3（2026-11-25 构建，current 6.18.65，另有 Bianbu 变体 legacy 6.6.100）；RuyiSDK 2026-12-16 报告实测 26.11.3 的 Ubuntu 24.04 Xfce 桌面版完整可用（noble minimal 基本可用）
   - board: orangepi-rv2
     level: community
     note: Community 级 rolling 构建（2026-11-20，trunk 137）：Ubuntu 24.04 与 Debian 13 各有 minimal，另有 Ubuntu 24.04 Xfce，内核 6.18.64
@@ -990,7 +992,7 @@ items:
   derivatives:
   - DietPi 等基于 Armbian/Debian 的衍生版对 VisionFive 2 有非官方支持
   note: 国产 RISC-V 板“能开箱用”的最大功臣；K3/BPI-F3 这类新板优先看它。
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 10
   feature: false
   sources:
@@ -1002,6 +1004,7 @@ items:
   - https://armbian.com/boards/visionfive2
   - https://docs.armbian.com/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Armbian/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Armbian/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Armbian/README/

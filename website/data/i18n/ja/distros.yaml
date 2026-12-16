@@ -268,7 +268,7 @@ items:
     note: SpacemiT M1/K1 の項目で公式対応（Orange Pi RV 2、BPI-F3、Milk-V Jupiter を含む）
   - board: bpi-f3
     level: official
-    note: SpacemiT M1/K1 の項目で公式対応（Banana Pi BPI-F3）
+    note: SpacemiT M1/K1 の項目で公式対応（Banana Pi BPI-F3）。RuyiSDK が 2026-12-16 に実測したのは Fedora-V Force の Fedora 42 Minimal イメージで、基本利用可（Fedora 公式 SIG のイメージではありません）
   - board: jupiter2
     level: official
     note: ''
@@ -306,7 +306,7 @@ items:
   - Fedora-V Force (FVF)
   - Fedora Remix for RISC-V
   note: Fedora には公式の RISC-V SIG と継続ビルドがありますが、riscv64 はいまも「not officially supported」と明記され、イメージは alt チャネル配布です。日常利用に問題はありませんが、公式サポートの位置づけは Debian や Ubuntu とは同じではありません。
-  checked: '2026-11-20'
+  checked: '2026-12-17'
   order: 3
   feature: true
   sources:
@@ -373,7 +373,7 @@ items:
     note: 同上。ボードごとの検証はしていません
   - board: bpi-f3
     level: community
-    note: 同上。ボードごとの検証はしていません
+    note: RuyiSDK の 2026-12-16 レポートでは Fedora 42 Minimal が基本利用可と実測（カーネル 6.6.63、firewalld の起動失敗でシステムは degraded）。ほかのボードはボードごとの検証はしていません
   downloads:
   - label: FVF ミラーサイト (images.fedoravforce.org)
     url: https://images.fedoravforce.org
@@ -400,7 +400,7 @@ items:
   - zh
   derivatives: []
   note: FVF は別チームが Fedora のソースから独自に再ビルドした RISC-V イメージで、Fedora 公式リリースではありません。公式 SIG のイメージより対応ボードが広く、箱から出して動く Fedora 環境が欲しい場合に実用的です。
-  checked: '2026-11-01'
+  checked: '2026-12-17'
   order: 4
   feature: true
   sources:
@@ -408,6 +408,8 @@ items:
   - https://www.fedoravforce.org
   - https://www.fedoravforce.org/zh
   - https://blog.fedoravforce.com
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/
 - id: revyos
   name: RevyOS
   vendor: ''
@@ -947,7 +949,7 @@ items:
     note: MusePi Pro と K3 Pico-ITX はいずれも Standard 級（Platinum ではない）。26.11.3 では MusePi Pro が current 6.18.65 + Bianbu 版 legacy 6.6.100、Pico-ITX が legacy 6.18.3
   - board: bpi-f3
     level: official
-    note: Standard 級。26.11.3（2026-11-25 ビルド、current 6.18.65、ほかに Bianbu 版 legacy 6.6.100）。RuyiSDK の 2026-11-30 レポートでは noble minimal が基本利用可と実測
+    note: Standard 級。26.11.3（2026-11-25 ビルド、current 6.18.65、ほかに Bianbu 版 legacy 6.6.100）。RuyiSDK の 2026-12-16 レポートでは 26.11.3 の Ubuntu 24.04 Xfce デスクトップ版が完全利用可（noble minimal は基本利用可）と実測
   - board: orangepi-rv2
     level: community
     note: Community 級の rolling ビルド（2026-11-20、trunk 137）。Ubuntu 24.04 と Debian 13 の minimal、さらに Ubuntu 24.04 Xfce、カーネル 6.18.64
@@ -991,7 +993,7 @@ items:
   derivatives:
   - DietPi など Armbian/Debian ベースの派生版は VisionFive 2 を非公式にサポートしています
   note: 中国製 RISC-V ボードが「買ってすぐ使える」ようになった最大の功労者です。K3 や BPI-F3 のような新しいボードは、まずこれを確認してください。
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 10
   feature: false
   sources:
@@ -1003,6 +1005,7 @@ items:
   - https://armbian.com/boards/visionfive2
   - https://docs.armbian.com/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Armbian/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Armbian/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Armbian/README/

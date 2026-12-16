@@ -1070,7 +1070,7 @@ items:
     note: 官方主推 Bianbu（SpacemiT K1 镜像，v1.0.7 起支持 16GB）
   - distro: armbian
     level: official
-    note: Standard 级（26.11.3，current 6.18.65），提供 Debian/Ubuntu 镜像（仅 SD 启动）
+    note: Standard 级（26.11.3，current 6.18.65），提供 Debian/Ubuntu 镜像（仅 SD 启动）；RuyiSDK 2026-12-16 实测 26.11.3 的 Ubuntu 24.04 Xfce 桌面版可进桌面
   - distro: debian
     level: community
     note: 经 Armbian 提供
@@ -1079,7 +1079,7 @@ items:
     note: 经 Armbian 提供（非 Canonical 官方）
   - distro: fedora
     level: community
-    note: Banana Pi 文档页挂出的第三方镜像
+    note: Banana Pi 文档页挂出的第三方镜像；RuyiSDK 2026-12-16 实测的 Fedora 42 Minimal 镜像出自 Fedora-V Force，基本可用
   - distro: opensuse
     level: community
     note: 同上，第三方镜像
@@ -1129,7 +1129,7 @@ items:
   - zh
   - en
   note: K1 是 2024-2025 出货量最大的高性能 RISC-V SBC 芯片之一，BPI-F3 生态最杂（官方 Bianbu + 社区 Armbian/Fedora/openSUSE/Arch/Gentoo 都有镜像）。RuyiSDK 支持矩阵也收录了 BPI-F3。
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 12
   feature: false
   sources:
@@ -1140,6 +1140,7 @@ items:
   - https://docs.banana-pi.org/en/BPI-F3/GettingStarted_BPI-F3
   - https://forum.banana-pi.org/c/risc-v/bpi-f3/122
   - https://matrix.ruyisdk.org/reports/BPI-F3/Alpine/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
