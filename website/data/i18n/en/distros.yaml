@@ -271,7 +271,7 @@ items:
     note: Officially supported under the SpacemiT M1/K1 entry (covers Orange Pi RV 2, BPI-F3, Milk-V Jupiter)
   - board: bpi-f3
     level: official
-    note: Officially supported under the SpacemiT M1/K1 entry (Banana Pi BPI-F3)
+    note: Officially supported under the SpacemiT M1/K1 entry (Banana Pi BPI-F3); the image RuyiSDK tested on 2026-12-16 is Fedora-V Force's Fedora 42 Minimal, basically usable (not a Fedora SIG image)
   - board: jupiter2
     level: official
     note: ''
@@ -311,7 +311,7 @@ items:
   - Fedora Remix for RISC-V
   note: Fedora runs an official RISC-V SIG with continuous builds, but the project still labels riscv64 "not officially supported" and ships images through the alt channel. It works fine day to day; its
     support level is simply not the same as Debian or Ubuntu.
-  checked: '2026-11-20'
+  checked: '2026-12-17'
   order: 3
   feature: true
   sources:
@@ -379,7 +379,7 @@ items:
     note: As above; not verified board by board
   - board: bpi-f3
     level: community
-    note: As above; not verified board by board
+    note: RuyiSDK's 2026-12-16 report finds Fedora 42 Minimal basically usable (kernel 6.6.63, firewalld fails to start leaving the system degraded); the other boards are not verified board by board
   downloads:
   - label: FVF mirror (images.fedoravforce.org)
     url: https://images.fedoravforce.org
@@ -407,7 +407,7 @@ items:
   derivatives: []
   note: FVF is a RISC-V image rebuilt from Fedora sources by a separate team, not an official Fedora release. It covers more boards than the official SIG images, so it is the practical pick when you want
     a Fedora userland that boots out of the box.
-  checked: '2026-11-01'
+  checked: '2026-12-17'
   order: 4
   feature: true
   sources:
@@ -415,6 +415,8 @@ items:
   - https://www.fedoravforce.org
   - https://www.fedoravforce.org/zh
   - https://blog.fedoravforce.com
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/
 - id: revyos
   name: RevyOS
   vendor: ''
@@ -965,7 +967,7 @@ items:
     note: 'MusePi Pro and K3 Pico-ITX are both Standard tier (not Platinum): under 26.11.3 MusePi Pro runs current 6.18.65 + Bianbu variant legacy 6.6.100, Pico-ITX runs legacy 6.18.3'
   - board: bpi-f3
     level: official
-    note: Standard tier; 26.11.3 (built 2026-11-25, current 6.18.65, plus a Bianbu variant on legacy 6.6.100); RuyiSDK's 2026-11-30 report finds the noble minimal image basically usable
+    note: Standard tier; 26.11.3 (built 2026-11-25, current 6.18.65, plus a Bianbu variant on legacy 6.6.100); RuyiSDK's 2026-12-16 report finds the 26.11.3 Ubuntu 24.04 Xfce desktop fully usable (noble minimal basically usable)
   - board: orangepi-rv2
     level: community
     note: Community-tier rolling build (2026-11-20, trunk 137) — Ubuntu 24.04 and Debian 13 minimal plus Ubuntu 24.04 Xfce, kernel 6.18.64
@@ -1009,7 +1011,7 @@ items:
   derivatives:
   - Unofficial VisionFive 2 support exists in derivatives such as DietPi (Armbian/Debian based)
   note: The main reason domestic RISC-V boards are usable out of the box; look here first for newer boards like K3/BPI-F3.
-  checked: '2026-12-03'
+  checked: '2026-12-17'
   order: 10
   feature: false
   sources:
@@ -1021,6 +1023,7 @@ items:
   - https://armbian.com/boards/visionfive2
   - https://docs.armbian.com/
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Armbian/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Armbian/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Armbian/README/

@@ -1,11 +1,11 @@
 # RuyiSDK 支持矩阵（自动生成，勿手改）
 # 来源：https://github.com/ruyisdk/support-matrix → https://matrix.ruyisdk.org
-# 生成于 2026-12-03
+# 生成于 2026-12-17
 
 source:
   site: "https://matrix.ruyisdk.org"
   repo: "https://github.com/ruyisdk/support-matrix"
-  fetched_at: "2026-12-03"
+  fetched_at: "2026-12-17"
   note: "RuyiSDK 官方测试矩阵：逐板逐系统在真机上的实测报告"
 
 # status 枚举（取自仓库 CONTRIBUTING.md）
@@ -135,18 +135,18 @@ items:
     distro: armbian
     distro_name: "Armbian"
     status: basic
-    last_update: "2026-11-30"
+    last_update: "2026-12-16"
     reports:
+      - ver: "26.11.3"
+        var: "xfce"
+        status: "good"
+        date: "2026-12-16"
+        url: "https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/"
       - ver: "26.11.3"
         var: "noble"
         status: "basic"
         date: "2026-11-30"
         url: "https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README_noble/"
-      - ver: "24.5.0"
-        var: ""
-        status: "basic"
-        date: "2024-06-21"
-        url: "https://matrix.ruyisdk.org/reports/BPI-F3/Armbian/README/"
   - board: bpi-f3
     board_name: "Banana Pi BPI-F3"
     distro: bianbu
@@ -186,12 +186,12 @@ items:
     distro: fedora
     distro_name: "Fedora"
     status: basic
-    last_update: "2024-10-28"
+    last_update: "2026-12-16"
     reports:
-      - ver: "40"
-        var: ""
+      - ver: "42"
+        var: "minimal"
         status: "basic"
-        date: "2024-10-28"
+        date: "2026-12-16"
         url: "https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/"
   - board: bpi-f3
     board_name: "Banana Pi BPI-F3"
