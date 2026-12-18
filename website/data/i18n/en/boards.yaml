@@ -70,6 +70,9 @@ items:
   - distro: rhel
     level: partial
     note: ''
+  - distro: fvf
+    level: community
+    note: ''
   downloads:
   - label: 'QEMU docs: the RISC-V virt machine'
     url: https://www.qemu.org/docs/master/system/riscv/virt.html
@@ -115,7 +118,7 @@ items:
   doc_langs:
   - en
   note: 'The common starting point for every board: validate the kernel/rootfs on virt first, then move to real hardware — it saves a lot of flashing and debugging time.'
-  checked: '2026-11-01'
+  checked: '2026-12-19'
   order: 1
   feature: true
   sources:

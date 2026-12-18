@@ -69,6 +69,9 @@ items:
   - distro: rhel
     level: partial
     note: ''
+  - distro: fvf
+    level: community
+    note: ''
   downloads:
   - label: 'QEMU 공식 문서: RISC-V virt 머신'
     url: https://www.qemu.org/docs/master/system/riscv/virt.html
@@ -114,7 +117,7 @@ items:
   doc_langs:
   - en
   note: 모든 보드의 공통 출발점입니다. virt에서 커널/rootfs를 먼저 검증하고 실기로 넘어가면 플래싱과 디버깅 시간을 크게 줄일 수 있습니다.
-  checked: '2026-11-01'
+  checked: '2026-12-19'
   order: 1
   feature: true
   sources:

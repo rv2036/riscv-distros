@@ -126,7 +126,7 @@ items:
   based_on: Debian
   audience: recommended
   versions:
-  - 27.04 (开发快照 snapshot-1, 2026-11-25 构建 riscv64 live-server ISO / 2026-11-24 preinstalled 镜像, RVA23；正式版尚未发布)
+  - 27.04 (开发快照 snapshot-2, 2026-12-16 构建 riscv64 live-server ISO / 2026-12-17 preinstalled 镜像, RVA23；正式版尚未发布)
   - 26.10 (当前版, RVA23)
   - 26.04.1 LTS (RVA23)
   - 24.04.5 LTS (RVA20, 旧硬件继续支持)
@@ -181,7 +181,7 @@ items:
   - label: cdimage 26.04.1 LTS riscv64 目录
     url: https://cdimage.ubuntu.com/releases/26.04/release/
   - label: cdimage 27.04 开发快照 riscv64 目录（live-server / netboot / preinstalled）
-    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   guides:
   - label: RISC-V 下载页内含各板安装说明 (installation instructions)
     url: https://ubuntu.com/download/risc-v/canonical-built
@@ -201,14 +201,14 @@ items:
   - Ubuntu Base (riscv64 rootfs)
   - DeepComputing FML13V01 partner-built Ubuntu
   note: Ubuntu 是板级支持做得最细的一家：官方按板发 preinstalled 镜像，但 26.04 起把门槛抬到 RVA23，老板被锁在 24.04 LTS。
-  checked: '2026-12-12'
+  checked: '2026-12-19'
   order: 2
   feature: true
   sources:
   - https://ubuntu.com/download/risc-v/canonical-built
   - https://cdimage.ubuntu.com/releases/26.10/release/
   - https://cdimage.ubuntu.com/releases/26.04/release/
-  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   - https://discourse.ubuntu.com/t/announcing-ubuntu-desktop-images-for-risc-v/89110
   - https://matrix.ruyisdk.org/reports/K230/Ubuntu/README/
   - https://matrix.ruyisdk.org/reports/Mars/Ubuntu/README/
@@ -337,7 +337,7 @@ items:
   boards:
   - board: qemu
     level: community
-    note: FVF 自称适配市面主流 RISC-V 开发板；未逐板核实
+    note: FVF 镜像站提供 QEMU 的 Fedora Minimal 45 RVA23（2026-12-12 更新）与 Workstation 44 镜像（2026-12 核查）
   - board: unmatched
     level: community
     note: 同上，未逐板核实
@@ -400,7 +400,7 @@ items:
   - zh
   derivatives: []
   note: FVF 是独立团队基于 Fedora 源码重编的 RISC-V 镜像，不是 Fedora 官方发布；覆盖的板子比官方 SIG 镜像多，想用 Fedora 用户空间又要开箱即用就选它。
-  checked: '2026-12-17'
+  checked: '2026-12-19'
   order: 4
   feature: true
   sources:
@@ -1214,8 +1214,8 @@ items:
   based_on: 独立
   audience: recommended
   versions:
-  - Tumbleweed (rolling, 当前 ISO Snapshot20261120)
-  - MicroOS 16.0.0 (riscv64, Snapshot20261120)
+  - Tumbleweed (rolling, 当前 ISO Snapshot20261203)
+  - MicroOS 16.0.0 (riscv64, Snapshot20261203)
   boards:
   - board: qemu
     level: official
@@ -1281,7 +1281,7 @@ items:
   - en
   derivatives: []
   note: MicroOS 是同项目的 riscv64 变体（有 kvm-and-xen qcow2 镜像），不算下游衍生。
-  checked: '2026-12-05'
+  checked: '2026-12-19'
   order: 13
   feature: false
   sources:

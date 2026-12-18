@@ -70,6 +70,9 @@ items:
   - distro: rhel
     level: partial
     note: ''
+  - distro: fvf
+    level: community
+    note: ''
   downloads:
   - label: 'Официальная документация QEMU: машина RISC-V virt'
     url: https://www.qemu.org/docs/master/system/riscv/virt.html
@@ -115,7 +118,7 @@ items:
   doc_langs:
   - en
   note: 'Общая отправная точка для всех плат: сначала проверить ядро/rootfs на virt, затем переходить на реальное железо — это экономит массу времени на отладку прошивки.'
-  checked: '2026-11-01'
+  checked: '2026-12-19'
   order: 1
   feature: true
   sources:

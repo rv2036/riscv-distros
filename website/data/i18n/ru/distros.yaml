@@ -128,7 +128,7 @@ items:
   based_on: Debian
   audience: recommended
   versions:
-  - 27.04 (снимок разработки snapshot-1, riscv64 live-server ISO собран 2026-11-25 / preinstalled-образ 2026-11-24, RVA23; финальный выпуск ещё не опубликован)
+  - 27.04 (снимок разработки snapshot-2, riscv64 live-server ISO собран 2026-12-16 / preinstalled-образ 2026-12-17, RVA23; финальный выпуск ещё не опубликован)
   - 26.10 (текущая версия, RVA23)
   - 26.04.1 LTS (RVA23)
   - 24.04.5 LTS (RVA20, поддержка старого оборудования продолжается)
@@ -183,7 +183,7 @@ items:
   - label: Каталог cdimage 26.04.1 LTS riscv64
     url: https://cdimage.ubuntu.com/releases/26.04/release/
   - label: Каталог cdimage 27.04 (снимок разработки) riscv64 (live-server / netboot / preinstalled)
-    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   guides:
   - label: Страница загрузки RISC-V содержит инструкции по установке для каждой платы (installation instructions)
     url: https://ubuntu.com/download/risc-v/canonical-built
@@ -205,14 +205,14 @@ items:
   - DeepComputing FML13V01 partner-built Ubuntu
   note: 'Ubuntu — дистрибутив с самой детальной поддержкой на уровне платы: официально выпускает preinstalled образы для каждой платы, но с 26.04 поднимает планку до RVA23, и старые платы остаются на 24.04
     LTS.'
-  checked: '2026-12-12'
+  checked: '2026-12-19'
   order: 2
   feature: true
   sources:
   - https://ubuntu.com/download/risc-v/canonical-built
   - https://cdimage.ubuntu.com/releases/26.10/release/
   - https://cdimage.ubuntu.com/releases/26.04/release/
-  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   - https://discourse.ubuntu.com/t/announcing-ubuntu-desktop-images-for-risc-v/89110
   - https://matrix.ruyisdk.org/reports/K230/Ubuntu/README/
   - https://matrix.ruyisdk.org/reports/Mars/Ubuntu/README/
@@ -346,7 +346,7 @@ items:
   boards:
   - board: qemu
     level: community
-    note: FVF заявляет об адаптации для популярных на рынке плат разработчика RISC-V; по каждой плате не проверялось
+    note: На зеркале FVF есть образы для QEMU — Fedora Minimal 45 RVA23 (обновлён 2026-12-12) и Workstation 44 (проверено 2026-12)
   - board: unmatched
     level: community
     note: То же, по каждой плате не проверялось
@@ -410,7 +410,7 @@ items:
   derivatives: []
   note: FVF — это образы RISC-V, пересобранные из исходников Fedora отдельной командой, а не официальный релиз Fedora. Они покрывают больше плат, чем образы официального SIG, поэтому практичны, если нужен
     готовый к загрузке Fedora-пользовательский слой.
-  checked: '2026-12-17'
+  checked: '2026-12-19'
   order: 4
   feature: true
   sources:
@@ -1243,8 +1243,8 @@ items:
   based_on: Независимый
   audience: recommended
   versions:
-  - Tumbleweed (rolling, текущий ISO Snapshot20261120)
-  - MicroOS 16.0.0 (riscv64, Snapshot20261120)
+  - Tumbleweed (rolling, текущий ISO Snapshot20261203)
+  - MicroOS 16.0.0 (riscv64, Snapshot20261203)
   boards:
   - board: qemu
     level: official
@@ -1311,7 +1311,7 @@ items:
   - en
   derivatives: []
   note: MicroOS — вариант riscv64 того же проекта (есть образ kvm-and-xen qcow2), не считается downstream-производным.
-  checked: '2026-12-05'
+  checked: '2026-12-19'
   order: 13
   feature: false
   sources:
