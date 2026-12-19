@@ -69,6 +69,9 @@ items:
   - distro: rhel
     level: partial
     note: ''
+  - distro: fvf
+    level: community
+    note: ''
   downloads:
   - label: QEMU 官方文档：RISC-V virt 机型
     url: https://www.qemu.org/docs/master/system/riscv/virt.html
@@ -114,7 +117,7 @@ items:
   doc_langs:
   - en
   note: 所有板子的公共起点：先在 virt 上验证内核/rootfs，再上真机，能省掉大量刷机排错时间。
-  checked: '2026-11-01'
+  checked: '2026-12-19'
   order: 1
   feature: true
   sources:

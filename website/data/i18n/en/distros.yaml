@@ -127,7 +127,7 @@ items:
   based_on: Debian
   audience: recommended
   versions:
-  - 27.04 (development snapshot snapshot-1, riscv64 live-server ISO built 2026-11-25 / preinstalled image 2026-11-24, RVA23; final release not published yet)
+  - 27.04 (development snapshot snapshot-2, riscv64 live-server ISO built 2026-12-16 / preinstalled image 2026-12-17, RVA23; final release not published yet)
   - 26.10 (current, RVA23)
   - 26.04.1 LTS (RVA23)
   - 24.04.5 LTS (RVA20, older hardware still supported)
@@ -182,7 +182,7 @@ items:
   - label: cdimage 26.04.1 LTS riscv64 directory
     url: https://cdimage.ubuntu.com/releases/26.04/release/
   - label: cdimage 27.04 development snapshot riscv64 directory (live-server / netboot / preinstalled)
-    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   guides:
   - label: The RISC-V download page includes per-board installation instructions
     url: https://ubuntu.com/download/risc-v/canonical-built
@@ -203,14 +203,14 @@ items:
   - Ubuntu Base (riscv64 rootfs)
   - DeepComputing FML13V01 partner-built Ubuntu
   note: 'Ubuntu has the most detailed board support: it publishes preinstalled images per board, but 26.04 raised the bar to RVA23, leaving older boards stuck on 24.04 LTS.'
-  checked: '2026-12-12'
+  checked: '2026-12-19'
   order: 2
   feature: true
   sources:
   - https://ubuntu.com/download/risc-v/canonical-built
   - https://cdimage.ubuntu.com/releases/26.10/release/
   - https://cdimage.ubuntu.com/releases/26.04/release/
-  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   - https://discourse.ubuntu.com/t/announcing-ubuntu-desktop-images-for-risc-v/89110
   - https://matrix.ruyisdk.org/reports/K230/Ubuntu/README/
   - https://matrix.ruyisdk.org/reports/Mars/Ubuntu/README/
@@ -343,7 +343,7 @@ items:
   boards:
   - board: qemu
     level: community
-    note: FVF claims support for mainstream RISC-V boards; not verified board by board
+    note: FVF image site offers Fedora Minimal 45 RVA23 for QEMU (updated 2026-12-12) and Workstation 44 (verified 2026-12)
   - board: unmatched
     level: community
     note: As above; not verified board by board
@@ -407,7 +407,7 @@ items:
   derivatives: []
   note: FVF is a RISC-V image rebuilt from Fedora sources by a separate team, not an official Fedora release. It covers more boards than the official SIG images, so it is the practical pick when you want
     a Fedora userland that boots out of the box.
-  checked: '2026-12-17'
+  checked: '2026-12-19'
   order: 4
   feature: true
   sources:
@@ -1237,8 +1237,8 @@ items:
   based_on: Independent
   audience: recommended
   versions:
-  - Tumbleweed (rolling, current ISO Snapshot20261120)
-  - MicroOS 16.0.0 (riscv64, Snapshot20261120)
+  - Tumbleweed (rolling, current ISO Snapshot20261203)
+  - MicroOS 16.0.0 (riscv64, Snapshot20261203)
   boards:
   - board: qemu
     level: official
@@ -1304,7 +1304,7 @@ items:
   - en
   derivatives: []
   note: MicroOS is a riscv64 variant of the same project (there is a kvm-and-xen qcow2 image), not a downstream derivative.
-  checked: '2026-12-05'
+  checked: '2026-12-19'
   order: 13
   feature: false
   sources:

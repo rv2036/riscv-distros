@@ -69,6 +69,9 @@ items:
   - distro: rhel
     level: partial
     note: ''
+  - distro: fvf
+    level: community
+    note: ''
   downloads:
   - label: QEMU 公式ドキュメント：RISC-V virt マシン
     url: https://www.qemu.org/docs/master/system/riscv/virt.html
@@ -114,7 +117,7 @@ items:
   doc_langs:
   - en
   note: すべてのボードの共通の出発点です。まず virt でカーネル／rootfs を検証してから実機に移ると、書き込みやトラブルシュートの時間を大幅に節約できます。
-  checked: '2026-11-01'
+  checked: '2026-12-19'
   order: 1
   feature: true
   sources:

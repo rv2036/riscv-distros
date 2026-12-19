@@ -126,7 +126,7 @@ items:
   based_on: Debian
   audience: recommended
   versions:
-  - 27.04（開発スナップショット snapshot-1、2026-11-25 ビルドの riscv64 live-server ISO／2026-11-24 の preinstalled イメージ、RVA23。正式版は未リリース）
+  - 27.04（開発スナップショット snapshot-2、2026-12-16 ビルドの riscv64 live-server ISO／2026-12-17 の preinstalled イメージ、RVA23。正式版は未リリース）
   - 26.10（現行版、RVA23）
   - 26.04.1 LTS (RVA23)
   - 24.04.5 LTS（RVA20、旧ハードウェアも引き続きサポート）
@@ -181,7 +181,7 @@ items:
   - label: cdimage 26.04.1 LTS riscv64 ディレクトリ
     url: https://cdimage.ubuntu.com/releases/26.04/release/
   - label: cdimage 27.04 開発スナップショット riscv64 ディレクトリ（live-server / netboot / preinstalled）
-    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+    url: https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   guides:
   - label: RISC-V ダウンロードページ内に各ボードのインストール手順（installation instructions）があります
     url: https://ubuntu.com/download/risc-v/canonical-built
@@ -201,14 +201,14 @@ items:
   - Ubuntu Base (riscv64 rootfs)
   - DeepComputing FML13V01 partner-built Ubuntu
   note: Ubuntu はボード対応が最も細かいところです。公式がボード別に preinstalled イメージを出していますが、26.04 からはハードルが RVA23 に上がり、古いボードは 24.04 LTS に留まります。
-  checked: '2026-12-12'
+  checked: '2026-12-19'
   order: 2
   feature: true
   sources:
   - https://ubuntu.com/download/risc-v/canonical-built
   - https://cdimage.ubuntu.com/releases/26.10/release/
   - https://cdimage.ubuntu.com/releases/26.04/release/
-  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-1/
+  - https://cdimage.ubuntu.com/ubuntu/releases/27.04/release/snapshot-2/
   - https://discourse.ubuntu.com/t/announcing-ubuntu-desktop-images-for-risc-v/89110
   - https://matrix.ruyisdk.org/reports/K230/Ubuntu/README/
   - https://matrix.ruyisdk.org/reports/Mars/Ubuntu/README/
@@ -337,7 +337,7 @@ items:
   boards:
   - board: qemu
     level: community
-    note: FVF は市販の主要な RISC-V 開発ボードに対応していると自称しています。ボードごとの検証はしていません
+    note: FVF ミラーサイトに QEMU 向け Fedora Minimal 45 RVA23（2026-12-12 更新）と Workstation 44 のイメージがあります（2026-12 確認）
   - board: unmatched
     level: community
     note: 同上。ボードごとの検証はしていません
@@ -400,7 +400,7 @@ items:
   - zh
   derivatives: []
   note: FVF は別チームが Fedora のソースから独自に再ビルドした RISC-V イメージで、Fedora 公式リリースではありません。公式 SIG のイメージより対応ボードが広く、箱から出して動く Fedora 環境が欲しい場合に実用的です。
-  checked: '2026-12-17'
+  checked: '2026-12-19'
   order: 4
   feature: true
   sources:
@@ -1216,8 +1216,8 @@ items:
   based_on: 独立
   audience: recommended
   versions:
-  - Tumbleweed（rolling、現行 ISO は Snapshot20261120）
-  - MicroOS 16.0.0 (riscv64, Snapshot20261120)
+  - Tumbleweed（rolling、現行 ISO は Snapshot20261203）
+  - MicroOS 16.0.0 (riscv64, Snapshot20261203)
   boards:
   - board: qemu
     level: official
@@ -1283,7 +1283,7 @@ items:
   - en
   derivatives: []
   note: MicroOS は同じプロジェクトの riscv64 変体（kvm-and-xen qcow2 イメージあり）で、下流の派生ではありません。
-  checked: '2026-12-05'
+  checked: '2026-12-19'
   order: 13
   feature: false
   sources:
