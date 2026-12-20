@@ -1857,8 +1857,8 @@ items:
   audience: advanced
   versions:
   - 2026.11 (stable, released 2026-12-03; supported until 2027-03)
-  - 2026.08.2 (previous stable branch, 2026-11-16)
-  - 2025.02.20 (latest LTS point release, 2026-11-17; supported until 2028-03)
+  - 2026.08.3 (previous stable branch, 2026-12-17)
+  - 2025.02.21 (latest LTS point release, 2026-12-17; supported until 2028-03)
   boards:
   - board: qemu
     level: official
@@ -1890,7 +1890,7 @@ items:
   derivatives:
   - Many vendor SDKs are Buildroot-based (e.g. some D1/K230 SDKs)
   note: 'Make it clear to newcomers: this is not a distro but a toolbox for building your own.'
-  checked: '2026-12-06'
+  checked: '2026-12-21'
   order: 23
   feature: false
   sources:

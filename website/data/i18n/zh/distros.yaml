@@ -1823,8 +1823,8 @@ items:
   audience: advanced
   versions:
   - 2026.11（stable，2026-12-03 发布；支持到 2027-03）
-  - 2026.08.2（上一稳定分支，2026-11-16）
-  - 2025.02.20（LTS 最新点版本，2026-11-17；支持到 2028-03）
+  - 2026.08.3（上一稳定分支，2026-12-17）
+  - 2025.02.21（LTS 最新点版本，2026-12-17；支持到 2028-03）
   boards:
   - board: qemu
     level: official
@@ -1856,7 +1856,7 @@ items:
   derivatives:
   - 大量厂商 SDK 基于 Buildroot（如部分 D1/K230 SDK）
   note: 给新人标注清楚：不是发行版，是“自己做发行版”的工具箱。
-  checked: '2026-12-06'
+  checked: '2026-12-21'
   order: 23
   feature: false
   sources:
