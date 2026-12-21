@@ -446,6 +446,8 @@ items:
     url: https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - label: Milk-V Pioneer (SG2042) 20260504
     url: https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - label: Debian 13 netinst 설치 이미지(2026-12-17)
+    url: https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - label: 한국·중국 가속 미러 fast-mirror.isrc.ac.cn
     url: https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   guides:
@@ -475,12 +477,13 @@ items:
   - LicheePi 4A는 일부 SD 카드와 호환 문제가 있습니다. 공식 SD 카드 호환 목록이 있으니 eMMC를 우선하세요.
   - 20260926/20260924 디렉터리는 coreboot+EDK2 펌웨어(무 U-Boot)로 시스템 이미지가 아닙니다. 기본 1.84GHz에서는 방열이 필수입니다.
   - GPU/NPU는 벤더 BSP 드라이버 스택에 의존합니다(revyos-gles-21, NPU 문서 별도). 전부 메인라인에 들어간 것은 아닙니다.
+  - 이미지 서버에는 Debian 13 netinst 설치 이미지(extra/images/debian/, 2026-12-17)도 있지만 공식 문서에는 아직 없습니다. 범용 riscv64 설치 프로그램(부팅 항목 Debian 13-revyos riscv64, 커널 옵션 altmeta=revyos)이며 보드 전용 이미지는 아닙니다.
   doc_langs:
   - zh
   - en
   derivatives: []
   note: TH1520 보드의 사실상 표준 시스템입니다. LicheePi 4A와 Milk-V Meles는 출하 시/공식 튜토리얼 기본값이 RevyOS입니다. 초보자가 가장 먼저 손대기 좋지만, 이미지 서버가 문서보다 최신이므로 이미지 서버 디렉터리에서 가장 최근 날짜를 받으세요.
-  checked: '2026-11-24'
+  checked: '2026-12-22'
   order: 5
   feature: true
   sources:
@@ -488,6 +491,7 @@ items:
   - https://mirror.iscas.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://docs.revyos.dev/docs/Installation/intro/
   - https://docs.revyos.dev/docs/Installation/licheepi4a/

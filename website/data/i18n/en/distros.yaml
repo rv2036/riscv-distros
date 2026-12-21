@@ -453,6 +453,8 @@ items:
     url: https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - label: Milk-V Pioneer (SG2042) 20260504
     url: https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - label: Debian 13 netinst installer image (2026-12-17)
+    url: https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - label: China-accelerated mirror fast-mirror.isrc.ac.cn
     url: https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   guides:
@@ -482,13 +484,14 @@ items:
   - Some SD cards are incompatible with the LicheePi 4A; the vendor maintains a compatibility list, and eMMC is the safer bet
   - The 20260926/20260924 directories hold coreboot+EDK2 firmware (no U-Boot), not system images; at the default 1.84GHz you must add cooling
   - GPU/NPU depend on the vendor BSP driver stack (there are separate revyos-gles-21 and NPU docs); not everything is upstream
+  - The mirror also carries a Debian 13 netinst installer image (extra/images/debian/, 2026-12-17) that the official docs do not list yet; it is a generic riscv64 installer (boot entry Debian 13-revyos riscv64, kernel altmeta=revyos), not a board-specific image
   doc_langs:
   - zh
   - en
   derivatives: []
   note: 'The de facto standard on TH1520 boards: LicheePi 4A and Milk-V Meles ship with RevyOS, and the official tutorials flash it too. The best first pick for newcomers, but note that the mirror is newer
     than the docs — take the latest date from the mirror directory.'
-  checked: '2026-11-24'
+  checked: '2026-12-22'
   order: 5
   feature: true
   sources:
@@ -496,6 +499,7 @@ items:
   - https://mirror.iscas.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://docs.revyos.dev/docs/Installation/intro/
   - https://docs.revyos.dev/docs/Installation/licheepi4a/

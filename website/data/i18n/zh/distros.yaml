@@ -445,6 +445,8 @@ items:
     url: https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - label: Milk-V Pioneer (SG2042) 20260504
     url: https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - label: Debian 13 netinst 安装镜像（2026-12-17）
+    url: https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - label: 国内加速镜像 fast-mirror.isrc.ac.cn
     url: https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   guides:
@@ -474,12 +476,13 @@ items:
   - LicheePi 4A 部分 SD 卡存在兼容性问题，官方维护 SD 卡兼容清单，建议优先 eMMC
   - 20260926/20260924 目录是 coreboot+EDK2 固件（无 U-Boot），不是系统镜像；默认 1.84GHz 必须加散热
   - GPU/NPU 依赖厂商 BSP 驱动栈（另有 revyos-gles-21、NPU 文档），不是全部进主线
+  - 镜像站另有 Debian 13 netinst 安装镜像（extra/images/debian/，2026-12-17），官方文档尚未列入；这是通用 riscv64 安装器（启动项为 Debian 13-revyos riscv64，内核选项 altmeta=revyos），不是板卡专用镜像
   doc_langs:
   - zh
   - en
   derivatives: []
   note: TH1520 板卡的事实标准系统：LicheePi 4A、Milk-V Meles 出厂/官方教程默认刷 RevyOS。新手上手首选，但注意镜像站比文档新，按镜像站目录取最新日期。
-  checked: '2026-11-24'
+  checked: '2026-12-22'
   order: 5
   feature: true
   sources:
@@ -487,6 +490,7 @@ items:
   - https://mirror.iscas.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://docs.revyos.dev/docs/Installation/intro/
   - https://docs.revyos.dev/docs/Installation/licheepi4a/
