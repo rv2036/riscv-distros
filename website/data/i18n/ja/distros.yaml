@@ -1475,7 +1475,7 @@ items:
   based_on: 独立（ソースビルド、OpenRC/systemd 選択可）
   audience: advanced
   versions:
-  - rolling（stage3 rv64_lp64d-openrc 20261130T170103Z）
+  - rolling（stage3 rv64_lp64d-openrc 20261214T170222Z）
   boards:
   - board: qemu
     level: official
@@ -1521,7 +1521,7 @@ items:
   - en
   derivatives: []
   note: 慣れた人には快適、初心者には厳しい。ドキュメントは揃っていますがすべて手作業のインストールで、深くカスタマイズしたい人や組み込み向け rootfs を作りたい人に向いています。
-  checked: '2026-12-02'
+  checked: '2026-12-20'
   order: 17
   feature: false
   sources:
@@ -1827,8 +1827,8 @@ items:
   audience: advanced
   versions:
   - 2026.11（stable、2026-12-03 リリース、2027-03 までサポート）
-  - 2026.08.2（前安定ブランチ、2026-11-16）
-  - 2025.02.20（LTS 最新ポイントリリース、2026-11-17、2028-03 までサポート）
+  - 2026.08.3（前安定ブランチ、2026-12-17）
+  - 2025.02.21（LTS 最新ポイントリリース、2026-12-17、2028-03 までサポート）
   boards:
   - board: qemu
     level: official
@@ -1860,7 +1860,7 @@ items:
   derivatives:
   - 多くのベンダー SDK が Buildroot ベースです（D1/K230 の SDK など）
   note: 初心者向けにはっきり書いておきます。これはディストリビューションではなく、「自分でディストリビューションを作る」ための道具箱です。
-  checked: '2026-12-06'
+  checked: '2026-12-21'
   order: 23
   feature: false
   sources:
