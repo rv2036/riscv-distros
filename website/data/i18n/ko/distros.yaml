@@ -30,7 +30,7 @@ items:
     note: 같은 TH1520 플랫폼이라 상황은 LicheePi 4A와 비슷합니다.
   - board: k3
     level: partial
-    note: 'SpacemiT K3는 벤더 BSP가 필요하며, Debian 본가는 보드 지원이 없습니다. 벤더 제작 이미지는 Debian 13 v1.0(2026-11-28, GNOME + 펌웨어 패키지)입니다.'
+    note: SpacemiT K3는 벤더 BSP가 필요하며, Debian 본가는 보드 지원이 없습니다. 벤더 제작 이미지는 Debian 13 v1.0(2026-11-28, GNOME + 펌웨어 패키지)입니다.
   - board: a210
     level: partial
     note: 즈허(Zhihe) A210은 벤더 펌웨어/커널이 필요하고 Debian 공식 지원은 없습니다.
@@ -1607,7 +1607,7 @@ items:
   based_on: 독립 (BSD, FreeBSD 커널 + pkg)
   audience: advanced
   versions:
-  - '15.2-RELEASE(production, 2026-12-15 출시, EOL 2027-09-30)'
+  - 15.2-RELEASE(production, 2026-12-15 출시, EOL 2027-09-30)
   - 15.1-RELEASE(legacy, 2026-06-16)
   - 14.5-RELEASE(legacy)
   boards:
@@ -1621,7 +1621,7 @@ items:
     level: official
     note: StarFive VisionFive 2(JH7110) 공식 지원.
   downloads:
-  - label: '15.2-RELEASE riscv64 공식 이미지 (disc1 / bootonly / memstick / GENERICSD)'
+  - label: 15.2-RELEASE riscv64 공식 이미지 (disc1 / bootonly / memstick / GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 공식 이미지 (disc1/memstick/bootonly/GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
@@ -1958,9 +1958,10 @@ items:
   upstream: official
   upstream_note: 독립 배포판입니다. 중국과학원 소프트웨어연구소(ISCAS)가 시작해 장기 유지하는 RISC-V 네이티브 배포판으로 자체 RPM 패키지 집합과 빌드 파이프라인(SPECS/dnf)을 쓰며 Debian/Ubuntu/openEuler 바이너리를 기반으로 하지 않습니다.
   kind: distro
-  based_on: 독립 자체 빌드 (RPM + dnf, 롤링 릴리스). 커널 7.2.6 / LTS 6.18.54, 툴체인 GCC 16.2 / glibc 내장
+  based_on: '독립 자체 빌드 (RPM + dnf, 롤링 릴리스). 27 LTS RC0: 커널 7.3.8 / LTS 6.18.67, 툴체인 GCC 16.2.1 / glibc 내장, 기반 스택 OpenSSL 4.1 / Python 3.15'
   audience: vendor
   versions:
+  - 27 LTS RC0(2026-12-22 공개, LTS 첫 프리뷰. 정식 LTS는 15개월 유지보수 예정. RVA20 / RVA23 두 세트의 완전한 산출물 — Server DVD, Workstation KDE/labwc, cloud qcow2, rootfs/OCI, Zero 포함. 공식적으로 RC 테스트 버전으로 표기)
   - '2026-12-01(Creek 롤링 스냅샷: RVA20 / RVA23 두 세트의 완전한 산출물, Server DVD, Workstation KDE/labwc, rootfs, OCI 포함. 2026-11-29 빌드, 릴리스 노트 없음)'
   - 2026-11-12(RVA23 설치 ISO, 1.24 GB, 2026-11-17 빌드. 다운로드 사이트의 dropout 디렉터리에 있으며 Creek 정식 릴리스 라인이 아니고 릴리스 노트도 없음)
   - '2026-11-05(Creek 채널 산출물: RVA20 rootfs와 OCI tar 스냅샷만 있고 설치 ISO는 없음)'
@@ -1975,6 +1976,12 @@ items:
     level: community
     note: Ruyi Firmware(coreboot+OpenSBI+EDK2)로 SpaceMiT K3 Pico ITX에서 펌웨어→데스크톱 전 과정을 검증했습니다.
   downloads:
+  - label: 27 LTS RC0 이미지 디렉터리 (RVA20)
+    url: https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - label: 27 LTS RC0 이미지 디렉터리 (RVA23)
+    url: https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - label: LTS 버전 라인 디렉터리 (lake)
+    url: https://releases.openruyi.cn/lake/
   - label: 2026-12-01 스냅샷 디렉터리 (RVA20 / RVA23 두 세트, Server / Workstation ISO 포함)
     url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: 다운로드 사이트 전체 디렉터리 (Creek 버전 라인)
@@ -1990,6 +1997,14 @@ items:
   - label: 2026.09 RVA20
     url: https://releases.openruyi.cn/creek/2026.09/rva20/
   guides:
+  - label: openRuyi 27 LTS RC0 릴리스 노트 (중국어)
+    url: https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: zh
+  - label: openRuyi 27 LTS RC0 릴리스 노트 (영어)
+    url: https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: en
   - label: How to install openRuyi Server
     url: https://openruyi.cn/docs/guide/how-to-install/server/
     type: doc
@@ -2007,18 +2022,19 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 롤링 릴리스에 LTS가 없어 월간 버전이 크게 바뀔 수 있고 안정적인 운영 기반으로는 부적합합니다.
+  - Creek 롤링 라인은 LTS가 없고 월간 버전이 크게 바뀔 수 있어 안정적인 운영 기반으로는 부적합합니다. 2026-12-22부터 27 LTS RC0 프리뷰가 있지만(정식 LTS는 15개월 유지보수 예정) 테스트 버전이며 공식적으로는 테스트 환경에서만 사용하도록 권장됩니다
   - 이미지가 RVA20 / RVA23 두 세트라 해당 profile을 지원하지 않는 코어에서는 부팅되지 않습니다.
-  - Creek 스냅샷은 날짜별로 공개됩니다. 2026-11-05에는 RVA20 rootfs / OCI만 있었지만 2026-12-01부터 RVA20 / RVA23 두 세트의 완전한 ISO가 다시 제공됩니다. dropout 디렉터리에는 2026-11-12 RVA23 설치 ISO가 따로 있습니다. 모두 릴리스 노트가 없고 공식 문서는 여전히 2026.09를 최신
-    정식 버전으로 다룹니다
+  - Creek 스냅샷은 날짜별로 공개됩니다. 2026-11-05에는 RVA20 rootfs / OCI만 있었지만 2026-12-01부터 RVA20 / RVA23 두 세트의 완전한 ISO가 다시 제공됩니다. dropout 디렉터리에는 2026-11-12 RVA23 설치 ISO가 따로 있습니다. 확인 시점 기준 최신 정식 버전은 여전히 2026.09입니다
+  - 27 LTS RC0는 기반 스택을 OpenSSL 4.1 / Python 3.15로 올리고 GCC 16.2.1로 전환했습니다. 구버전 패키지 호환성은 직접 확인해야 합니다
   - K3는 Ruyi Firmware(coreboot+OpenSBI+EDK2)가 필요하고 일반 U-Boot 개발 보드 대부분은 바로 쓸 이미지가 없습니다.
   - 설치 프로그램이 디스크를 통째로 포맷하고 기본이 서버/워크스테이션이라 중국어 데스크톱을 바로 쓰는 형태가 아닙니다.
   - 문서가 전부 영문이고 중국어 자료는 드물며 커뮤니티 규모도 작습니다.
   doc_langs:
   - en
+  - zh
   derivatives: []
   note: 주로 벤더/생태계 테스트용입니다. 공식 포지셔닝이 ‘조기 검증’이라 펌웨어·플랫폼 의미론·커널 상호운용 문제를 빨리 드러내 벤더 분기를 줄이는 것이 목적입니다. 일반 사용자는 보통 필요 없고 일상용은 Bianbu / RevyOS / openKylin 같은 벤더 배포판을 고르세요. 비용 없이 맛보려면 QEMU 이미지부터 쓰면 됩니다.
-  checked: '2026-12-02'
+  checked: '2026-12-23'
   order: 25
   feature: false
   sources:
@@ -2033,6 +2049,11 @@ items:
   - https://openruyi.cn/docs/guide/how-to-install/workstation
   - https://openruyi.cn/docs/guide/how-to-install/qemu
   - https://openruyi.cn/news/2026-09/release
+  - https://releases.openruyi.cn/lake/
+  - https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+  - https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
 - id: void
   name: Void Linux
   vendor: ''

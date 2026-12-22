@@ -1601,7 +1601,7 @@ items:
   based_on: 独立（BSD，FreeBSD 内核 + pkg）
   audience: advanced
   versions:
-  - '15.2-RELEASE（production，2026-12-15 发布；EOL 2027-09-30）'
+  - 15.2-RELEASE（production，2026-12-15 发布；EOL 2027-09-30）
   - 15.1-RELEASE（legacy，2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1952,9 +1952,10 @@ items:
   upstream: official
   upstream_note: 独立发行版：中科院软件所（ISCAS）发起并长期维护的 RISC-V 原生发行版，自建 RPM 包集与构建流水线（SPECS/dnf），不基于 Debian/Ubuntu/openEuler 的二进制包。
   kind: distro
-  based_on: 独立自建（RPM + dnf，滚动发布）；内核 7.2.6 / LTS 6.18.54，工具链 GCC 16.2 / glibc 自带
+  based_on: 独立自建（RPM + dnf，滚动发布）；27 LTS RC0：内核 7.3.8 / LTS 6.18.67，工具链 GCC 16.2.1 / glibc 自带，基础栈 OpenSSL 4.1 / Python 3.15
   audience: vendor
   versions:
+  - 27 LTS RC0（2026-12-22 发布，LTS 首版预览，正式版预计提供 15 个月维护；RVA20 / RVA23 两套完整制品，含 Server DVD、Workstation KDE/labwc、cloud qcow2、rootfs/OCI 与 Zero；官方标注为 RC 测试版）
   - 2026-12-01（Creek 滚动快照：RVA20 / RVA23 两套完整制品，含 Server DVD、Workstation KDE/labwc、rootfs 与 OCI；构建于 2026-11-29，无发布说明）
   - 2026-11-12（RVA23 安装 ISO，1.24 GB，构建于 2026-11-17；放在下载站 dropout 目录，不是 Creek 正式版本线，也没有发布说明）
   - 2026-11-05（Creek 通道制品：仅 RVA20 的 rootfs 与 OCI tar 快照，无安装 ISO）
@@ -1969,6 +1970,12 @@ items:
     level: community
     note: Ruyi Firmware（coreboot+OpenSBI+EDK2）在 SpacemiT K3 Pico ITX 上验证固件→桌面全流程
   downloads:
+  - label: 27 LTS RC0 镜像目录（RVA20）
+    url: https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - label: 27 LTS RC0 镜像目录（RVA23）
+    url: https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - label: LTS 版本线目录（lake）
+    url: https://releases.openruyi.cn/lake/
   - label: 2026-12-01 快照目录（RVA20 / RVA23 两套，含 Server / Workstation ISO）
     url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: 下载站总目录（Creek 版本线）
@@ -1984,6 +1991,14 @@ items:
   - label: 2026.09 RVA20
     url: https://releases.openruyi.cn/creek/2026.09/rva20/
   guides:
+  - label: openRuyi 27 LTS RC0 发布说明（中文）
+    url: https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: zh
+  - label: openRuyi 27 LTS RC0 发布说明（英文）
+    url: https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: en
   - label: How to install openRuyi Server
     url: https://openruyi.cn/docs/guide/how-to-install/server/
     type: doc
@@ -2001,17 +2016,19 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 滚动发布、无 LTS，月度版本可能大改，不适合当稳定生产底座
+  - Creek 滚动线无 LTS、月度版本可能大改，不适合当稳定生产底座；2026-12-22 起另有 27 LTS RC0 预览（正式 LTS 预计维护 15 个月），属测试版，官方建议只在测试环境试用
   - 镜像分 RVA20 / RVA23 两套，选错会在不支持对应 profile 的核上起不来
-  - Creek 快照按日期发布：2026-11-05 只有 RVA20 的 rootfs / OCI，2026-12-01 起恢复 RVA20 / RVA23 两套完整 ISO；dropout 目录另有 2026-11-12 的 RVA23 安装 ISO。均无发布说明，官方文档仍以 2026.09 为最近正式版本
+  - Creek 快照按日期发布：2026-11-05 只有 RVA20 的 rootfs / OCI，2026-12-01 起恢复 RVA20 / RVA23 两套完整 ISO；dropout 目录另有 2026-11-12 的 RVA23 安装 ISO。截至核查日最近一次正式发布仍是 2026.09
+  - 27 LTS RC0 把基础栈升级到 OpenSSL 4.1 / Python 3.15，并换用 GCC 16.2.1，旧软件包兼容性需要自行验证
   - K3 需要配套 Ruyi Firmware（coreboot+OpenSBI+EDK2），多数普通 U-Boot 开发板没有现成镜像
   - 安装器整盘格式化，且默认面向服务器/工作站，不是开箱即用的中文桌面
   - 文档全英文，中文资料很少；社区规模小
   doc_langs:
   - en
+  - zh
   derivatives: []
   note: 主要供厂商/生态测试用：官方定位就是『早期验证』——尽早暴露固件、平台语义与内核互操作问题，让厂商少的分叉。普通用户一般不需要装它，日常使用请选 Bianbu / RevyOS / openKylin 这类厂商发行版；想零成本体验可先用它的 QEMU 镜像。
-  checked: '2026-12-02'
+  checked: '2026-12-23'
   order: 25
   feature: false
   sources:
@@ -2026,6 +2043,11 @@ items:
   - https://openruyi.cn/docs/guide/how-to-install/workstation
   - https://openruyi.cn/docs/guide/how-to-install/qemu
   - https://openruyi.cn/news/2026-09/release
+  - https://releases.openruyi.cn/lake/
+  - https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+  - https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
 - id: void
   name: Void Linux
   vendor: ''
