@@ -445,6 +445,8 @@ items:
     url: https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - label: Milk-V Pioneer (SG2042) 20260504
     url: https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - label: Debian 13 netinst インストールイメージ（2026-12-17）
+    url: https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - label: 国内向け高速ミラー fast-mirror.isrc.ac.cn
     url: https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   guides:
@@ -474,12 +476,13 @@ items:
   - LicheePi 4A は一部の SD カードで互換性の問題があります。公式が SD カード互換リストを保守しているので、eMMC を優先するのがおすすめです
   - 20260926/20260924 のディレクトリは coreboot+EDK2 ファームウェア（U-Boot なし）で、システムイメージではありません。既定の 1.84GHz で回すなら放熱対策が必須です
   - GPU/NPU はベンダー BSP のドライバスタックに依存します（revyos-gles-21、NPU のドキュメントも別途あり）。すべてがメインラインに入っているわけではありません
+  - ミラーサイトには Debian 13 netinst インストールイメージ（extra/images/debian/、2026-12-17）もありますが、公式ドキュメントにはまだ載っていません。汎用 riscv64 インストーラー（起動項目は Debian 13-revyos riscv64、カーネルは altmeta=revyos）で、ボード専用イメージではありません
   doc_langs:
   - zh
   - en
   derivatives: []
   note: TH1520 ボードでの事実上の標準システムです。LicheePi 4A と Milk-V Meles は出荷時／公式チュートリアルで RevyOS を書き込む前提になっています。初心者にはまずこれですが、ミラーサイトの方がドキュメントより新しく、日付はミラーサイトのディレクトリで最新のものを選んでください。
-  checked: '2026-11-24'
+  checked: '2026-12-22'
   order: 5
   feature: true
   sources:
@@ -487,6 +490,7 @@ items:
   - https://mirror.iscas.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/meles/20260504/
   - https://mirror.iscas.ac.cn/revyos/extra/images/sg2042/20260504/
+  - https://mirror.iscas.ac.cn/revyos/extra/images/debian/7.3.4-1~bpo13+5/
   - https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/
   - https://docs.revyos.dev/docs/Installation/intro/
   - https://docs.revyos.dev/docs/Installation/licheepi4a/
