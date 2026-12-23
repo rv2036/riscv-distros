@@ -1605,7 +1605,7 @@ items:
   based_on: 独立（BSD、FreeBSD カーネル ＋ pkg）
   audience: advanced
   versions:
-  - '15.2-RELEASE（production、2026-12-15 リリース、EOL 2027-09-30）'
+  - 15.2-RELEASE（production、2026-12-15 リリース、EOL 2027-09-30）
   - 15.1-RELEASE（legacy、2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1619,7 +1619,7 @@ items:
     level: official
     note: StarFive VisionFive 2（JH7110）を公式サポート
   downloads:
-  - label: '15.2-RELEASE riscv64 公式イメージ（disc1 / bootonly / memstick / GENERICSD）'
+  - label: 15.2-RELEASE riscv64 公式イメージ（disc1 / bootonly / memstick / GENERICSD）
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 公式イメージ（disc1/memstick/bootonly/GENERICSD）
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
@@ -1956,9 +1956,10 @@ items:
   upstream: official
   upstream_note: 独立したディストリビューションです。中国科学院ソフトウェア研究所（ISCAS）が立ち上げ、長期にわたって保守している RISC-V ネイティブのディストリビューションで、独自の RPM パッケージ群とビルドパイプライン（SPECS/dnf）を持ちます。Debian/Ubuntu/openEuler のバイナリパッケージをベースにはしていません。
   kind: distro
-  based_on: 独立自前ビルド（RPM ＋ dnf、ローリングリリース）。カーネル 7.2.6 / LTS 6.18.54、ツールチェーンは GCC 16.2 / glibc 同梱
+  based_on: 独立自前ビルド（RPM ＋ dnf、ローリングリリース）。27 LTS RC0：カーネル 7.3.8 / LTS 6.18.67、ツールチェーンは GCC 16.2.1 / glibc 同梱、基盤スタックは OpenSSL 4.1 / Python 3.15
   audience: vendor
   versions:
+  - 27 LTS RC0（2026-12-22 公開、LTS 初のプレビュー版。正式 LTS は 15 か月の保守を予定。RVA20 / RVA23 の完全な成果物一式で、Server DVD、Workstation KDE/labwc、cloud qcow2、rootfs/OCI、Zero を含む。公式に RC テスト版と明記）
   - 2026-12-01（Creek ローリングスナップショット：RVA20 / RVA23 の完全な成果物一式、Server DVD、Workstation KDE/labwc、rootfs、OCI を含む。2026-11-29 ビルド、リリースノートなし）
   - 2026-11-12（RVA23 インストール ISO、1.24 GB、2026-11-17 ビルド。ダウンロードサイトの dropout ディレクトリに置かれ、Creek の正式リリース系列ではなく、リリースノートもありません）
   - 2026-11-05（Creek 系列の成果物：RVA20 の rootfs と OCI tar スナップショットのみで、インストール ISO はありません）
@@ -1973,6 +1974,12 @@ items:
     level: community
     note: Ruyi Firmware（coreboot+OpenSBI+EDK2）で SpacemiT K3 Pico ITX 上のファームウェア→デスクトップまでを検証
   downloads:
+  - label: 27 LTS RC0 イメージのディレクトリ（RVA20）
+    url: https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - label: 27 LTS RC0 イメージのディレクトリ（RVA23）
+    url: https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - label: LTS 系列のディレクトリ（lake）
+    url: https://releases.openruyi.cn/lake/
   - label: 2026-12-01 スナップショットのディレクトリ（RVA20 / RVA23 の 2 系統、Server / Workstation ISO 入り）
     url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: ダウンロードサイトのトップディレクトリ（Creek 系列）
@@ -1988,6 +1995,14 @@ items:
   - label: 2026.09 RVA20
     url: https://releases.openruyi.cn/creek/2026.09/rva20/
   guides:
+  - label: openRuyi 27 LTS RC0 リリースノート（中国語）
+    url: https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: zh
+  - label: openRuyi 27 LTS RC0 リリースノート（英語）
+    url: https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: en
   - label: How to install openRuyi Server
     url: https://openruyi.cn/docs/guide/how-to-install/server/
     type: doc
@@ -2005,18 +2020,20 @@ items:
     type: doc
     lang: en
   gotchas:
-  - ローリングリリースで LTS はありません。月次版で大きく変わることがあり、安定した本番基盤には向きません
+  - Creek ローリング系列は LTS がなく月次版で大きく変わることがあるため、安定した本番基盤には向きません。2026-12-22 から 27 LTS RC0 プレビューもありますが（正式 LTS は 15 か月の保守を予定）、テスト版であり公式にはテスト環境での利用のみ推奨されています
   - イメージは RVA20 / RVA23 の 2 系統で、対応プロファイルを持たないコアに間違った方を入れると起動しません
-  - Creek のスナップショットは日付単位で公開されます。2026-11-05 は RVA20 の rootfs / OCI のみでしたが、2026-12-01 では RVA20 / RVA23 の完全な ISO 一式が戻っています。dropout ディレクトリには別に 2026-11-12 の RVA23 インストール ISO があります。いずれもリリースノートはなく、公式ドキュメントは依然として
-    2026.09 を最新の正式版として扱っています
+  - Creek のスナップショットは日付単位で公開されます。2026-11-05 は RVA20 の rootfs / OCI のみでしたが、2026-12-01 では RVA20 / RVA23 の完全な ISO 一式が戻っています。dropout ディレクトリには別に 2026-11-12 の RVA23 インストール ISO があります。確認時点での最新の正式版は依然として 2026.09
+    です
+  - 27 LTS RC0 は基盤スタックを OpenSSL 4.1 / Python 3.15 に上げ、GCC 16.2.1 に切り替えました。旧パッケージとの互換性は自分で確認が必要です
   - K3 は Ruyi Firmware（coreboot+OpenSBI+EDK2）と組み合わせる必要があり、一般的な U-Boot ボードの多くには既成イメージがありません
   - インストーラはディスク全体をフォーマットし、既定ではサーバー／ワークステーション向けです。中国語のデスクトップが最初から使えるわけではありません
   - ドキュメントはすべて英語で、中国語の資料はごくわずかです。コミュニティも小規模です
   doc_langs:
   - en
+  - zh
   derivatives: []
   note: 主にベンダー／エコシステムのテスト用です。公式の位置づけが「早期検証」で、ファームウェアやプラットフォームの意味論、カーネルとの相互運用の問題を早く炙り出し、ベンダー側の分岐を減らすことが目的です。一般ユーザーが入れる必要はほとんどなく、日常用途なら Bianbu / RevyOS / openKylin のようなベンダー版を選んでください。まず試したいだけなら QEMU イメージが手軽です。
-  checked: '2026-12-02'
+  checked: '2026-12-23'
   order: 25
   feature: false
   sources:
@@ -2031,6 +2048,11 @@ items:
   - https://openruyi.cn/docs/guide/how-to-install/workstation
   - https://openruyi.cn/docs/guide/how-to-install/qemu
   - https://openruyi.cn/news/2026-09/release
+  - https://releases.openruyi.cn/lake/
+  - https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+  - https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
 - id: void
   name: Void Linux
   vendor: ''

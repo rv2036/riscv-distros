@@ -30,7 +30,7 @@ items:
     note: Та же платформа TH1520, ситуация аналогична LicheePi 4A
   - board: k3
     level: partial
-    note: 'Для SpacemiT K3 требуется BSP от производителя; в mainline Debian поддержки платы нет, образ вендора — Debian 13 v1.0 (2026-11-28, GNOME + пакет прошивки)'
+    note: Для SpacemiT K3 требуется BSP от производителя; в mainline Debian поддержки платы нет, образ вендора — Debian 13 v1.0 (2026-11-28, GNOME + пакет прошивки)
   - board: a210
     level: partial
     note: Для Zhihe A210 требуются прошивка/ядро от производителя, официальной поддержки Debian нет
@@ -487,7 +487,8 @@ items:
   - У некоторых SD-карт есть проблемы совместимости с LicheePi 4A; официально ведётся список совместимых SD-карт, рекомендуется отдавать предпочтение eMMC
   - Каталоги 20260926/20260924 — это прошивка coreboot+EDK2 (без U-Boot), а не образ системы; при штатной частоте 1.84GHz обязательно охлаждение
   - GPU/NPU зависят от стека драйверов BSP производителя (также есть revyos-gles-21, документация NPU), не всё вошло в mainline
-  - На зеркале также есть образ установщика Debian 13 netinst (extra/images/debian/, 2026-12-17), которого ещё нет в официальной документации; это универсальный установщик riscv64 (пункт загрузки Debian 13-revyos riscv64, ядро altmeta=revyos), а не образ для конкретной платы
+  - На зеркале также есть образ установщика Debian 13 netinst (extra/images/debian/, 2026-12-17), которого ещё нет в официальной документации; это универсальный установщик riscv64 (пункт загрузки Debian
+    13-revyos riscv64, ядро altmeta=revyos), а не образ для конкретной платы
   doc_langs:
   - zh
   - en
@@ -977,7 +978,8 @@ items:
     note: 'MusePi Pro и K3 Pico-ITX — уровень Standard (не Platinum): в 26.11.3 у MusePi Pro current 6.18.65 + вариант Bianbu legacy 6.6.100, у Pico-ITX — legacy 6.18.3'
   - board: bpi-f3
     level: official
-    note: Уровень Standard; 26.11.3 (сборка 2026-11-25, current 6.18.65, плюс вариант Bianbu на legacy 6.6.100); в отчёте RuyiSDK от 2026-12-16 настольный образ Ubuntu 24.04 Xfce (26.11.3) признан полностью работоспособным (noble minimal — в основном работоспособен)
+    note: Уровень Standard; 26.11.3 (сборка 2026-11-25, current 6.18.65, плюс вариант Bianbu на legacy 6.6.100); в отчёте RuyiSDK от 2026-12-16 настольный образ Ubuntu 24.04 Xfce (26.11.3) признан полностью
+      работоспособным (noble minimal — в основном работоспособен)
   - board: orangepi-rv2
     level: community
     note: Сборка rolling уровня Community (2026-11-20, trunk 137) — Ubuntu 24.04 и Debian 13 minimal, а также Ubuntu 24.04 Xfce, ядро 6.18.64
@@ -1643,7 +1645,7 @@ items:
   based_on: Независимая (BSD, ядро FreeBSD + pkg)
   audience: advanced
   versions:
-  - '15.2-RELEASE (production, выпуск 2026-12-15; EOL 2027-09-30)'
+  - 15.2-RELEASE (production, выпуск 2026-12-15; EOL 2027-09-30)
   - 15.1-RELEASE（legacy，2026-06-16）
   - 14.5-RELEASE（legacy）
   boards:
@@ -1657,7 +1659,7 @@ items:
     level: official
     note: StarFive VisionFive 2 (JH7110) официально поддерживается
   downloads:
-  - label: 'Официальные образы riscv64 15.2-RELEASE (disc1 / bootonly / memstick / GENERICSD)'
+  - label: Официальные образы riscv64 15.2-RELEASE (disc1 / bootonly / memstick / GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
   - label: Официальные образы riscv64 15.1-RELEASE (disc1/memstick/bootonly/GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
@@ -1998,9 +2000,11 @@ items:
   upstream_note: 'Независимый дистрибутив: RISC-V-нативный дистрибутив, инициированный и долго поддерживаемый Институтом программного обеспечения Китайской академии наук (ISCAS), с собственным набором RPM-пакетов
     и сборочным конвейером (SPECS/dnf), не основан на бинарных пакетах Debian/Ubuntu/openEuler.'
   kind: distro
-  based_on: Собственная сборка (RPM + dnf, rolling release); ядро 7.2.6 / LTS 6.18.54, тулчейн GCC 16.2 / glibc в комплекте
+  based_on: 'Собственная сборка (RPM + dnf, rolling release); 27 LTS RC0: ядро 7.3.8 / LTS 6.18.67, тулчейн GCC 16.2.1 / glibc в комплекте, базовая платформа OpenSSL 4.1 / Python 3.15'
   audience: vendor
   versions:
+  - 27 LTS RC0 (выпущен 2026-12-22, первый предпросмотр линейки LTS; финальный LTS планируется поддерживать 15 месяцев; полные наборы артефактов RVA20 и RVA23 — Server DVD, Workstation KDE/labwc, cloud
+    qcow2, rootfs/OCI и Zero; официально обозначен как тестовый RC-выпуск)
   - '2026-12-01 (rolling-снимок Creek: полные наборы артефактов RVA20 и RVA23 — Server DVD, Workstation KDE/labwc, rootfs и OCI; собран 2026-11-29, без примечаний к выпуску)'
   - 2026-11-12 (установочный ISO RVA23, 1,24 ГБ, собран 2026-11-17; лежит в каталоге dropout, а не в официальной линейке Creek, без примечаний к выпуску)
   - '2026-11-05 (артефакты канала Creek: только rootfs и OCI tar-снимки RVA20, без установочного ISO)'
@@ -2015,6 +2019,12 @@ items:
     level: community
     note: Ruyi Firmware (coreboot+OpenSBI+EDK2) проверена на SpacemiT K3 Pico ITX по всему процессу от прошивки до рабочего стола
   downloads:
+  - label: Каталог образов 27 LTS RC0 (RVA20)
+    url: https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - label: Каталог образов 27 LTS RC0 (RVA23)
+    url: https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - label: Каталог линейки LTS (lake)
+    url: https://releases.openruyi.cn/lake/
   - label: Каталог снимка 2026-12-01 (наборы RVA20 и RVA23, с ISO Server / Workstation)
     url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: Общий каталог сайта загрузки (линейка версий Creek)
@@ -2030,6 +2040,14 @@ items:
   - label: 2026.09 RVA20
     url: https://releases.openruyi.cn/creek/2026.09/rva20/
   guides:
+  - label: Примечания к выпуску openRuyi 27 LTS RC0 (китайский)
+    url: https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: zh
+  - label: Примечания к выпуску openRuyi 27 LTS RC0 (английский)
+    url: https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: en
   - label: Как установить openRuyi Server
     url: https://openruyi.cn/docs/guide/how-to-install/server/
     type: doc
@@ -2047,19 +2065,23 @@ items:
     type: doc
     lang: en
   gotchas:
-  - 'Rolling-релиз без LTS: ежемесячные версии могут сильно меняться и не подходят в качестве стабильной производственной основы'
+  - В rolling-линейке Creek нет LTS, ежемесячные сборки могут сильно меняться и не подходят в качестве стабильной производственной основы; с 2026-12-22 появился предпросмотр 27 LTS RC0 (финальный LTS планируется
+    поддерживать 15 месяцев), но это тестовый выпуск, официально рекомендованный только для тестовых окружений
   - Образы выпускаются в двух вариантах — RVA20 и RVA23; при неверном выборе система не загрузится на ядрах, не поддерживающих соответствующий profile
-  - 'Снимки Creek публикуются по датам: в 2026-11-05 были только rootfs / OCI RVA20, а с 2026-12-01 снова доступны полные наборы ISO RVA20 и RVA23; в каталоге dropout отдельно лежит установочный ISO RVA23 от 2026-11-12. Ни у одного из них нет примечаний к выпуску, и документация по-прежнему считает 2026.09 последним официальным релизом'
+  - 'Снимки Creek публикуются по датам: в 2026-11-05 были только rootfs / OCI RVA20, а с 2026-12-01 снова доступны полные наборы ISO RVA20 и RVA23; в каталоге dropout отдельно лежит установочный ISO RVA23
+    от 2026-11-12. На момент проверки последним официальным релизом остаётся 2026.09'
+  - 27 LTS RC0 переводит базовую платформу на OpenSSL 4.1 / Python 3.15 и GCC 16.2.1; совместимость старых пакетов нужно проверять самостоятельно
   - Для K3 требуется комплект Ruyi Firmware (coreboot+OpenSBI+EDK2); у большинства обычных плат разработчика с U-Boot готовых образов нет
   - Установщик форматирует весь диск и по умолчанию ориентирован на серверы/рабочие станции, а не на готовый к использованию китайский рабочий стол
   - Документация полностью на английском, материалов на китайском очень мало; сообщество небольшое
   doc_langs:
   - en
+  - zh
   derivatives: []
   note: 'В основном предназначен для тестирования производителями/экосистемой: официальная позиция — «ранняя проверка» — как можно раньше выявить проблемы совместимости прошивки, семантики платформы и ядра,
     чтобы у производителей было меньше форков. Обычным пользователям устанавливать его обычно не нужно; для повседневного использования выбирайте дистрибутивы производителей, такие как Bianbu / RevyOS /
     openKylin; для бесплатного знакомства можно сначала воспользоваться его образом для QEMU.'
-  checked: '2026-12-02'
+  checked: '2026-12-23'
   order: 25
   feature: false
   sources:
@@ -2074,6 +2096,11 @@ items:
   - https://openruyi.cn/docs/guide/how-to-install/workstation
   - https://openruyi.cn/docs/guide/how-to-install/qemu
   - https://openruyi.cn/news/2026-09/release
+  - https://releases.openruyi.cn/lake/
+  - https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+  - https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
 - id: void
   name: Void Linux
   vendor: ''

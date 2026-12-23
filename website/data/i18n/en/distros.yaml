@@ -30,7 +30,7 @@ items:
     note: Same TH1520 platform, so the situation matches LicheePi 4A
   - board: k3
     level: partial
-    note: 'SpacemiT K3 needs the vendor BSP; mainline Debian still has no board support; the vendor-built image is Debian 13 v1.0 (2026-11-28, GNOME + firmware package)'
+    note: SpacemiT K3 needs the vendor BSP; mainline Debian still has no board support; the vendor-built image is Debian 13 v1.0 (2026-11-28, GNOME + firmware package)
   - board: a210
     level: partial
     note: Zhihe A210 needs vendor firmware/kernel; no official Debian support
@@ -484,7 +484,8 @@ items:
   - Some SD cards are incompatible with the LicheePi 4A; the vendor maintains a compatibility list, and eMMC is the safer bet
   - The 20260926/20260924 directories hold coreboot+EDK2 firmware (no U-Boot), not system images; at the default 1.84GHz you must add cooling
   - GPU/NPU depend on the vendor BSP driver stack (there are separate revyos-gles-21 and NPU docs); not everything is upstream
-  - The mirror also carries a Debian 13 netinst installer image (extra/images/debian/, 2026-12-17) that the official docs do not list yet; it is a generic riscv64 installer (boot entry Debian 13-revyos riscv64, kernel altmeta=revyos), not a board-specific image
+  - The mirror also carries a Debian 13 netinst installer image (extra/images/debian/, 2026-12-17) that the official docs do not list yet; it is a generic riscv64 installer (boot entry Debian 13-revyos
+    riscv64, kernel altmeta=revyos), not a board-specific image
   doc_langs:
   - zh
   - en
@@ -971,7 +972,8 @@ items:
     note: 'MusePi Pro and K3 Pico-ITX are both Standard tier (not Platinum): under 26.11.3 MusePi Pro runs current 6.18.65 + Bianbu variant legacy 6.6.100, Pico-ITX runs legacy 6.18.3'
   - board: bpi-f3
     level: official
-    note: Standard tier; 26.11.3 (built 2026-11-25, current 6.18.65, plus a Bianbu variant on legacy 6.6.100); RuyiSDK's 2026-12-16 report finds the 26.11.3 Ubuntu 24.04 Xfce desktop fully usable (noble minimal basically usable)
+    note: Standard tier; 26.11.3 (built 2026-11-25, current 6.18.65, plus a Bianbu variant on legacy 6.6.100); RuyiSDK's 2026-12-16 report finds the 26.11.3 Ubuntu 24.04 Xfce desktop fully usable (noble
+      minimal basically usable)
   - board: orangepi-rv2
     level: community
     note: Community-tier rolling build (2026-11-20, trunk 137) — Ubuntu 24.04 and Debian 13 minimal plus Ubuntu 24.04 Xfce, kernel 6.18.64
@@ -1634,7 +1636,7 @@ items:
   based_on: Independent (BSD, FreeBSD kernel + pkg)
   audience: advanced
   versions:
-  - '15.2-RELEASE (production, released 2026-12-15; EOL 2027-09-30)'
+  - 15.2-RELEASE (production, released 2026-12-15; EOL 2027-09-30)
   - 15.1-RELEASE (legacy, 2026-06-16)
   - 14.5-RELEASE (legacy)
   boards:
@@ -1648,7 +1650,7 @@ items:
     level: official
     note: StarFive VisionFive 2 (JH7110) officially supported
   downloads:
-  - label: '15.2-RELEASE riscv64 official images (disc1 / bootonly / memstick / GENERICSD)'
+  - label: 15.2-RELEASE riscv64 official images (disc1 / bootonly / memstick / GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.2/
   - label: 15.1-RELEASE riscv64 official images (disc1/memstick/bootonly/GENERICSD)
     url: https://download.freebsd.org/releases/riscv/riscv64/ISO-IMAGES/15.1/
@@ -1988,9 +1990,11 @@ items:
   upstream_note: 'Independent distro: a RISC-V native distro initiated and long maintained by ISCAS (Institute of Software, Chinese Academy of Sciences), with its own RPM package set and build pipeline
     (SPECS/dnf); it does not build on Debian/Ubuntu/openEuler binaries.'
   kind: distro
-  based_on: Independent, self-built (RPM + dnf, rolling release); kernel 7.2.6 / LTS 6.18.54, toolchain GCC 16.2 with its own glibc
+  based_on: 'Independent, self-built (RPM + dnf, rolling release); 27 LTS RC0: kernel 7.3.8 / LTS 6.18.67, toolchain GCC 16.2.1 with its own glibc, base stack OpenSSL 4.1 / Python 3.15'
   audience: vendor
   versions:
+  - 27 LTS RC0 (released 2026-12-22, first preview of the LTS line; the final LTS is expected to get 15 months of maintenance; full RVA20 and RVA23 artifact sets with Server DVD, Workstation KDE/labwc,
+    cloud qcow2, rootfs/OCI and Zero; officially labelled an RC test release)
   - '2026-12-01 (Creek rolling snapshot: full RVA20 and RVA23 artifact sets with Server DVD, Workstation KDE/labwc, rootfs and OCI; built 2026-11-29, no release notes)'
   - 2026-11-12 (RVA23 installer ISO, 1.24 GB, built 2026-11-17; published under the dropout directory, not the formal Creek release line, with no release notes)
   - '2026-11-05 (Creek-channel artifacts: RVA20 rootfs and OCI tar snapshots only, no installer ISO)'
@@ -2005,6 +2009,12 @@ items:
     level: community
     note: Ruyi Firmware (coreboot+OpenSBI+EDK2) validates the whole firmware-to-desktop path on SpacemiT K3 Pico-ITX
   downloads:
+  - label: 27 LTS RC0 image directories (RVA20)
+    url: https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - label: 27 LTS RC0 image directories (RVA23)
+    url: https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - label: LTS release line directory (lake)
+    url: https://releases.openruyi.cn/lake/
   - label: 2026-12-01 snapshot directory (both RVA20 and RVA23, with Server / Workstation ISOs)
     url: https://releases.openruyi.cn/creek/2026-12-01/
   - label: Download root (Creek release line)
@@ -2020,6 +2030,14 @@ items:
   - label: 2026.09 RVA20
     url: https://releases.openruyi.cn/creek/2026.09/rva20/
   guides:
+  - label: openRuyi 27 LTS RC0 release notes (Chinese)
+    url: https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: zh
+  - label: openRuyi 27 LTS RC0 release notes (English)
+    url: https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+    type: doc
+    lang: en
   - label: How to install openRuyi Server
     url: https://openruyi.cn/docs/guide/how-to-install/server/
     type: doc
@@ -2037,18 +2055,22 @@ items:
     type: doc
     lang: en
   gotchas:
-  - Rolling release with no LTS; monthly builds can change a lot, so it is a poor stable production base
+  - The Creek rolling line has no LTS and monthly builds can change a lot, so it is a poor stable production base; since 2026-12-22 there is also a 27 LTS RC0 preview (the final LTS is expected to be maintained
+    for 15 months), but it is a test release officially recommended only for test environments
   - Images come in RVA20 and RVA23 sets; the wrong one won't boot on cores without that profile
-  - 'Creek snapshots are published by date: 2026-11-05 had only RVA20 rootfs / OCI, while 2026-12-01 restores full RVA20 and RVA23 ISO sets; the dropout directory separately holds a 2026-11-12 RVA23 installer ISO. None of them has release notes, and the docs still treat 2026.09 as the latest formal release'
+  - 'Creek snapshots are published by date: 2026-11-05 had only RVA20 rootfs / OCI, while 2026-12-01 restores full RVA20 and RVA23 ISO sets; the dropout directory separately holds a 2026-11-12 RVA23 installer
+    ISO. As of this check the latest formal release is still 2026.09'
+  - 27 LTS RC0 jumps the base stack to OpenSSL 4.1 / Python 3.15 and GCC 16.2.1; compatibility of older packages needs your own testing
   - K3 needs the matching Ruyi Firmware (coreboot+OpenSBI+EDK2), and most ordinary U-Boot boards have no ready image
   - The installer wipes the whole disk and targets servers/workstations by default — not an out-of-the-box Chinese desktop
   - Docs are all English with very little Chinese material, and the community is small
   doc_langs:
   - en
+  - zh
   derivatives: []
   note: 'Mostly for vendor/ecosystem testing: it is officially positioned as early validation — surfacing firmware, platform-semantics and kernel interop problems early so vendors fork less. Regular users
     normally don''t need it; for daily use pick a vendor distro such as Bianbu / RevyOS / openKylin, and try its QEMU image if you just want a zero-cost look.'
-  checked: '2026-12-02'
+  checked: '2026-12-23'
   order: 25
   feature: false
   sources:
@@ -2063,6 +2085,11 @@ items:
   - https://openruyi.cn/docs/guide/how-to-install/workstation
   - https://openruyi.cn/docs/guide/how-to-install/qemu
   - https://openruyi.cn/news/2026-09/release
+  - https://releases.openruyi.cn/lake/
+  - https://releases.openruyi.cn/lake/27-rc0/rva20/
+  - https://releases.openruyi.cn/lake/27-rc0/rva23/
+  - https://openruyi.cn/news/2026-12/27-lts-rc0-release/
+  - https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release/
 - id: void
   name: Void Linux
   vendor: ''
