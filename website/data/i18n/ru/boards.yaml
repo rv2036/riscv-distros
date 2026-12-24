@@ -952,13 +952,13 @@ items:
   gotchas:
   - UR-DP1000 не имеет расширения V (векторного), строго говоря не дотягивает до RVA23, страдает производительность на AI/векторных нагрузках
   - На материнской плате нет HDMI/видеовыхода, необходимо использовать дискретную видеокарту или работать только через последовательный порт/SSH
-  - В настоящее время используется ядро производителя; обновление device tree RISC-V для Linux 7.5 (сообщено 2026-12-11, ещё не объединено) добавляет поддержку UltraRISC DP1000 и Milk-V Titan в mainline, но финальное ядро ещё не вышло
+  - В настоящее время используется ядро производителя; поддержка UltraRISC DP1000 и Milk-V Titan в mainline device tree была включена в окно слияния Linux 7.5 2026-12-22 (soc-dt-7.5), но финальное ядро 7.5 ещё не выпущено
   - DDR4 UDIMM необходимо выбирать по официальному списку поддерживаемых модулей; срок поставки предзаказа длительный (бывало 45 дней+), и пошлины оплачиваются самостоятельно
   doc_langs:
   - zh
   - en
-  note: Позиционирование — «RISC-V рабочая станция/лёгкий сервер с возможностью установки видеокарты», предпочтительная ОС — Ubuntu; начиная с Fedora 44 используется ядро Omni; патчи device tree для mainline отправлены с прицелом на Linux 7.5 (сообщено 2026-12-11).
-  checked: '2026-12-12'
+  note: Позиционирование — «RISC-V рабочая станция/лёгкий сервер с возможностью установки видеокарты», предпочтительная ОС — Ubuntu; начиная с Fedora 44 используется ядро Omni; поддержка device tree для mainline включена в окно слияния Linux 7.5 (слияние 2026-12-22, релиз ещё не вышел).
+  checked: '2026-12-24'
   order: 10
   feature: false
   sources:
@@ -969,6 +969,7 @@ items:
   - https://milkv.io/docs/titan/getting-started/boot/ubuntu-24.04
   - https://fedoraproject.org/wiki/Architectures/RISC-V/Milk-V/Titan
   - https://www.phoronix.com/news/Linux-7.5-RISC-V-Device-Trees
+  - https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2521c69a344d86524b8640edf315dd3788d88e6a
 - id: unmatched
   name: SiFive HiFive Unmatched
   soc: SiFive Freedom U740 (FU740) — 4×U74 @1.2GHz + 1×S71 ядро мониторинга
