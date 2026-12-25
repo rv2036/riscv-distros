@@ -1510,7 +1510,7 @@ items:
   based_on: Independent (built from source, OpenRC/systemd optional)
   audience: advanced
   versions:
-  - rolling (stage3 rv64_lp64d-openrc 20261214T170222Z)
+  - rolling (stage3 rv64_lp64d-openrc 20261221T170103Z)
   boards:
   - board: qemu
     level: official
@@ -1556,7 +1556,7 @@ items:
   - en
   derivatives: []
   note: 'Friendly to veterans, discouraging for beginners: complete docs but a fully manual install, good for people who want deep customization or an embedded rootfs.'
-  checked: '2026-12-20'
+  checked: '2026-12-26'
   order: 17
   feature: false
   sources:
