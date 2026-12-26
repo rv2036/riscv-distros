@@ -267,9 +267,15 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/
     note: archive.spacemit.com/spacemit-ai/ предоставляет ModelZoo, llama.cpp, localai, dify и другие артефакты — это один из самых полных вендорских AI-стеков на текущий момент в RISC-V.
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: В upstream-файле INSTALLING.md появился раздел «riscv64 hosts (experimental)», и одна из проверенных плат — SpacemiT K3 (openKylin 3.0 / gcc 15); сообщество openKylin выполнило сквозной инференс Qwen2.5-1.5B-Instruct на K3 с Wormhole n150. В дереве устройств K3 не объявлен dma-coherent, поэтому при fast dispatch Tensor.cpu() блокируется — нужно задать TT_METAL_SLOW_DISPATCH_MODE=1 для чтения через MMIO (upstream #65283). Готового SFPI для riscv64 нет (первая сборка собирает его сама, около 10 CPU-часов), а на PyPI нет riscv64-колёс torch.
   npu: K3 делает ставку на CPU+AI-ядро (расширение SpacemiT IME), отдельной универсальной модели программирования NPU нет; ускорение идёт через закрытые инструкции SpacemiT и AI SDK
   note: 'На данный момент это наиболее полный AI-стек среди RISC-V SBC: upstream llama.cpp напрямую включает его kernel.'
-  checked: '2026-11-27'
+  checked: '2026-12-27'
   order: 6
 - board: a210
   board_name: Zhihe A210 (отладочная плата XuanTie MelonPi)
@@ -423,9 +429,15 @@ items:
     evidence:
     - https://milkv.io/docs/titan/overview
     note: Публичных доказательств не найдено.
-  npu: Без встроенного NPU; официальное позиционирование — дискретная видеокарта/ускоритель AI через PCIe Gen4 x16
-  note: Позиционирование как рабочая станция Mini-ITX (два DDR4 ECC до 64GB, BMC), AI требует внешней карты PCIe — но публичных доказательств доступного стека драйверов GPU/NPU на RISC-V пока нет.
-  checked: '2026-11-01'
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: Раздел riscv64 (experimental) в upstream INSTALLING.md проверен на UltraRISC UR-CP100 (openKylin 2.0 / gcc 14) — это CPU-ядро DP1000; сообщество openKylin сообщает, что прошли все 1939 тестов tt-metalium-validation-smoke и 636 тестов tt-nn-validation-basic, а результаты операторов ttnn побитово совпали с x86_64. Wormhole — плата-ускоритель PCIe (n150 12GB GDDR6 / n300 24GB GDDR6); задержка dispatch на хосте примерно в 4 раза выше, чем на настольном ядре x86.
+  npu: Без встроенного NPU; официальное позиционирование — дискретная видеокарта/ускоритель AI через PCIe Gen4 x16; с 2026-12 есть публичная проверка ускорителей Tenstorrent Wormhole (tt-metal)
+  note: Позиционирование как рабочая станция Mini-ITX (два DDR4 ECC до 64GB, BMC), AI требует внешней карты PCIe — 2026-12-18 сообщество openKylin объявило, что tt-metal получил поддержку хоста RISC-V 64 и проверен на UR-DP1000 с ускорителями Wormhole; публичных доказательств работающего стека драйверов GPU по-прежнему нет.
+  checked: '2026-12-27'
   order: 10
 - board: pioneer
   board_name: Milk-V Pioneer (серверный сегмент, SG2042)

@@ -261,9 +261,15 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/
     note: archive.spacemit.com/spacemit-ai/ offers ModelZoo, llama.cpp, localai, dify and more — one of the most complete vendor AI stacks on RISC-V today.
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: Upstream INSTALLING.md now has a "riscv64 hosts (experimental)" section, and SpacemiT K3 (openKylin 3.0 / gcc 15) is one of the validated boards; the openKylin community ran Qwen2.5-1.5B-Instruct end to end on K3 with a Wormhole n150. Note that K3's device tree does not declare dma-coherent, so Tensor.cpu() blocks under fast dispatch — set TT_METAL_SLOW_DISPATCH_MODE=1 to read over MMIO (upstream issue #65283). There is no prebuilt SFPI for riscv64 (the first build compiles it, about 10 CPU hours) and PyPI has no riscv64 torch wheels.
   npu: K3 leans on CPU+AI cores (SpacemiT IME extensions) with no standalone general-purpose NPU programming model; acceleration goes through SpacemiT's proprietary instructions and AI SDK
   note: 'Currently the most complete AI software stack among RISC-V SBCs: upstream llama.cpp ships its kernels directly.'
-  checked: '2026-11-27'
+  checked: '2026-12-27'
   order: 6
 - board: a210
   board_name: Zhihe A210 (XuanTie MelonPi dev board)
@@ -415,9 +421,15 @@ items:
     evidence:
     - https://milkv.io/docs/titan/overview
     note: No public evidence.
-  npu: No onboard NPU; it is designed to take a GPU/AI accelerator over PCIe Gen4 x16
-  note: Positioned as a Mini-ITX workstation (dual DDR4 ECC up to 64GB, BMC), so AI needs a PCIe card — but there is no public evidence of a working GPU/NPU driver stack on RISC-V yet.
-  checked: '2026-11-01'
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: The riscv64 (experimental) section of upstream INSTALLING.md was validated on an UltraRISC UR-CP100 (openKylin 2.0 / gcc 14), the CPU core in DP1000; the openKylin community reports all 1939 tt-metalium-validation-smoke and 636 tt-nn-validation-basic tests passing, with ttnn op results bit-identical to x86_64. Wormhole is a PCIe accelerator card (n150 12GB GDDR6 / n300 24GB GDDR6); host-side dispatch latency is roughly 4x that of a desktop x86 core.
+  npu: No onboard NPU; designed to take a GPU/AI accelerator over PCIe Gen4 x16 — since 2026-12 there is public validation of Tenstorrent Wormhole accelerators (tt-metal)
+  note: Positioned as a Mini-ITX workstation (dual DDR4 ECC up to 64GB, BMC), so AI needs a PCIe card — the openKylin community announced on 2026-12-18 that tt-metal has RISC-V 64 host support validated on UR-DP1000 with Wormhole accelerators; there is still no public evidence of a working GPU driver stack.
+  checked: '2026-12-27'
   order: 10
 - board: pioneer
   board_name: Milk-V Pioneer (SG2042, server-oriented)

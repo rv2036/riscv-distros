@@ -807,6 +807,10 @@ items:
     url: https://www.openkylin.top/news/4011-cn.html
     type: doc
     lang: zh
+  - label: 'Анонс openKylin: tt-metal получил поддержку хоста RISC-V 64 (ускорители Tenstorrent Wormhole)'
+    url: https://www.openkylin.top/news/4276-cn.html
+    type: doc
+    lang: zh
   gotchas:
   - Образы RISC-V в 3.0 охватывают только SpacemiT K3 (Server/Embedded) и V100; LicheePi 4A / Pioneer остаются на 2.0 SP2
   - Образы RISC-V собираются под конкретную плату, а не как универсальный ISO, поэтому нужно выбирать соответствующий; только 2.0 SP2 предоставляет образ RVA23 qemu
@@ -820,7 +824,7 @@ items:
   derivatives: []
   note: RISC-V-ветка китайской настольной ОС, покрытие плат разорвано по версиям (3.0 поддерживает только K3/V100). Подходит для оценки китайского настольного стека, не подходит как повседневная система
     для старых плат TH1520/K1.
-  checked: '2026-12-01'
+  checked: '2026-12-27'
   order: 8
   feature: true
   sources:
@@ -831,6 +835,7 @@ items:
   - https://cdimage.openkylin.top/
   - http://docs.openkylin.top/zh/1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%8F%82%E4%B8%8E/1_3%E7%B3%BB%E7%BB%9F%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/03_%E5%9C%A8riscv%E4%B8%8A%E5%AE%89%E8%A3%85/riscv%E4%B8%8A%E5%AE%89%E8%A3%85openKylin
   - https://www.openkylin.top/news/4011-cn.html
+  - https://www.openkylin.top/news/4276-cn.html
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/openKylin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openKylin/README/
   - https://matrix.ruyisdk.org/reports/Jupiter/openKylin/README/
