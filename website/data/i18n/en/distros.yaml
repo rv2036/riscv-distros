@@ -802,6 +802,10 @@ items:
     url: https://www.openkylin.top/news/4011-cn.html
     type: doc
     lang: zh
+  - label: 'openKylin announcement: tt-metal gains RISC-V 64 host support (drives Tenstorrent Wormhole accelerators)'
+    url: https://www.openkylin.top/news/4276-cn.html
+    type: doc
+    lang: zh
   gotchas:
   - 3.0's RISC-V images only cover SpacemiT K3 (Server/Embedded) and V100; LicheePi 4A / Pioneer stay on 2.0 SP2
   - RISC-V images are board-specific rather than generic ISOs, so match them carefully; only 2.0 SP2 offers an RVA23 QEMU image
@@ -815,7 +819,7 @@ items:
   derivatives: []
   note: The RISC-V branch of a domestic desktop OS, with board coverage split across versions (3.0 only knows K3/V100). Good for evaluating a domestic desktop stack, not as a daily driver on older TH1520/K1
     boards.
-  checked: '2026-12-01'
+  checked: '2026-12-27'
   order: 8
   feature: true
   sources:
@@ -826,6 +830,7 @@ items:
   - https://cdimage.openkylin.top/
   - http://docs.openkylin.top/zh/1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%8F%82%E4%B8%8E/1_3%E7%B3%BB%E7%BB%9F%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/03_%E5%9C%A8riscv%E4%B8%8A%E5%AE%89%E8%A3%85/riscv%E4%B8%8A%E5%AE%89%E8%A3%85openKylin
   - https://www.openkylin.top/news/4011-cn.html
+  - https://www.openkylin.top/news/4276-cn.html
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/openKylin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openKylin/README/
   - https://matrix.ruyisdk.org/reports/Jupiter/openKylin/README/

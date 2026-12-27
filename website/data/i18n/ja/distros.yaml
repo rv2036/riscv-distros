@@ -787,6 +787,10 @@ items:
     url: https://www.openkylin.top/news/4011-cn.html
     type: doc
     lang: zh
+  - label: openKylin 公告：tt-metal が RISC-V 64 ホスト対応（Tenstorrent Wormhole アクセラレータを駆動可能）
+    url: https://www.openkylin.top/news/4276-cn.html
+    type: doc
+    lang: zh
   gotchas:
   - 3.0 の RISC-V イメージが対象とするのは SpacemiT K3（Server/Embedded）と V100 だけです。LicheePi 4A / Pioneer は 2.0 SP2 のままです
   - RISC-V イメージは汎用 ISO ではなくボードごとのカスタム版なので、自分のボードに合うものを選ぶ必要があります。RVA23 の qemu イメージがあるのは 2.0 SP2 だけです
@@ -798,7 +802,7 @@ items:
   - zh
   derivatives: []
   note: 中国製デスクトップ OS の RISC-V ブランチですが、ボード対応がバージョンごとに分断されています（3.0 は K3/V100 のみ）。中国製デスクトップスタックを評価したい人向けで、TH1520/K1 の旧ボードの日常用途には向きません。
-  checked: '2026-12-01'
+  checked: '2026-12-27'
   order: 8
   feature: true
   sources:
@@ -809,6 +813,7 @@ items:
   - https://cdimage.openkylin.top/
   - http://docs.openkylin.top/zh/1%E5%85%A5%E9%97%A8%E4%B8%8E%E5%8F%82%E4%B8%8E/1_3%E7%B3%BB%E7%BB%9F%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97/03_%E5%9C%A8riscv%E4%B8%8A%E5%AE%89%E8%A3%85/riscv%E4%B8%8A%E5%AE%89%E8%A3%85openKylin
   - https://www.openkylin.top/news/4011-cn.html
+  - https://www.openkylin.top/news/4276-cn.html
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/openKylin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openKylin/README/
   - https://matrix.ruyisdk.org/reports/Jupiter/openKylin/README/

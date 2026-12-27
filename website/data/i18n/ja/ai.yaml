@@ -262,9 +262,15 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/
     note: archive.spacemit.com/spacemit-ai/ に ModelZoo、llama.cpp、localai、dify などの成果物があり、現在の RISC-V で最も揃ったベンダー AI スタックのひとつです。
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: 上流の INSTALLING.md に「riscv64 hosts (experimental)」の節が追加され、検証ボードのひとつが SpacemiT K3（openKylin 3.0 / gcc 15）です。openKylin コミュニティは K3 + Wormhole n150 で Qwen2.5-1.5B-Instruct のエンドツーエンド推論まで確認しています。K3 のデバイスツリーは dma-coherent を宣言していないため、fast dispatch では Tensor.cpu() がブロックします。TT_METAL_SLOW_DISPATCH_MODE=1 を設定して MMIO 経由で読み出す必要があります（上流 #65283 で対応中）。riscv64 に SFPI のプリビルドはなく初回ビルドで自前ビルドが必要（約 10 CPU 時間）、PyPI にも riscv64 向け torch ホイールがないため torch 依存のデモは動きません。
   npu: K3 は CPU ＋ AI コア（SpacemiT IME 拡張）が主体で、独立した汎用 NPU のプログラミングモデルはありません。加速は SpacemiT 独自命令と AI SDK 経由です
   note: 現在の RISC-V SBC で AI ソフトウェアスタックが最も揃っている部類です。上流の llama.cpp にカーネルが直接入っています。
-  checked: '2026-11-27'
+  checked: '2026-12-27'
   order: 6
 - board: a210
   board_name: Zhihe Computing A210（XuanTie MelonPi 開発ボード）
@@ -416,9 +422,15 @@ items:
     evidence:
     - https://milkv.io/docs/titan/overview
     note: 公開証拠は見つかりませんでした。
-  npu: オンボード NPU なし。公式の位置づけは PCIe Gen4 x16 に外付け GPU／AI アクセラレータカードを挿すことです
-  note: Mini-ITX ワークステーションとしての位置づけで（DDR4 ECC 2 本で最大 64GB、BMC）、AI は外付け PCIe カード頼みです。ただし RISC-V で使える公開の GPU/NPU ドライバスタックの証拠は今のところありません。
-  checked: '2026-11-01'
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: 上流 INSTALLING.md の riscv64 (experimental) 節は UltraRISC UR-CP100（openKylin 2.0 / gcc 14、DP1000 の CPU コア）で検証されました。openKylin コミュニティは tt-metalium-validation-smoke 1939 件と tt-nn-validation-basic 636 件のテストがすべて合格し、ttnn 演算子の結果が x86_64 とビット単位で一致したと発表しています。Wormhole は PCIe アクセラレータカード（n150 12GB GDDR6 / n300 24GB GDDR6）で、ホスト側 dispatch 遅延はデスクトップ x86 の約 4 倍です。
+  npu: オンボード NPU なし。公式の位置づけは PCIe Gen4 x16 に外付け GPU／AI アクセラレータカードを挿すことで、2026-12 から Tenstorrent Wormhole アクセラレータカードの公開検証があります（tt-metal）
+  note: Mini-ITX ワークステーションとしての位置づけで（DDR4 ECC 2 本で最大 64GB、BMC）、AI は外付け PCIe カード頼みです。openKylin コミュニティが 2026-12-18 に tt-metal の RISC-V 64 ホスト対応と UR-DP1000 での Wormhole アクセラレータ検証を発表しました。ただし GPU ドライバスタックは今も公開証拠がありません。
+  checked: '2026-12-27'
   order: 10
 - board: pioneer
   board_name: Milk-V Pioneer（SG2042 サーバー向け）

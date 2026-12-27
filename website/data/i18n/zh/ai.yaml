@@ -262,9 +262,15 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/
     note: archive.spacemit.com/spacemit-ai/ 提供 ModelZoo、llama.cpp、localai、dify 等制品，是当前 RISC-V 上最完整的厂商 AI 栈之一。
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: 上游 INSTALLING.md 已设「riscv64 hosts (experimental)」一节，验证板之一即 SpacemiT K3（openKylin 3.0 / gcc 15）；openKylin 社区在 K3 配 Wormhole n150 上跑通 Qwen2.5-1.5B-Instruct 端到端推理。注意 K3 的设备树未声明 dma-coherent，fast dispatch 下 Tensor.cpu() 会阻塞，需设 TT_METAL_SLOW_DISPATCH_MODE=1 走 MMIO（上游 #65283 在修）；riscv64 无预编译 SFPI，首次构建要自建（约 10 CPU 小时），PyPI 也没有 riscv64 的 torch 轮子。
   npu: K3 主打 CPU+AI 核（SpacemiT IME 扩展），无独立通用 NPU 编程模型；加速走 SpacemiT 私有指令与 AI SDK
   note: 目前 RISC-V SBC 里 AI 软件栈最完整的一档：上游 llama.cpp 直接内置其 kernel。
-  checked: '2026-11-27'
+  checked: '2026-12-27'
   order: 6
 - board: a210
   board_name: 知合计算 A210（玄铁 MelonPi 开发板）
@@ -416,9 +422,15 @@ items:
     evidence:
     - https://milkv.io/docs/titan/overview
     note: 未找到公开证据。
-  npu: 无板载 NPU；官方定位是靠 PCIe Gen4 x16 插独显/AI 加速卡
-  note: Mini-ITX 工作站定位（双 DDR4 ECC 最高 64GB、BMC），AI 要靠外接 PCIe 卡——但目前没有 RISC-V 上可用的公开 GPU/NPU 驱动栈证据。
-  checked: '2026-11-01'
+  - item: tt-metal (Tenstorrent Wormhole)
+    state: works
+    evidence:
+    - https://www.openkylin.top/news/4276-cn.html
+    - https://github.com/tenstorrent/tt-metal/blob/main/INSTALLING.md
+    note: 上游 INSTALLING.md 的「riscv64 hosts (experimental)」节在 UltraRISC UR-CP100（openKylin 2.0 / gcc 14，即 DP1000 的 CPU 核）上验证；openKylin 社区公布 tt-metalium-validation-smoke 1939 项、tt-nn-validation-basic 636 项测试全过，ttnn 算子结果与 x86_64 逐位一致；Wormhole n150（12GB GDDR6）/ n300（24GB GDDR6）为 PCIe 加速卡，主机侧 dispatch 延迟约为桌面 x86 的 4 倍。
+  npu: 无板载 NPU；官方定位是靠 PCIe Gen4 x16 插独显/AI 加速卡，2026-12 起有 Tenstorrent Wormhole 加速卡的公开验证（tt-metal）
+  note: Mini-ITX 工作站定位（双 DDR4 ECC 最高 64GB、BMC），AI 靠外接 PCIe 卡：openKylin 社区 2026-12-18 公告 tt-metal 完成 RISC-V 64 主机适配并在 UR-DP1000 上验证 Wormhole 加速卡；GPU 驱动栈仍无公开可用证据。
+  checked: '2026-12-27'
   order: 10
 - board: pioneer
   board_name: Milk-V Pioneer（SG2042 服务器向）
