@@ -228,7 +228,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    note: SpacemiT ships a prebuilt spacemit-llama.cpp.riscv64 (now 0.0.9) with the model library on archive.spacemit.com; Bit-Brick's docs show llama-cli/llama-server usage.
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
+    note: "SpacemiT ships a prebuilt spacemit-llama.cpp.riscv64: the latest GitHub release is v0.2.8 (2026-12-25, riscv64 and ohos packages) and archive.spacemit.com has 0.2.6+20261215; it works with the model library on archive.spacemit.com, and Bit-Brick's docs show llama-cli/llama-server usage. v0.2.7 (12-18) added Qwen4 support; v0.2.8 integrates SpacemiT EP 2.1.0-a4 (ONNX Runtime 1.31.1) — per the vendor, vision encoding latency on K3 drops by up to 48.6% and ASR audio encoding by 19.2%–44.6%."
   - item: onnxruntime
     state: works
     evidence:
@@ -269,7 +270,7 @@ items:
     note: Upstream INSTALLING.md now has a "riscv64 hosts (experimental)" section, and SpacemiT K3 (openKylin 3.0 / gcc 15) is one of the validated boards; the openKylin community ran Qwen2.5-1.5B-Instruct end to end on K3 with a Wormhole n150. Note that K3's device tree does not declare dma-coherent, so Tensor.cpu() blocks under fast dispatch — set TT_METAL_SLOW_DISPATCH_MODE=1 to read over MMIO (upstream issue #65283). There is no prebuilt SFPI for riscv64 (the first build compiles it, about 10 CPU hours) and PyPI has no riscv64 torch wheels.
   npu: K3 leans on CPU+AI cores (SpacemiT IME extensions) with no standalone general-purpose NPU programming model; acceleration goes through SpacemiT's proprietary instructions and AI SDK
   note: 'Currently the most complete AI software stack among RISC-V SBCs: upstream llama.cpp ships its kernels directly.'
-  checked: '2026-12-27'
+  checked: '2026-12-29'
   order: 6
 - board: a210
   board_name: Zhihe A210 (XuanTie MelonPi dev board)
@@ -535,7 +536,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    note: SpacemiT's prebuilt spacemit-llama.cpp.riscv64.0.0.4+ (0.0.9 on the archive) supports llama-cli / llama-server / an OpenAI-compatible API.
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
+    note: "SpacemiT's prebuilt spacemit-llama.cpp.riscv64 (latest GitHub release v0.2.8; 0.2.6+20261215 on the archive) supports llama-cli / llama-server / an OpenAI-compatible API."
   - item: onnxruntime
     state: works
     evidence:
@@ -570,7 +572,7 @@ items:
     note: SpacemiT's AI artifact repository (ModelZoo/llama.cpp/localai/dify) is ready to use.
   npu: No standalone NPU; AI runs on the X60's vector/AI extensions plus the proprietary AI SDK
   note: 'The current poster board for "LLMs that just run": upstream llama.cpp, vendor prebuilt packages and Bianbu are all in place.'
-  checked: '2026-11-01'
+  checked: '2026-12-29'
   order: 13
 - board: milkv-duo
   board_name: Milk-V Duo series (Duo / Duo 256M / Duo S)

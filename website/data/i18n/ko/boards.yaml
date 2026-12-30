@@ -767,6 +767,8 @@ items:
   downloads:
   - label: K230 Linux SDK 일일 빌드 이미지
     url: https://download.kendryte.com/k230/release/linux_sdk_images/daily_build/
+  - label: K230 Linux SDK v1.6 이미지 (CanMV-K230, Buildroot sdcard)
+    url: https://download.kendryte.com/k230/release/linux_sdk_images/v1.6/k230_canmv_defconfig/
   - label: CanMV(MicroPython) 펌웨어 Releases
     url: https://github.com/kendryte/canmv_k230/releases
   - label: K230 Linux SDK 소스
@@ -798,11 +800,12 @@ items:
   - en
   note: CanMV(MicroPython 펌웨어)가 출하량이 가장 많고 자료도 가장 많습니다. Linux 쪽은 공식적으로 Buildroot를 밀고, Apache NuttX에는 CanMV-K230 보드 지원이 따로 있습니다(배포판 아님). RuyiSDK 지원 매트릭스에 CanMV K230(D)이 올라 있어 ruyi device provision으로 이미지를
     받을 수 있습니다.
-  checked: '2026-11-01'
+  checked: '2026-12-30'
   order: 8
   feature: false
   sources:
   - https://download.kendryte.com/k230/release/linux_sdk_images/daily_build/
+  - https://download.kendryte.com/k230/release/linux_sdk_images/v1.6/k230_canmv_defconfig/
   - https://github.com/kendryte/canmv_k230/releases
   - https://github.com/kendryte/k230_linux_sdk
   - https://www.kendryte.com/k230_canmv/zh/main/index.html
@@ -812,6 +815,7 @@ items:
   - https://matrix.ruyisdk.org/reports/K230/Debian/README/
   - https://matrix.ruyisdk.org/reports/K230/Fedora/README/
   - https://matrix.ruyisdk.org/reports/K230/Ubuntu/README/
+  - https://matrix.ruyisdk.org/reports/K230/BuildRoot/README/
   - https://matrix.ruyisdk.org/
 - id: megrez
   name: Milk-V Megrez(ESWIN EIC7700X)

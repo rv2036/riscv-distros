@@ -1254,8 +1254,8 @@ items:
   based_on: Независимый
   audience: recommended
   versions:
-  - Tumbleweed (rolling, текущий ISO Snapshot20261203)
-  - MicroOS 16.0.0 (riscv64, Snapshot20261203)
+  - Tumbleweed (rolling, текущий ISO Snapshot20261217)
+  - MicroOS 16.0.0 (riscv64, Snapshot20261217)
   boards:
   - board: qemu
     level: official
@@ -1322,7 +1322,7 @@ items:
   - en
   derivatives: []
   note: MicroOS — вариант riscv64 того же проекта (есть образ kvm-and-xen qcow2), не считается downstream-производным.
-  checked: '2026-12-19'
+  checked: '2026-12-30'
   order: 13
   feature: false
   sources:

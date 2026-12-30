@@ -229,7 +229,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    note: SpacemiT 提供预编译 spacemit-llama.cpp.riscv64（已到 0.0.9），配 archive.spacemit.com 模型库；Bit-Brick 文档给出 llama-cli/llama-server 用法。
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
+    note: "SpacemiT 提供预编译 spacemit-llama.cpp.riscv64：GitHub release 最新 v0.2.8（2026-12-25，riscv64 与 ohos 两个包），archive.spacemit.com 上最新 0.2.6+20261215；配 archive.spacemit.com 模型库，Bit-Brick 文档给出 llama-cli/llama-server 用法。v0.2.7（12-18）新增 Qwen4 支持，v0.2.8 集成 SpacemiT EP 2.1.0-a4（ONNX Runtime 1.31.1），厂商公布 K3 上视觉编码延迟最高降 48.6%、ASR 音频编码降 19.2%–44.6%。"
   - item: onnxruntime
     state: works
     evidence:
@@ -270,7 +271,7 @@ items:
     note: 上游 INSTALLING.md 已设「riscv64 hosts (experimental)」一节，验证板之一即 SpacemiT K3（openKylin 3.0 / gcc 15）；openKylin 社区在 K3 配 Wormhole n150 上跑通 Qwen2.5-1.5B-Instruct 端到端推理。注意 K3 的设备树未声明 dma-coherent，fast dispatch 下 Tensor.cpu() 会阻塞，需设 TT_METAL_SLOW_DISPATCH_MODE=1 走 MMIO（上游 #65283 在修）；riscv64 无预编译 SFPI，首次构建要自建（约 10 CPU 小时），PyPI 也没有 riscv64 的 torch 轮子。
   npu: K3 主打 CPU+AI 核（SpacemiT IME 扩展），无独立通用 NPU 编程模型；加速走 SpacemiT 私有指令与 AI SDK
   note: 目前 RISC-V SBC 里 AI 软件栈最完整的一档：上游 llama.cpp 直接内置其 kernel。
-  checked: '2026-12-27'
+  checked: '2026-12-29'
   order: 6
 - board: a210
   board_name: 知合计算 A210（玄铁 MelonPi 开发板）
@@ -536,7 +537,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    note: SpacemiT 预编译 spacemit-llama.cpp.riscv64.0.0.4+（archive 上已到 0.0.9），支持 llama-cli / llama-server / OpenAI 兼容 API。
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
+    note: "SpacemiT 预编译 spacemit-llama.cpp.riscv64（GitHub release 最新 v0.2.8，archive 上为 0.2.6+20261215），支持 llama-cli / llama-server / OpenAI 兼容 API。"
   - item: onnxruntime
     state: works
     evidence:
@@ -571,7 +573,7 @@ items:
     note: SpacemiT AI 制品库（ModelZoo/llama.cpp/localai/dify）可直接取用。
   npu: 无独立 NPU；AI 走 SpacemiT X60 的向量/AI 扩展与私有 AI SDK
   note: 当前「开了就能跑 LLM」的代表板：上游 llama.cpp + 厂商预编译包 + Bianbu 三者齐备。
-  checked: '2026-11-01'
+  checked: '2026-12-29'
   order: 13
 - board: milkv-duo
   board_name: Milk-V Duo 系列（Duo / Duo 256M / Duo S）
