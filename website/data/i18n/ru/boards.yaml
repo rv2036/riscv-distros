@@ -1109,7 +1109,7 @@ items:
     note: Предоставляется через Armbian (не официально от Canonical)
   - distro: fedora
     level: community
-    note: Сторонние образы, указанные на странице документации Banana Pi; образ Fedora 42 Minimal, проверенный RuyiSDK 2026-12-16, взят у Fedora-V Force и в основном работоспособен
+    note: Сторонние образы, указанные на странице документации Banana Pi; RuyiSDK проверил Fedora 42 Workstation (GNOME) и Fedora 41 Xfce от Fedora-V Force — рабочий стол работает (2026-12-30, good), Fedora 42 Minimal — в основном работоспособен (2026-12-16)
   - distro: opensuse
     level: community
     note: То же, сторонние образы
@@ -1160,7 +1160,7 @@ items:
   - en
   note: K1 — один из чипов для высокопроизводительных RISC-V SBC с наибольшими поставками в 2024–2025 гг.; у BPI-F3 самая пёстрая экосистема (официальный Bianbu + образы сообщества Armbian/Fedora/openSUSE/Arch/Gentoo).
     BPI-F3 также включён в матрицу поддержки RuyiSDK.
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 12
   feature: false
   sources:
@@ -1176,6 +1176,8 @@ items:
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openEuler/README/
   - https://matrix.ruyisdk.org/
 - id: orangepi-rv2

@@ -273,7 +273,8 @@ items:
     note: Запись SpacemiT M1/K1 официально поддерживается (включая Orange Pi RV 2, BPI-F3, Milk-V Jupiter)
   - board: bpi-f3
     level: official
-    note: Официальная поддержка SpacemiT M1/K1 (Banana Pi BPI-F3); образ, проверенный RuyiSDK 2026-12-16, — Fedora 42 Minimal от Fedora-V Force, в основном работоспособен (не образ Fedora SIG)
+    note: 'Официальная поддержка SpacemiT M1/K1 (Banana Pi BPI-F3); RuyiSDK проверил образы Fedora-V Force: Fedora 42 Workstation (GNOME) и Fedora 41 Xfce — рабочий стол работает (2026-12-30, good), Fedora
+      42 Minimal — в основном работоспособен (2026-12-16); это не образы Fedora SIG'
   - board: jupiter2
     level: official
     note: ''
@@ -314,7 +315,7 @@ items:
   - Fedora Remix for RISC-V
   note: У Fedora есть официальный SIG RISC-V с непрерывными сборками, но riscv64 по-прежнему помечен как «not officially supported», а образы публикуются в канале alt. В повседневной работе это не мешает,
     однако уровень поддержки не тот же, что у Debian или Ubuntu.
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 3
   feature: true
   sources:
@@ -325,6 +326,8 @@ items:
   - https://fedoraproject.org/wiki/Architectures/RISC-V
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Fedora/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/K230/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Fedora/README/
@@ -851,12 +854,13 @@ items:
   upstream_note: 'Дистрибутив с downstream-кастомизацией: общественная версия deepin наследует пакеты Debian и добавляет собственные репозитории и систему пакетов Linglong; RISC-V поддерживается SIG deepin-ports,
     официально помечен как «технический предпросмотр».'
   kind: distro
-  based_on: На базе Debian + собственные репозитории deepin (deepin 25 «crimson»); ядро по платам 6.6/6.12/6.16, для DP1000 используется mainline-ядро
+  based_on: На базе Debian + собственные репозитории deepin (deepin 27); универсальный ISO — с двумя ядрами 6.6.166 / 6.18.70, образы deepin-ports по платам — 6.6/6.12/6.16, для DP1000 используется mainline-ядро
   audience: advanced
   versions:
+  - deepin 27.0.0 (универсальный ISO для RISC-V, технический предпросмотр, 2026-12-29)
   - deepin 25.3.0 (универсальный ISO для RISC-V, 2026-11-11)
   - deepin 25 crimson preview (образы по платам, последний для K3 2026-05-22)
-  - deepin next-crimson preview（K3，2026-09-14）
+  - deepin next-crimson preview (K3, 2026-09-14)
   boards:
   - board: bpi-f3
     level: community
@@ -906,17 +910,17 @@ items:
   downloads:
   - label: Официальная страница загрузки (технический предпросмотр RISC-V)
     url: https://www.deepin.org/zh/download/
-  - label: Универсальный ISO deepin 25.3.0 RISC-V
-    url: https://cdimage.deepin.com/releases/25.3.0/riscv64/deepin-desktop-community-25.3.0-riscv64.iso
+  - label: Универсальный ISO deepin 27.0.0 RISC-V (технический предпросмотр)
+    url: https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
   - label: Список образов deepin-ports RISC-V (tar.xz по платам)
     url: https://deepin-community.github.io/sig-deepin-ports/images/riscv64
   guides:
-  - label: Руководство по установке deepin 25
-    url: https://www.deepin.org/zh/deepin-25-installation/
+  - label: Руководство по установке deepin 27
+    url: https://www.deepin.org/zh/deepin-27-installation/
     type: doc
     lang: zh
-  - label: deepin 25 Installation Guide (English)
-    url: https://www.deepin.org/en/deepin-25-installation/
+  - label: deepin 27 Installation Guide (English)
+    url: https://www.deepin.org/en/deepin-27-installation/
     type: doc
     lang: en
   - label: Матрица поддержки устройств deepin-ports (RISC-V)
@@ -927,8 +931,8 @@ items:
     url: https://www.deepin.org/en/dp1000
     type: doc
     lang: zh
-  - label: Примечания к выпуску deepin 25.3.0
-    url: https://www.deepin.org/zh/deepin-25-3-release
+  - label: Примечания к выпуску deepin 27.0.0
+    url: https://www.deepin.org/zh/deepin-27-0-0-release
     type: doc
     lang: zh
   gotchas:
@@ -944,7 +948,7 @@ items:
   - UnionTech UOS
   note: 'Самый красивый по оформлению рабочего стола китайский дистрибутив, но ветка RISC-V — это общественный предпросмотр с tar.xz по платам: подходит для оценки/первого знакомства, не рекомендуется как
     единственная повседневная система.'
-  checked: '2026-11-13'
+  checked: '2026-12-31'
   order: 9
   feature: true
   sources:
@@ -956,6 +960,11 @@ items:
   - https://www.deepin.org/en/deepin-25-installation/
   - https://deepin-community.github.io/sig-deepin-ports/matrix/riscv64
   - https://www.deepin.org/en/dp1000
+  - https://www.deepin.org/zh/deepin-27-0-0-release/
+  - https://www.deepin.org/en/deepin-27-0-0-release/
+  - https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
+  - https://www.deepin.org/zh/deepin-27-installation/
+  - https://www.deepin.org/en/deepin-27-installation/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Deepin/README/
   - https://matrix.ruyisdk.org/reports/Mars/Deepin/README/

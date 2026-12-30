@@ -268,7 +268,7 @@ items:
     note: SpacemiT M1/K1 条目官方支持（含 Orange Pi RV 2、BPI-F3、Milk-V Jupiter）
   - board: bpi-f3
     level: official
-    note: SpacemiT M1/K1 条目官方支持（Banana Pi BPI-F3）；RuyiSDK 2026-12-16 实测的是 Fedora-V Force 的 Fedora 42 Minimal 镜像，基本可用（非 Fedora 官方 SIG 镜像）
+    note: SpacemiT M1/K1 条目官方支持（Banana Pi BPI-F3）；RuyiSDK 实测 Fedora-V Force 镜像：Fedora 42 Workstation（GNOME）与 Fedora 41 Xfce 可进桌面（2026-12-30，good），Fedora 42 Minimal 基本可用（2026-12-16）；非 Fedora 官方 SIG 镜像
   - board: jupiter2
     level: official
     note: ''
@@ -306,7 +306,7 @@ items:
   - Fedora-V Force (FVF)
   - Fedora Remix for RISC-V
   note: Fedora 有官方 RISC-V SIG 与持续构建，但官方至今把 riscv64 写作「not officially supported」，镜像走 alt 通道。日常使用没问题，只是它的「官方支持」等级与 Debian、Ubuntu 不同级。
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 3
   feature: true
   sources:
@@ -317,6 +317,8 @@ items:
   - https://fedoraproject.org/wiki/Architectures/RISC-V
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Fedora/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/K230/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Fedora/README/
@@ -827,9 +829,10 @@ items:
   upstream: downstream
   upstream_note: 下游定制发行版：deepin（深度）社区版继承 Debian 软件包并叠加自有仓库与玲珑包体系；RISC-V 由 deepin-ports SIG 维护，官方标注为『技术预览』。
   kind: distro
-  based_on: Debian 系 + deepin 自有仓库（deepin 25『crimson』）；内核按板卡 6.6/6.12/6.16，DP1000 用主线内核
+  based_on: Debian 系 + deepin 自有仓库（deepin 27）；通用 ISO 用 6.6.166 / 6.18.70 双内核，deepin-ports 按板卡镜像内核 6.6/6.12/6.16，DP1000 用主线内核
   audience: advanced
   versions:
+  - deepin 27.0.0（RISC-V 通用 ISO，技术预览，2026-12-29）
   - deepin 25.3.0（RISC-V 通用 ISO，2026-11-11）
   - deepin 25 crimson preview（按板卡镜像，K3 最新 2026-05-22）
   - deepin next-crimson preview（K3，2026-09-14）
@@ -882,17 +885,17 @@ items:
   downloads:
   - label: 官方下载页（RISC-V 技术预览）
     url: https://www.deepin.org/zh/download/
-  - label: deepin 25.3.0 RISC-V 通用 ISO
-    url: https://cdimage.deepin.com/releases/25.3.0/riscv64/deepin-desktop-community-25.3.0-riscv64.iso
+  - label: deepin 27.0.0 RISC-V 通用 ISO（技术预览）
+    url: https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
   - label: deepin-ports RISC-V 镜像列表（按板卡 tar.xz）
     url: https://deepin-community.github.io/sig-deepin-ports/images/riscv64
   guides:
-  - label: deepin 25 安装指南
-    url: https://www.deepin.org/zh/deepin-25-installation/
+  - label: deepin 27 安装指南
+    url: https://www.deepin.org/zh/deepin-27-installation/
     type: doc
     lang: zh
-  - label: deepin 25 Installation Guide (English)
-    url: https://www.deepin.org/en/deepin-25-installation/
+  - label: deepin 27 Installation Guide (English)
+    url: https://www.deepin.org/en/deepin-27-installation/
     type: doc
     lang: en
   - label: deepin-ports 设备支持矩阵（RISC-V）
@@ -903,8 +906,8 @@ items:
     url: https://www.deepin.org/en/dp1000
     type: doc
     lang: zh
-  - label: deepin 25.3.0 版本发行注记
-    url: https://www.deepin.org/zh/deepin-25-3-release
+  - label: deepin 27.0.0 版本发行注记
+    url: https://www.deepin.org/zh/deepin-27-0-0-release
     type: doc
     lang: zh
   gotchas:
@@ -919,7 +922,7 @@ items:
   derivatives:
   - 统信 UOS
   note: 桌面做得最漂亮的国产发行版，但 RISC-V 分支是社区预览性质、按板卡发 tar.xz，适合评估/尝鲜，不建议作为唯一日常系统。
-  checked: '2026-11-13'
+  checked: '2026-12-31'
   order: 9
   feature: true
   sources:
@@ -931,6 +934,11 @@ items:
   - https://www.deepin.org/en/deepin-25-installation/
   - https://deepin-community.github.io/sig-deepin-ports/matrix/riscv64
   - https://www.deepin.org/en/dp1000
+  - https://www.deepin.org/zh/deepin-27-0-0-release/
+  - https://www.deepin.org/en/deepin-27-0-0-release/
+  - https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
+  - https://www.deepin.org/zh/deepin-27-installation/
+  - https://www.deepin.org/en/deepin-27-installation/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Deepin/README/
   - https://matrix.ruyisdk.org/reports/Mars/Deepin/README/

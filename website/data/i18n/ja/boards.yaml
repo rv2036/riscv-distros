@@ -1089,7 +1089,7 @@ items:
     note: Armbian 経由で提供（Canonical 公式ではありません）
   - distro: fedora
     level: community
-    note: Banana Pi のドキュメントページに掲載されたサードパーティイメージ。RuyiSDK が 2026-12-16 に実測した Fedora 42 Minimal イメージは Fedora-V Force 製で、基本利用可
+    note: Banana Pi のドキュメントページに掲載されたサードパーティイメージ。RuyiSDK が実測した Fedora-V Force の Fedora 42 Workstation（GNOME）と Fedora 41 Xfce はデスクトップ起動可（2026-12-30、good）、Fedora 42 Minimal は基本利用可（2026-12-16）
   - distro: opensuse
     level: community
     note: 同上、サードパーティイメージ
@@ -1139,7 +1139,7 @@ items:
   - zh
   - en
   note: K1 は 2024〜2025 年で最も出荷された高性能 RISC-V SBC チップのひとつで、BPI-F3 はエコシステムが最も雑多です（公式 Bianbu に加え、コミュニティの Armbian/Fedora/openSUSE/Arch/Gentoo にもイメージがあります）。RuyiSDK サポートマトリクスにも BPI-F3 が収録されています。
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 12
   feature: false
   sources:
@@ -1155,6 +1155,8 @@ items:
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openEuler/README/
   - https://matrix.ruyisdk.org/
 - id: orangepi-rv2

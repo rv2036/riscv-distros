@@ -1087,7 +1087,7 @@ items:
     note: 经 Armbian 提供（非 Canonical 官方）
   - distro: fedora
     level: community
-    note: Banana Pi 文档页挂出的第三方镜像；RuyiSDK 2026-12-16 实测的 Fedora 42 Minimal 镜像出自 Fedora-V Force，基本可用
+    note: Banana Pi 文档页挂出的第三方镜像；RuyiSDK 实测 Fedora-V Force 的 Fedora 42 Workstation（GNOME）与 Fedora 41 Xfce 可进桌面（2026-12-30，good），Fedora 42 Minimal 基本可用（2026-12-16）
   - distro: opensuse
     level: community
     note: 同上，第三方镜像
@@ -1137,7 +1137,7 @@ items:
   - zh
   - en
   note: K1 是 2024-2025 出货量最大的高性能 RISC-V SBC 芯片之一，BPI-F3 生态最杂（官方 Bianbu + 社区 Armbian/Fedora/openSUSE/Arch/Gentoo 都有镜像）。RuyiSDK 支持矩阵也收录了 BPI-F3。
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 12
   feature: false
   sources:
@@ -1153,6 +1153,8 @@ items:
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openEuler/README/
   - https://matrix.ruyisdk.org/
 - id: orangepi-rv2

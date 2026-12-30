@@ -271,7 +271,8 @@ items:
     note: Officially supported under the SpacemiT M1/K1 entry (covers Orange Pi RV 2, BPI-F3, Milk-V Jupiter)
   - board: bpi-f3
     level: official
-    note: Officially supported under the SpacemiT M1/K1 entry (Banana Pi BPI-F3); the image RuyiSDK tested on 2026-12-16 is Fedora-V Force's Fedora 42 Minimal, basically usable (not a Fedora SIG image)
+    note: 'Officially supported under the SpacemiT M1/K1 entry (Banana Pi BPI-F3); RuyiSDK tested Fedora-V Force images: Fedora 42 Workstation (GNOME) and Fedora 41 Xfce reach the desktop (2026-12-30, good),
+      Fedora 42 Minimal is basically usable (2026-12-16); not Fedora SIG images'
   - board: jupiter2
     level: official
     note: ''
@@ -311,7 +312,7 @@ items:
   - Fedora Remix for RISC-V
   note: Fedora runs an official RISC-V SIG with continuous builds, but the project still labels riscv64 "not officially supported" and ships images through the alt channel. It works fine day to day; its
     support level is simply not the same as Debian or Ubuntu.
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 3
   feature: true
   sources:
@@ -322,6 +323,8 @@ items:
   - https://fedoraproject.org/wiki/Architectures/RISC-V
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Fedora/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/K230/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Fedora/README/
@@ -846,9 +849,10 @@ items:
   upstream_note: 'Downstream vendor distro: the deepin community edition inherits Debian packages and adds its own repos and the linglong package format; RISC-V is maintained by the deepin-ports SIG and
     officially marked as a technical preview.'
   kind: distro
-  based_on: Debian-based + deepin's own repos (deepin 25 "crimson"); kernel 6.6/6.12/6.16 depending on board, mainline kernel on DP1000
+  based_on: Debian-based + deepin's own repos (deepin 27); the generic ISO ships 6.6.166 / 6.18.70 kernels, deepin-ports per-board images use 6.6/6.12/6.16, mainline kernel on DP1000
   audience: advanced
   versions:
+  - deepin 27.0.0 (generic RISC-V ISO, technical preview, 2026-12-29)
   - deepin 25.3.0 (generic RISC-V ISO, 2026-11-11)
   - deepin 25 crimson preview (per-board images, newest K3 build 2026-05-22)
   - deepin next-crimson preview (K3, 2026-09-14)
@@ -901,17 +905,17 @@ items:
   downloads:
   - label: Official download page (RISC-V technical preview)
     url: https://www.deepin.org/zh/download/
-  - label: deepin 25.3.0 generic RISC-V ISO
-    url: https://cdimage.deepin.com/releases/25.3.0/riscv64/deepin-desktop-community-25.3.0-riscv64.iso
+  - label: deepin 27.0.0 generic RISC-V ISO (technical preview)
+    url: https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
   - label: deepin-ports RISC-V image list (per-board tar.xz)
     url: https://deepin-community.github.io/sig-deepin-ports/images/riscv64
   guides:
-  - label: deepin 25 installation guide
-    url: https://www.deepin.org/zh/deepin-25-installation/
+  - label: deepin 27 installation guide
+    url: https://www.deepin.org/zh/deepin-27-installation/
     type: doc
     lang: zh
-  - label: deepin 25 Installation Guide (English)
-    url: https://www.deepin.org/en/deepin-25-installation/
+  - label: deepin 27 Installation Guide (English)
+    url: https://www.deepin.org/en/deepin-27-installation/
     type: doc
     lang: en
   - label: deepin-ports device support matrix (RISC-V)
@@ -922,8 +926,8 @@ items:
     url: https://www.deepin.org/en/dp1000
     type: doc
     lang: zh
-  - label: deepin 25.3.0 release notes
-    url: https://www.deepin.org/zh/deepin-25-3-release
+  - label: deepin 27.0.0 release notes
+    url: https://www.deepin.org/zh/deepin-27-0-0-release
     type: doc
     lang: zh
   gotchas:
@@ -938,7 +942,7 @@ items:
   derivatives:
   - UnionTech UOS
   note: The best-looking domestic desktop distro, but its RISC-V branch is a community preview shipped as per-board tar.xz files — fine for evaluation, not recommended as your only daily system.
-  checked: '2026-11-13'
+  checked: '2026-12-31'
   order: 9
   feature: true
   sources:
@@ -950,6 +954,11 @@ items:
   - https://www.deepin.org/en/deepin-25-installation/
   - https://deepin-community.github.io/sig-deepin-ports/matrix/riscv64
   - https://www.deepin.org/en/dp1000
+  - https://www.deepin.org/zh/deepin-27-0-0-release/
+  - https://www.deepin.org/en/deepin-27-0-0-release/
+  - https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
+  - https://www.deepin.org/zh/deepin-27-installation/
+  - https://www.deepin.org/en/deepin-27-installation/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Deepin/README/
   - https://matrix.ruyisdk.org/reports/Mars/Deepin/README/

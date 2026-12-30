@@ -1,11 +1,11 @@
 # RuyiSDK 支持矩阵（自动生成，勿手改）
 # 来源：https://github.com/ruyisdk/support-matrix → https://matrix.ruyisdk.org
-# 生成于 2026-12-30
+# 生成于 2026-12-31
 
 source:
   site: "https://matrix.ruyisdk.org"
   repo: "https://github.com/ruyisdk/support-matrix"
-  fetched_at: "2026-12-30"
+  fetched_at: "2026-12-31"
   note: "RuyiSDK 官方测试矩阵：逐板逐系统在真机上的实测报告"
 
 # status 枚举（取自仓库 CONTRIBUTING.md）
@@ -186,8 +186,18 @@ items:
     distro: fedora
     distro_name: "Fedora"
     status: basic
-    last_update: "2026-12-16"
+    last_update: "2026-12-30"
     reports:
+      - ver: "42"
+        var: "Workstation"
+        status: "good"
+        date: "2026-12-30"
+        url: "https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/"
+      - ver: "41"
+        var: "Xfce Desktop"
+        status: "good"
+        date: "2026-12-30"
+        url: "https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/"
       - ver: "42"
         var: "minimal"
         status: "basic"
@@ -222,12 +232,12 @@ items:
     distro: openwrt
     distro_name: "OpenWrt"
     status: basic
-    last_update: "2024-10-31"
+    last_update: "2026-12-30"
     reports:
-      - ver: "23.05.2"
+      - ver: "SNAPSHOT r39914-218fac3ebf"
         var: ""
         status: "basic"
-        date: "2024-10-31"
+        date: "2026-12-30"
         url: "https://matrix.ruyisdk.org/reports/BPI-F3/OpenWrt/README/"
   - board: bpi-f3
     board_name: "Banana Pi BPI-F3"

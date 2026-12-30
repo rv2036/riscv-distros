@@ -1106,7 +1106,7 @@ items:
     note: Provided via Armbian (not Canonical official)
   - distro: fedora
     level: community
-    note: A third-party image linked from the Banana Pi docs; the Fedora 42 Minimal image tested by RuyiSDK on 2026-12-16 comes from Fedora-V Force and is basically usable
+    note: A third-party image linked from the Banana Pi docs; RuyiSDK tested Fedora-V Force's Fedora 42 Workstation (GNOME) and Fedora 41 Xfce, both reach the desktop (2026-12-30, good); Fedora 42 Minimal is basically usable (2026-12-16)
   - distro: opensuse
     level: community
     note: As above, a third-party image
@@ -1157,7 +1157,7 @@ items:
   - en
   note: K1 was one of the highest-volume high-performance RISC-V SBC chips in 2024-2025, and the BPI-F3 has the most varied ecosystem (official Bianbu plus community Armbian/Fedora/openSUSE/Arch/Gentoo
     images). The RuyiSDK support matrix covers the BPI-F3 too.
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 12
   feature: false
   sources:
@@ -1173,6 +1173,8 @@ items:
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openEuler/README/
   - https://matrix.ruyisdk.org/
 - id: orangepi-rv2

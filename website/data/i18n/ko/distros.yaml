@@ -269,7 +269,8 @@ items:
     note: SpacemiT M1/K1 항목이 공식 지원입니다(Orange Pi RV 2, BPI-F3, Milk-V Jupiter 포함).
   - board: bpi-f3
     level: official
-    note: SpacemiT M1/K1 항목이 공식 지원입니다(Banana Pi BPI-F3). RuyiSDK가 2026-12-16에 실측한 것은 Fedora-V Force의 Fedora 42 Minimal 이미지로 기본 사용 가능(공식 Fedora SIG 이미지는 아님).
+    note: 'SpacemiT M1/K1 항목이 공식 지원입니다(Banana Pi BPI-F3). RuyiSDK가 실측한 Fedora-V Force 이미지: Fedora 42 Workstation(GNOME)과 Fedora 41 Xfce는 데스크톱 진입 가능(2026-12-30, good), Fedora 42 Minimal은 기본 사용 가능(2026-12-16).
+      공식 Fedora SIG 이미지는 아님.'
   - board: jupiter2
     level: official
     note: ''
@@ -307,7 +308,7 @@ items:
   - Fedora-V Force (FVF)
   - Fedora Remix for RISC-V
   note: Fedora에는 공식 RISC-V SIG와 지속 빌드가 있지만 riscv64는 여전히 "not officially supported"로 표기되고 이미지는 alt 채널로 배포됩니다. 일상 사용에는 문제가 없지만 공식 지원 등급은 Debian이나 Ubuntu와 같지 않습니다.
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 3
   feature: true
   sources:
@@ -318,6 +319,8 @@ items:
   - https://fedoraproject.org/wiki/Architectures/RISC-V
   - https://matrix.ruyisdk.org/reports/Bit-Brick_K1/Fedora/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/K230/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheeCluster4A/Fedora/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Fedora/README/
@@ -829,9 +832,10 @@ items:
   upstream: downstream
   upstream_note: 다운스트림 맞춤 배포판입니다. deepin 커뮤니티판이 Debian 패키지를 이어받고 자체 저장소와 Linglong 패키지 체계를 얹습니다. RISC-V는 deepin-ports SIG가 유지하며 공식 표기는 ‘기술 프리뷰’입니다.
   kind: distro
-  based_on: Debian 계열 + deepin 자체 저장소(deepin 25 ‘crimson’). 커널은 보드별 6.6/6.12/6.16, DP1000은 메인라인 커널
+  based_on: Debian 계열 + deepin 자체 저장소(deepin 27). 범용 ISO는 6.6.166 / 6.18.70 듀얼 커널, deepin-ports 보드별 이미지는 6.6/6.12/6.16, DP1000은 메인라인 커널
   audience: advanced
   versions:
+  - deepin 27.0.0(RISC-V 범용 ISO, 기술 프리뷰, 2026-12-29)
   - deepin 25.3.0(RISC-V 범용 ISO, 2026-11-11)
   - deepin 25 crimson preview(보드별 이미지, K3 최신 2026-05-22)
   - deepin next-crimson preview(K3, 2026-09-14)
@@ -884,17 +888,17 @@ items:
   downloads:
   - label: 공식 다운로드 페이지 (RISC-V 기술 프리뷰)
     url: https://www.deepin.org/zh/download/
-  - label: deepin 25.3.0 RISC-V 범용 ISO
-    url: https://cdimage.deepin.com/releases/25.3.0/riscv64/deepin-desktop-community-25.3.0-riscv64.iso
+  - label: deepin 27.0.0 RISC-V 범용 ISO(기술 프리뷰)
+    url: https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
   - label: deepin-ports RISC-V 이미지 목록 (보드별 tar.xz)
     url: https://deepin-community.github.io/sig-deepin-ports/images/riscv64
   guides:
-  - label: deepin 25 설치 가이드
-    url: https://www.deepin.org/zh/deepin-25-installation/
+  - label: deepin 27 설치 가이드
+    url: https://www.deepin.org/zh/deepin-27-installation/
     type: doc
     lang: zh
-  - label: deepin 25 Installation Guide (English)
-    url: https://www.deepin.org/en/deepin-25-installation/
+  - label: deepin 27 Installation Guide (English)
+    url: https://www.deepin.org/en/deepin-27-installation/
     type: doc
     lang: en
   - label: deepin-ports 기기 지원 매트릭스 (RISC-V)
@@ -905,8 +909,8 @@ items:
     url: https://www.deepin.org/en/dp1000
     type: doc
     lang: zh
-  - label: deepin 25.3.0 릴리스 노트
-    url: https://www.deepin.org/zh/deepin-25-3-release
+  - label: deepin 27.0.0 릴리스 노트
+    url: https://www.deepin.org/zh/deepin-27-0-0-release
     type: doc
     lang: zh
   gotchas:
@@ -921,7 +925,7 @@ items:
   derivatives:
   - 통신 UOS
   note: 데스크톱이 가장 예쁜 중국산 배포판이지만 RISC-V 갈래는 커뮤니티 프리뷰 성격에 보드별 tar.xz 배포라, 평가·체험용으로 맞고 유일한 일상 시스템으로는 권하지 않습니다.
-  checked: '2026-11-13'
+  checked: '2026-12-31'
   order: 9
   feature: true
   sources:
@@ -933,6 +937,11 @@ items:
   - https://www.deepin.org/en/deepin-25-installation/
   - https://deepin-community.github.io/sig-deepin-ports/matrix/riscv64
   - https://www.deepin.org/en/dp1000
+  - https://www.deepin.org/zh/deepin-27-0-0-release/
+  - https://www.deepin.org/en/deepin-27-0-0-release/
+  - https://cdimage.deepin.com/releases/27.0.0/riscv64/deepin-desktop-community-27.0.0-riscv64.iso
+  - https://www.deepin.org/zh/deepin-27-installation/
+  - https://www.deepin.org/en/deepin-27-installation/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/LicheePi4A/Deepin/README/
   - https://matrix.ruyisdk.org/reports/Mars/Deepin/README/
