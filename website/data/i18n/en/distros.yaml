@@ -528,8 +528,9 @@ items:
   versions:
   - Bianbu 2.3.5 (K1, Ubuntu 24.04 base, built 2026-06 / uploaded 2026-08-27)
   - Bianbu 3.0.1 (K1, Ubuntu 25.04 base, 2025-08-15)
-  - Bianbu 4.0.9 (K3, Ubuntu 26.04 base, built 2026-12-03; currently LXQt / Minimal only)
-  - Bianbu 4.0.8 (K3, previous release, built 2026-10-22; includes UEFI variants)
+  - Bianbu 4.0.10 (K3, Ubuntu 26.04 base, built 2026-12-25 / uploaded 2026-12-30; both LXQt and Minimal include sdcard and UEFI variants)
+  - Bianbu 4.0.9 (K3, previous release, built 2026-12-03; LXQt / Minimal only)
+  - Bianbu 4.0.8 (K3, built 2026-10-22; includes UEFI variants)
   boards:
   - board: bpi-f3
     level: official
@@ -549,9 +550,11 @@ items:
     url: https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - label: K1 v3.0.1 (Ubuntu 25.04 line)
     url: https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
-  - label: K3 v4.0.9 (LXQt / Minimal; UEFI variants not published yet)
+  - label: K3 v4.0.10 (LXQt / Minimal, includes UEFI variants)
+    url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.10/
+  - label: K3 v4.0.9 (LXQt / Minimal, previous release)
     url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
-  - label: K3 v4.0.8 (LXQt / Minimal / UEFI, previous release)
+  - label: K3 v4.0.8 (LXQt / Minimal / UEFI)
     url: https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   guides:
   - label: Bianbu introduction (with supported device list)
@@ -580,14 +583,14 @@ items:
   - Images are .zip files containing an .img that you unzip and write with dd/Etcher; some boards have a UEFI variant, so don't flash the wrong one
   - The kernel is the vendor BSP (6.6 LTS / 6.18), not mainline; build from the official kernel repo if you want to change it
   - MUSE series, BPI-F3 and Milk-V Jupiter images are board-specific and won't boot if mixed up; images are about 2–2.6GB
-  - K3 v4.0.9 ships only the LXQt and Minimal sdcard images and tar archives; the UEFI variants available in v4.0.8 are not there yet, so stay on 4.0.8 if you boot via UEFI
+  - K3 v4.0.9 ships only the LXQt / Minimal sdcard images and tar archives; the UEFI variants return in v4.0.10 (v4.0.8 has them too)
   doc_langs:
   - zh
   - en
   derivatives: []
   note: 'The only system with an official desktop experience on K1/K3 boards (BPI-F3, Milk-V Jupiter, MUSE, Pico-ITX): GNOME/LXQt out of the box and complete documentation, making it the friendliest vendor
     distro for newcomers.'
-  checked: '2026-12-09'
+  checked: '2027-01-01'
   order: 6
   feature: true
   sources:
@@ -595,6 +598,7 @@ items:
   - https://archive.spacemit.com/image/k3/version/bianbu/
   - https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/
   - https://archive.spacemit.com/image/k1/version/bianbu/v3.0.1/
+  - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.10/
   - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.9/
   - https://archive.spacemit.com/image/k3/version/bianbu/v4.0.8/
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=software/SDK/bianbu/root_overview.md
@@ -853,16 +857,17 @@ items:
   audience: advanced
   versions:
   - deepin 27.0.0 (generic RISC-V ISO, technical preview, 2026-12-29)
+  - deepin 27 crimson preview (per-board images, 2026-12-23/24: K1, K3 (rva23), EIC7700, SG2042, SG2044, TH1520, JH7110)
   - deepin 25.3.0 (generic RISC-V ISO, 2026-11-11)
   - deepin 25 crimson preview (per-board images, newest K3 build 2026-05-22)
   - deepin next-crimson preview (K3, 2026-09-14)
   boards:
   - board: bpi-f3
     level: community
-    note: Device-specific SpacemiT K1 image
+    note: Device-specific SpacemiT K1 image, newest 27-crimson-preview (2026-12-23)
   - board: k3
     level: community
-    note: Device-specific K3 image, newest 25-crimson-preview
+    note: Device-specific K3 image, newest 27-crimson-preview (rva23, 2026-12-24)
   - board: licheepi-4a
     level: community
     note: Device-specific TH1520 image (U-Boot boot, kernel 6.6)
@@ -942,7 +947,7 @@ items:
   derivatives:
   - UnionTech UOS
   note: The best-looking domestic desktop distro, but its RISC-V branch is a community preview shipped as per-board tar.xz files — fine for evaluation, not recommended as your only daily system.
-  checked: '2026-12-31'
+  checked: '2027-01-01'
   order: 9
   feature: true
   sources:
@@ -976,21 +981,22 @@ items:
   based_on: Debian/Ubuntu (Armbian build framework)
   audience: recommended
   versions:
+  - 26.11.11 (released 2026-12-30; current kernel 6.18.71 on MusePi Pro / BPI-F3 / K3 Pico-ITX, Ubuntu 24.04 minimal + xfce desktop and Debian 13 minimal)
   - 26.11.3 (released 2026-11-25; MusePi Pro / BPI-F3 current 6.18.65 + Bianbu variant legacy 6.6.100, K3 Pico-ITX legacy 6.18.3, Milk-V Duo S edge 7.3.6)
-  - 26.11.2 (released 2026-11-19, previous point release; MusePi Pro was on current 6.18.64 at the time)
+  - 26.11.2 (released 2026-11-19; MusePi Pro was on current 6.18.64 at the time)
   - 26.8.9 (MusePi Pro; built 2026-10-08, kernel 6.18.55 current / 6.6.100 legacy)
-  - rolling (VisionFive 2 / Orange Pi RV2 / generic UEFI riscv64; built 2026-11-20, 6.18.64 on OPi RV2 and the UEFI images, vendor 6.6.20 on VF2)
+  - rolling (VisionFive 2 / Orange Pi RV2 / generic UEFI riscv64; built 2026-12-26, trunk 181: 6.18.71 on OPi RV2, 7.3.11 on the UEFI images, vendor 6.6.20 on VF2)
   boards:
   - board: k3
     level: official
-    note: 'MusePi Pro and K3 Pico-ITX are both Standard tier (not Platinum): under 26.11.3 MusePi Pro runs current 6.18.65 + Bianbu variant legacy 6.6.100, Pico-ITX runs legacy 6.18.3'
+    note: 'MusePi Pro and K3 Pico-ITX are both Standard tier (not Platinum); under 26.11.11 both run current 6.18.71 (Ubuntu 24.04 minimal / Xfce and Debian 13 minimal), while under 26.11.3 MusePi Pro ran current 6.18.65 + Bianbu variant legacy 6.6.100 and Pico-ITX ran legacy 6.18.3'
   - board: bpi-f3
     level: official
-    note: Standard tier; 26.11.3 (built 2026-11-25, current 6.18.65, plus a Bianbu variant on legacy 6.6.100); RuyiSDK's 2026-12-16 report finds the 26.11.3 Ubuntu 24.04 Xfce desktop fully usable (noble
+    note: Standard tier; 26.11.11 (2026-12-30, current 6.18.71, Ubuntu 24.04 minimal / Xfce and Debian 13 minimal); RuyiSDK's 2026-12-16 report finds the 26.11.3 Ubuntu 24.04 Xfce desktop fully usable (noble
       minimal basically usable)
   - board: orangepi-rv2
     level: community
-    note: Community-tier rolling build (2026-11-20, trunk 137) — Ubuntu 24.04 and Debian 13 minimal plus Ubuntu 24.04 Xfce, kernel 6.18.64
+    note: Community-tier rolling build (2026-12-26, trunk 181) — Ubuntu 24.04 and Debian 13 minimal plus Ubuntu 24.04 Xfce, kernel 6.18.71
   - board: visionfive2
     level: community
     note: Community tier, vendor kernel 6.6.20, three Ubuntu/Debian images
@@ -1031,7 +1037,7 @@ items:
   derivatives:
   - Unofficial VisionFive 2 support exists in derivatives such as DietPi (Armbian/Debian based)
   note: The main reason domestic RISC-V boards are usable out of the box; look here first for newer boards like K3/BPI-F3.
-  checked: '2026-12-17'
+  checked: '2027-01-01'
   order: 10
   feature: false
   sources:

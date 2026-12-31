@@ -499,7 +499,7 @@ items:
   distros:
   - distro: bianbu
     level: official
-    note: 出荷時は Bianbu Desktop 3.0 をプリインストール。archive は 4.0.9 まで来ています（2026-12-03 ビルド、LXQt/Minimal。UEFI 変体はまだ 4.0.8 のまま）
+    note: 出荷時は Bianbu Desktop 3.0 をプリインストール。archive は 4.0.10 まで来ています（2026-12-25 ビルド、LXQt/Minimal、UEFI 版を含む）
   - distro: ubuntu
     level: official
     note: Ubuntu 26.10 から公式サポート。Canonical が CoM260 / Pico-ITX / DeepComputing FML13V05 を対象にしており、先に EDK2 ファームウェアを書き込んでから USB メモリでインストールします。SpacemiT archive の 26.04 プリインストールイメージはベンダーカーネルで、Canonical のサポート対象外です
@@ -516,8 +516,8 @@ items:
     level: official
     note: openKylin 3.0 は K3 Server / Embedded イメージ（zip、2026-08-27 ビルド）を提供しています。2026-11-30 のコミュニティ告知では K3 Pico-ITX 上での動作（後摩 LM50 PCIe アクセラレータ含む）が確認されています
   - distro: deepin
-    level: vendor-claim
-    note: 公式仕様ページは Deepin 対応をうたっていますが、公開されているイメージは見当たりません
+    level: community
+    note: deepin-ports が K3 向けカスタムイメージを提供（27-crimson-preview rva23、2026-12-24）
   - distro: fedora
     level: vendor-claim
     note: 公式仕様ページは Fedora 対応をうたっていますが、K3 専用の公式イメージは見当たりません
@@ -528,7 +528,7 @@ items:
     level: partial
     note: RISE Android 17 v1.0 と nightly が Pico-ITX イメージを提供。開発者向け版で量産認証はなく、NPU 非対応
   downloads:
-  - label: Bianbu K3 イメージ（4.0.9 を含む）
+  - label: Bianbu K3 イメージ（4.0.10 を含む）
     url: https://archive.spacemit.com/image/k3/version/bianbu/
   - label: Debian 13 K3 イメージ
     url: https://archive.spacemit.com/image/k3/version/debian/
@@ -582,7 +582,7 @@ items:
   - zh
   - en
   note: 公式名称は K3-CoM260（260pin SO-DIMM コアボード）で、タスク中の SOM260 はこの形態を指します。Pico-ITX と CoM260 は SoC/SDK とシステムイメージを共有します。K3 は 2026-04-30 に世界発売、2026-05 から量産販売に入りました。
-  checked: '2026-12-10'
+  checked: '2027-01-01'
   order: 5
   feature: true
   sources:
@@ -594,6 +594,7 @@ items:
   - https://archive.spacemit.com/image/k3/version/debian/
   - https://archive.spacemit.com/image/k3/version/ubuntu/26.04/
   - https://archive.spacemit.com/image/k3/version/buildroot/
+  - https://deepin-community.github.io/sig-deepin-ports/images/riscv64
   - https://www.spacemit.com/community/development-kit/k3-pico-itx
   - https://www.spacemit.com/community/development-kit/k3-com260
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=hardware/key_stone/k3
@@ -1080,7 +1081,7 @@ items:
     note: 公式の主力は Bianbu（SpacemiT K1 イメージ、v1.0.7 から 16GB 対応）
   - distro: armbian
     level: official
-    note: Standard 級（26.11.3、current 6.18.65）、Debian/Ubuntu イメージを提供（SD 起動のみ）。RuyiSDK の 2026-12-16 実測では 26.11.3 の Ubuntu 24.04 Xfce デスクトップ版がデスクトップまで起動
+    note: Standard 級（26.11.11、current 6.18.71）、Debian/Ubuntu イメージを提供（SD 起動のみ）。RuyiSDK の 2026-12-16 実測では 26.11.3 の Ubuntu 24.04 Xfce デスクトップ版がデスクトップまで起動
   - distro: debian
     level: community
     note: Armbian 経由で提供
