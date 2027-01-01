@@ -504,7 +504,7 @@ items:
   distros:
   - distro: bianbu
     level: official
-    note: Ships with Bianbu Desktop 3.0; the archive is at 4.0.9 (built 2026-12-03, LXQt/Minimal; the UEFI variant is still on 4.0.8)
+    note: Ships with Bianbu Desktop 3.0; the archive is at 4.0.10 (built 2026-12-25, LXQt/Minimal, includes UEFI variants)
   - distro: ubuntu
     level: official
     note: Official support starts with Ubuntu 26.10 — Canonical covers the CoM260, Pico-ITX and DeepComputing FML13V05; you must flash EDK2 firmware first and then install from a USB stick. The 26.04 preinstalled
@@ -522,8 +522,8 @@ items:
     level: official
     note: openKylin 3.0 provides K3 Server / Embedded images (zip, built 2026-08-27); a 2026-11-30 community post verified it on the K3 Pico-ITX (with a Houmo LM50 PCIe accelerator)
   - distro: deepin
-    level: vendor-claim
-    note: The spec page says deepin is supported, but no public image download was found
+    level: community
+    note: deepin-ports provides K3 custom images (27-crimson-preview rva23, 2026-12-24)
   - distro: fedora
     level: vendor-claim
     note: The spec page says Fedora is supported, but there is no K3-specific official image
@@ -534,7 +534,7 @@ items:
     level: partial
     note: RISE Android 17 v1.0 and nightly provide Pico-ITX images; developer release, not production-certified, NPU not supported
   downloads:
-  - label: Bianbu K3 images (including 4.0.9)
+  - label: Bianbu K3 images (including 4.0.10)
     url: https://archive.spacemit.com/image/k3/version/bianbu/
   - label: Debian 13 K3 image
     url: https://archive.spacemit.com/image/k3/version/debian/
@@ -590,7 +590,7 @@ items:
   - en
   note: Officially named K3-CoM260 (a 260-pin SO-DIMM compute module), which is the SOM260 form factor in the brief; the Pico-ITX and CoM260 share the SoC/SDK and system images. K3 went on global sale on
     2026-04-30 and reached volume public sales in 2026-05.
-  checked: '2026-12-10'
+  checked: '2027-01-01'
   order: 5
   feature: true
   sources:
@@ -602,6 +602,7 @@ items:
   - https://archive.spacemit.com/image/k3/version/debian/
   - https://archive.spacemit.com/image/k3/version/ubuntu/26.04/
   - https://archive.spacemit.com/image/k3/version/buildroot/
+  - https://deepin-community.github.io/sig-deepin-ports/images/riscv64
   - https://www.spacemit.com/community/development-kit/k3-pico-itx
   - https://www.spacemit.com/community/development-kit/k3-com260
   - https://www.spacemit.com/community/document/info?lang=zh&nodepath=hardware/key_stone/k3
@@ -1097,7 +1098,7 @@ items:
     note: Bianbu is the vendor's pick (SpacemiT K1 image; 16GB supported since v1.0.7)
   - distro: armbian
     level: official
-    note: Standard tier (26.11.3, current 6.18.65), Debian/Ubuntu images (SD boot only); RuyiSDK's 2026-12-16 test boots the 26.11.3 Ubuntu 24.04 Xfce desktop image to the desktop
+    note: Standard tier (26.11.11, current 6.18.71), Debian/Ubuntu images (SD boot only); RuyiSDK's 2026-12-16 test boots the 26.11.3 Ubuntu 24.04 Xfce desktop image to the desktop
   - distro: debian
     level: community
     note: Provided via Armbian
@@ -1106,7 +1107,7 @@ items:
     note: Provided via Armbian (not Canonical official)
   - distro: fedora
     level: community
-    note: A third-party image linked from the Banana Pi docs; the Fedora 42 Minimal image tested by RuyiSDK on 2026-12-16 comes from Fedora-V Force and is basically usable
+    note: A third-party image linked from the Banana Pi docs; RuyiSDK tested Fedora-V Force's Fedora 42 Workstation (GNOME) and Fedora 41 Xfce, both reach the desktop (2026-12-30, good); Fedora 42 Minimal is basically usable (2026-12-16)
   - distro: opensuse
     level: community
     note: As above, a third-party image
@@ -1157,7 +1158,7 @@ items:
   - en
   note: K1 was one of the highest-volume high-performance RISC-V SBC chips in 2024-2025, and the BPI-F3 has the most varied ecosystem (official Bianbu plus community Armbian/Fedora/openSUSE/Arch/Gentoo
     images). The RuyiSDK support matrix covers the BPI-F3 too.
-  checked: '2026-12-17'
+  checked: '2026-12-31'
   order: 12
   feature: false
   sources:
@@ -1173,6 +1174,8 @@ items:
   - https://matrix.ruyisdk.org/reports/BPI-F3/Bianbu/desktop/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Deepin/README/
   - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_workstation/
+  - https://matrix.ruyisdk.org/reports/BPI-F3/Fedora/README_xfce/
   - https://matrix.ruyisdk.org/reports/BPI-F3/openEuler/README/
   - https://matrix.ruyisdk.org/
 - id: orangepi-rv2
