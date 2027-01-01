@@ -229,8 +229,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
-    note: "SpacemiT はビルド済み spacemit-llama.cpp.riscv64 を提供しています。GitHub の最新リリースは v0.2.8（2026-12-25、riscv64 と ohos の 2 パッケージ）、archive.spacemit.com の最新は 0.2.6+20261215 です。archive.spacemit.com のモデルライブラリと組み合わせて使え、Bit-Brick のドキュメントに llama-cli/llama-server の使い方があります。v0.2.7（12-18）で Qwen4 対応が追加され、v0.2.8 は SpacemiT EP 2.1.0-a4（ONNX Runtime 1.31.1）を統合しました。ベンダー発表では K3 上のビジョン符号化レイテンシが最大 48.6% 減、ASR 音声符号化が 19.2%–44.6% 減です。"
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.9
+    note: "SpacemiT はビルド済み spacemit-llama.cpp.riscv64 を提供しています。GitHub の最新リリースは v0.2.9（2027-01-01、riscv64 と ohos の 2 パッケージ。リリースノートでは spacemit-mtmd 向けの MTMD ビルドとされています）、archive.spacemit.com の最新は 0.2.6+20261215 です。archive.spacemit.com のモデルライブラリと組み合わせて使え、Bit-Brick のドキュメントに llama-cli/llama-server の使い方があります。v0.2.7（12-18）で Qwen4 対応が追加され、v0.2.8 は SpacemiT EP 2.1.0-a4（ONNX Runtime 1.31.1）を統合しました。ベンダー発表では K3 上のビジョン符号化レイテンシが最大 48.6% 減、ASR 音声符号化が 19.2%–44.6% 減です。"
   - item: onnxruntime
     state: works
     evidence:
@@ -271,7 +271,7 @@ items:
     note: 上流の INSTALLING.md に「riscv64 hosts (experimental)」の節が追加され、検証ボードのひとつが SpacemiT K3（openKylin 3.0 / gcc 15）です。openKylin コミュニティは K3 + Wormhole n150 で Qwen2.5-1.5B-Instruct のエンドツーエンド推論まで確認しています。K3 のデバイスツリーは dma-coherent を宣言していないため、fast dispatch では Tensor.cpu() がブロックします。TT_METAL_SLOW_DISPATCH_MODE=1 を設定して MMIO 経由で読み出す必要があります（上流 #65283 で対応中）。riscv64 に SFPI のプリビルドはなく初回ビルドで自前ビルドが必要（約 10 CPU 時間）、PyPI にも riscv64 向け torch ホイールがないため torch 依存のデモは動きません。
   npu: K3 は CPU ＋ AI コア（SpacemiT IME 拡張）が主体で、独立した汎用 NPU のプログラミングモデルはありません。加速は SpacemiT 独自命令と AI SDK 経由です
   note: 現在の RISC-V SBC で AI ソフトウェアスタックが最も揃っている部類です。上流の llama.cpp にカーネルが直接入っています。
-  checked: '2026-12-29'
+  checked: '2027-01-02'
   order: 6
 - board: a210
   board_name: Zhihe Computing A210（XuanTie MelonPi 開発ボード）
@@ -537,8 +537,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
-    note: "SpacemiT のビルド済み spacemit-llama.cpp.riscv64（GitHub の最新リリースは v0.2.8、archive 上は 0.2.6+20261215）で llama-cli / llama-server / OpenAI 互換 API が使えます。"
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.9
+    note: "SpacemiT のビルド済み spacemit-llama.cpp.riscv64（GitHub の最新リリースは v0.2.9、archive 上は 0.2.6+20261215）で llama-cli / llama-server / OpenAI 互換 API が使えます。"
   - item: onnxruntime
     state: works
     evidence:
@@ -573,7 +573,7 @@ items:
     note: SpacemiT の AI 成果物リポジトリ（ModelZoo/llama.cpp/localai/dify）をそのまま利用できます。
   npu: 独立 NPU なし。AI は SpacemiT X60 のベクトル／AI 拡張と独自 AI SDK 経由です
   note: 現在「電源を入れれば LLM が動く」代表的なボードです。上流の llama.cpp、ベンダーのビルド済みパッケージ、Bianbu の 3 つが揃っています。
-  checked: '2026-12-29'
+  checked: '2027-01-02'
   order: 13
 - board: milkv-duo
   board_name: Milk-V Duo シリーズ（Duo / Duo 256M / Duo S）

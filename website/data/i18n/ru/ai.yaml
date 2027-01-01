@@ -234,8 +234,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
-    note: "SpacemiT предоставляет предсобранный spacemit-llama.cpp.riscv64: последний релиз на GitHub — v0.2.8 (2026-12-25, пакеты для riscv64 и ohos), а на archive.spacemit.com — 0.2.6+20261215; работает с библиотекой моделей на archive.spacemit.com, в документации Bit-Brick описано использование llama-cli/llama-server. В v0.2.7 (12-18) добавлена поддержка Qwen4, v0.2.8 интегрирует SpacemiT EP 2.1.0-a4 (ONNX Runtime 1.31.1): по данным производителя, задержка кодирования изображений на K3 снижается до 48,6%, ASR-аудио — на 19,2%–44,6%."
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.9
+    note: "SpacemiT предоставляет предсобранный spacemit-llama.cpp.riscv64: последний релиз на GitHub — v0.2.9 (2027-01-01, пакеты для riscv64 и ohos; в примечаниях к релизу он назван MTMD-сборкой для spacemit-mtmd), а на archive.spacemit.com — 0.2.6+20261215; работает с библиотекой моделей на archive.spacemit.com, в документации Bit-Brick описано использование llama-cli/llama-server. В v0.2.7 (12-18) добавлена поддержка Qwen4, v0.2.8 интегрирует SpacemiT EP 2.1.0-a4 (ONNX Runtime 1.31.1): по данным производителя, задержка кодирования изображений на K3 снижается до 48,6%, ASR-аудио — на 19,2%–44,6%."
   - item: onnxruntime
     state: works
     evidence:
@@ -276,7 +276,7 @@ items:
     note: В upstream-файле INSTALLING.md появился раздел «riscv64 hosts (experimental)», и одна из проверенных плат — SpacemiT K3 (openKylin 3.0 / gcc 15); сообщество openKylin выполнило сквозной инференс Qwen2.5-1.5B-Instruct на K3 с Wormhole n150. В дереве устройств K3 не объявлен dma-coherent, поэтому при fast dispatch Tensor.cpu() блокируется — нужно задать TT_METAL_SLOW_DISPATCH_MODE=1 для чтения через MMIO (upstream #65283). Готового SFPI для riscv64 нет (первая сборка собирает его сама, около 10 CPU-часов), а на PyPI нет riscv64-колёс torch.
   npu: K3 делает ставку на CPU+AI-ядро (расширение SpacemiT IME), отдельной универсальной модели программирования NPU нет; ускорение идёт через закрытые инструкции SpacemiT и AI SDK
   note: 'На данный момент это наиболее полный AI-стек среди RISC-V SBC: upstream llama.cpp напрямую включает его kernel.'
-  checked: '2026-12-29'
+  checked: '2027-01-02'
   order: 6
 - board: a210
   board_name: Zhihe A210 (отладочная плата XuanTie MelonPi)
@@ -547,8 +547,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
-    note: "Предсобранный spacemit-llama.cpp.riscv64 от SpacemiT (последний релиз на GitHub — v0.2.8, на archive — 0.2.6+20261215) поддерживает llama-cli / llama-server / OpenAI-совместимый API."
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.9
+    note: "Предсобранный spacemit-llama.cpp.riscv64 от SpacemiT (последний релиз на GitHub — v0.2.9, на archive — 0.2.6+20261215) поддерживает llama-cli / llama-server / OpenAI-совместимый API."
   - item: onnxruntime
     state: works
     evidence:
@@ -583,7 +583,7 @@ items:
     note: Артефакты SpacemiT AI (ModelZoo/llama.cpp/localai/dify) можно использовать напрямую.
   npu: Отдельного NPU нет; AI реализуется через векторные/AI-расширения SpacemiT X60 и проприетарный AI SDK.
   note: 'Текущая представительная плата, «на которой всё готово для запуска LLM»: есть upstream llama.cpp + предварительно скомпилированный пакет производителя + Bianbu.'
-  checked: '2026-12-29'
+  checked: '2027-01-02'
   order: 13
 - board: milkv-duo
   board_name: Серия Milk-V Duo (Duo / Duo 256M / Duo S)

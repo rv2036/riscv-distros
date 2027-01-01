@@ -228,8 +228,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
-    note: "SpacemiT가 spacemit-llama.cpp.riscv64 사전 빌드를 제공합니다. GitHub 최신 release는 v0.2.8(2026-12-25, riscv64·ohos 두 패키지), archive.spacemit.com 최신은 0.2.6+20261215입니다. archive.spacemit.com 모델 라이브러리와 함께 쓰며, Bit-Brick 문서에 llama-cli/llama-server 사용법이 있습니다. v0.2.7(12-18)에서 Qwen4 지원이 추가되었고 v0.2.8은 SpacemiT EP 2.1.0-a4(ONNX Runtime 1.31.1)를 통합했으며, 벤더 발표 기준 K3에서 비전 인코딩 지연 최대 48.6% 감소, ASR 오디오 인코딩 19.2%–44.6% 감소입니다."
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.9
+    note: "SpacemiT가 spacemit-llama.cpp.riscv64 사전 빌드를 제공합니다. GitHub 최신 release는 v0.2.9(2027-01-01, riscv64·ohos 두 패키지, 릴리스 노트에는 spacemit-mtmd용 MTMD 빌드라고 적혀 있음), archive.spacemit.com 최신은 0.2.6+20261215입니다. archive.spacemit.com 모델 라이브러리와 함께 쓰며, Bit-Brick 문서에 llama-cli/llama-server 사용법이 있습니다. v0.2.7(12-18)에서 Qwen4 지원이 추가되었고 v0.2.8은 SpacemiT EP 2.1.0-a4(ONNX Runtime 1.31.1)를 통합했으며, 벤더 발표 기준 K3에서 비전 인코딩 지연 최대 48.6% 감소, ASR 오디오 인코딩 19.2%–44.6% 감소입니다."
   - item: onnxruntime
     state: works
     evidence:
@@ -270,7 +270,7 @@ items:
     note: 업스트림 INSTALLING.md에 「riscv64 hosts (experimental)」 절이 생겼고 검증 보드 중 하나가 SpacemiT K3(openKylin 3.0 / gcc 15)입니다. openKylin 커뮤니티는 K3 + Wormhole n150에서 Qwen2.5-1.5B-Instruct 엔드투엔드 추론을 완주했습니다. K3의 디바이스 트리가 dma-coherent를 선언하지 않아 fast dispatch에서 Tensor.cpu()가 블록되며, TT_METAL_SLOW_DISPATCH_MODE=1을 설정해 MMIO로 읽어야 합니다(업스트림 #65283). riscv64용 SFPI 사전 빌드가 없어 첫 빌드는 직접 해야 하고(약 10 CPU 시간), PyPI에도 riscv64 torch 휠이 없습니다.
   npu: K3는 CPU+AI 코어(SpacemiT IME 확장)가 주력이고 독립 범용 NPU 프로그래밍 모델이 없습니다. 가속은 SpacemiT 사설 명령과 AI SDK로 합니다
   note: 현재 RISC-V SBC 중 AI 소프트웨어 스택이 가장 완성도 높은 축이고, 업스트림 llama.cpp가 그 kernel을 직접 내장하고 있습니다.
-  checked: '2026-12-29'
+  checked: '2027-01-02'
   order: 6
 - board: a210
   board_name: Zhihe A210(XuanTie MelonPi 개발 보드)
@@ -536,8 +536,8 @@ items:
     evidence:
     - https://archive.spacemit.com/spacemit-ai/llama.cpp/
     - https://docs.bit-brick.com/docs/k1/ml/llama-cpp
-    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.8
-    note: "SpacemiT 사전 빌드 spacemit-llama.cpp.riscv64(GitHub 최신 release v0.2.8, archive에는 0.2.6+20261215)로 llama-cli / llama-server / OpenAI 호환 API를 쓸 수 있습니다."
+    - https://github.com/spacemit-com/llama.cpp/releases/tag/v0.2.9
+    note: "SpacemiT 사전 빌드 spacemit-llama.cpp.riscv64(GitHub 최신 release v0.2.9, archive에는 0.2.6+20261215)로 llama-cli / llama-server / OpenAI 호환 API를 쓸 수 있습니다."
   - item: onnxruntime
     state: works
     evidence:
@@ -572,7 +572,7 @@ items:
     note: SpacemiT AI 산출물 저장소(ModelZoo/llama.cpp/localai/dify)를 바로 쓸 수 있습니다.
   npu: 독립 NPU 없음. AI는 SpacemiT X60의 벡터/AI 확장과 사설 AI SDK로 처리
   note: 현재 “켜면 LLM이 도는” 대표 보드입니다. 업스트림 llama.cpp + 벤더 사전 빌드 + Bianbu 세 가지가 모두 갖춰져 있습니다.
-  checked: '2026-12-29'
+  checked: '2027-01-02'
   order: 13
 - board: milkv-duo
   board_name: Milk-V Duo 시리즈(Duo / Duo 256M / Duo S)
